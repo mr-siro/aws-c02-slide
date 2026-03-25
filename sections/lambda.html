@@ -1,0 +1,1569 @@
+<!-- ===== SECTION: AWS Lambda ===== -->
+<div id="lambda" class="section-header">
+  <h2>AWS Lambda</h2>
+  <span class="badge">Trang 532 – 607</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0532.jpg" alt="Trang 532" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 532</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Lambda — Thế giới Serverless</div>
+      <p>Giới thiệu mô hình tính toán không máy chủ (serverless) của AWS.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0533.jpg" alt="Trang 533" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 533</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Serverless là gì?</div>
+      <ul>
+        <li>Serverless là mô hình mới trong đó developer không cần quản lý server nữa</li>
+        <li>Họ chỉ cần deploy code — hay chính xác hơn là deploy <strong>function</strong></li>
+        <li>Ban đầu: Serverless == FaaS (Function as a Service)</li>
+        <li>Serverless được AWS Lambda tiên phong, nay bao gồm cả các dịch vụ managed: database, messaging, storage...</li>
+        <li>Serverless <strong>không có nghĩa là không có server</strong> — mà là bạn không cần quản lý / cấp phát / thấy chúng</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0534.jpg" alt="Trang 534" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 534</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Serverless trên AWS</div>
+      <ul>
+        <li>AWS Lambda</li>
+        <li>DynamoDB</li>
+        <li>AWS Cognito</li>
+        <li>AWS API Gateway</li>
+        <li>Amazon S3</li>
+        <li>AWS SNS &amp; SQS</li>
+        <li>AWS Kinesis Data Firehose</li>
+        <li>Aurora Serverless</li>
+        <li>Step Functions</li>
+        <li>Fargate</li>
+      </ul>
+      <div class="diagram-note">Kiến trúc mẫu: S3 (Static content) → API Gateway → Lambda → DynamoDB, tích hợp Cognito để đăng nhập</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0535.jpg" alt="Trang 535" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 535</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Tại sao dùng AWS Lambda?</div>
+      <table>
+        <tr><th>Amazon EC2</th><th>Amazon Lambda</th></tr>
+        <tr><td>Máy chủ ảo trên cloud</td><td>Hàm ảo — không cần quản lý server</td></tr>
+        <tr><td>Bị giới hạn bởi RAM và CPU</td><td>Bị giới hạn bởi thời gian — chỉ chạy ngắn</td></tr>
+        <tr><td>Chạy liên tục</td><td>Chạy theo yêu cầu (on-demand)</td></tr>
+        <tr><td>Scale cần can thiệp thủ công (thêm/bớt server)</td><td>Scale hoàn toàn tự động</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0536.jpg" alt="Trang 536" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 536</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lợi ích của AWS Lambda</div>
+      <ul>
+        <li><strong>Giá cả đơn giản:</strong> Trả theo số request và thời gian tính toán</li>
+        <li>Free tier: 1.000.000 request và 400.000 GB-giây mỗi tháng</li>
+        <li>Tích hợp với toàn bộ hệ sinh thái AWS</li>
+        <li>Hỗ trợ nhiều ngôn ngữ lập trình</li>
+        <li>Dễ dàng giám sát qua CloudWatch</li>
+        <li>Tăng tài nguyên dễ dàng — lên đến <strong>10GB RAM</strong></li>
+        <li>Tăng RAM cũng đồng thời cải thiện CPU và network</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0537.jpg" alt="Trang 537" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 537</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Ngôn ngữ lập trình được hỗ trợ</div>
+      <ul>
+        <li>Node.js (JavaScript)</li>
+        <li>Python</li>
+        <li>Java</li>
+        <li>C# (.NET Core) / PowerShell</li>
+        <li>Ruby</li>
+        <li>Custom Runtime API (cộng đồng hỗ trợ: Rust, Golang...)</li>
+        <li><strong>Lambda Container Image:</strong> Container phải implement Lambda Runtime API</li>
+      </ul>
+      <div class="tip">ECS / Fargate được ưu tiên nếu muốn chạy Docker image tùy ý (không theo chuẩn Lambda Runtime API).</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0538.jpg" alt="Trang 538" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 538</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Tích hợp của AWS Lambda</div>
+      <div class="diagram-note">Lambda tích hợp trực tiếp với: API Gateway, Kinesis, DynamoDB, S3, CloudFront, CloudWatch Events/EventBridge, SNS, SQS, Cognito, CloudWatch Logs</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0539.jpg" alt="Trang 539" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 539</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Ví dụ: Tạo Thumbnail Serverless</div>
+      <div class="diagram-note">
+        S3 (ảnh mới) → trigger Lambda → Lambda tạo thumbnail → lưu thumbnail vào S3 + ghi metadata (tên ảnh, kích thước, ngày tạo...) vào DynamoDB
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0540.jpg" alt="Trang 540" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 540</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Ví dụ: Serverless CRON Job</div>
+      <div class="diagram-note">CloudWatch Events / EventBridge → trigger mỗi 1 giờ → Lambda thực thi tác vụ</div>
+      <p>Thay vì chạy cron job trên EC2, dùng Lambda + EventBridge để lên lịch tác vụ hoàn toàn serverless.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0541.jpg" alt="Trang 541" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 541</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Giá của AWS Lambda</div>
+      <ul>
+        <li><strong>Theo số lần gọi (calls):</strong>
+          <ul>
+            <li>1.000.000 request đầu tiên miễn phí</li>
+            <li>$0.20 / 1 triệu request tiếp theo</li>
+          </ul>
+        </li>
+        <li><strong>Theo thời gian thực thi (duration):</strong>
+          <ul>
+            <li>400.000 GB-giây miễn phí mỗi tháng</li>
+            <li>= 400.000 giây với function 1GB RAM</li>
+            <li>= 3.200.000 giây với function 128MB RAM</li>
+            <li>Sau đó: $1.00 / 600.000 GB-giây</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="tip">Lambda thường rất rẻ — đó là lý do tại sao nó phổ biến đến vậy.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0542.jpg" alt="Trang 542" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 542</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda – Invocation Đồng bộ (Synchronous)</div>
+      <ul>
+        <li>Kích hoạt từ: CLI, SDK, API Gateway, Application Load Balancer</li>
+        <li>Kết quả trả về ngay lập tức</li>
+        <li>Xử lý lỗi phải thực hiện ở phía client (retry, exponential backoff...)</li>
+      </ul>
+      <div class="diagram-note">Client → SDK/CLI → invoke Lambda → trả Response về ngay</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0543.jpg" alt="Trang 543" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 543</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Invocation Đồng bộ — Các dịch vụ</div>
+      <ul>
+        <li><strong>Do người dùng kích hoạt:</strong> ALB, API Gateway, CloudFront (Lambda@Edge), S3 Batch</li>
+        <li><strong>Do dịch vụ kích hoạt:</strong> Amazon Cognito, AWS Step Functions</li>
+        <li><strong>Dịch vụ khác:</strong> Amazon Lex, Amazon Alexa, Kinesis Data Firehose</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0544.jpg" alt="Trang 544" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 544</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Tích hợp Lambda với ALB</div>
+      <ul>
+        <li>Dùng ALB (hoặc API Gateway) để expose Lambda function dưới dạng HTTP(S) endpoint</li>
+        <li>Lambda function phải được đăng ký vào một <strong>Target Group</strong></li>
+      </ul>
+      <div class="diagram-note">Client → HTTP/HTTPS → ALB → INVOKE SYNC → Lambda (Target Group)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0545.jpg" alt="Trang 545" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 545</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ALB → Lambda: HTTP sang JSON</div>
+      <p>ALB chuyển đổi HTTP request thành JSON payload gửi cho Lambda, bao gồm:</p>
+      <ul>
+        <li>Thông tin ELB</li>
+        <li>HTTP Method &amp; Path</li>
+        <li>Query String Parameters (dạng key/value)</li>
+        <li>Headers (dạng key/value)</li>
+        <li>Body (với POST, PUT...) &amp; cờ isBase64Encoded</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0546.jpg" alt="Trang 546" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 546</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda → ALB: JSON sang HTTP</div>
+      <p>Lambda trả về JSON response, ALB chuyển thành HTTP response:</p>
+      <ul>
+        <li>Status Code &amp; Description</li>
+        <li>Headers (dạng key/value)</li>
+        <li>Body &amp; isBase64Encoded</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0547.jpg" alt="Trang 547" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 547</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ALB Multi-Value Headers</div>
+      <ul>
+        <li>ALB hỗ trợ multi-value headers (phải bật trong cấu hình ALB)</li>
+        <li>Khi bật, HTTP headers và query string parameters gửi với nhiều giá trị sẽ được hiển thị dưới dạng <strong>mảng (array)</strong> trong event và response của Lambda</li>
+      </ul>
+      <div class="diagram-note">VD: <code>"queryStringParameters": &#123;"name": ["foo","bar"]&#125;</code> — khi URL có <code>?name=foo&amp;name=bar</code></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0548.jpg" alt="Trang 548" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 548</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ALB + Lambda — Phân quyền</div>
+      <p>Cần cấu hình <strong>Lambda Resource Policy</strong> để ALB có quyền gọi Lambda function.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0549.jpg" alt="Trang 549" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 549</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda – Invocation Bất đồng bộ (Asynchronous)</div>
+      <ul>
+        <li>Kích hoạt từ: S3, SNS, CloudWatch Events...</li>
+        <li>Event được đưa vào <strong>Event Queue</strong></li>
+        <li>Lambda tự động retry khi gặp lỗi: <strong>3 lần tổng cộng</strong> (sau 1 phút, rồi 2 phút)</li>
+        <li>Đảm bảo xử lý <strong>idempotent</strong> (để retry không gây lỗi dữ liệu)</li>
+        <li>Có thể thấy log trùng lặp trong CloudWatch khi retry</li>
+        <li>Có thể cấu hình <strong>DLQ (Dead Letter Queue)</strong> — SQS hoặc SNS — cho các event thất bại</li>
+        <li>Async invocation giúp tăng tốc xử lý khi không cần chờ kết quả (ví dụ: xử lý 1000 file)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0550.jpg" alt="Trang 550" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 550</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Invocation Bất đồng bộ — Các dịch vụ</div>
+      <ul>
+        <li>Amazon S3, Amazon SNS, CloudWatch Events / EventBridge</li>
+        <li>AWS CodeCommit (trigger: nhánh mới, tag mới, push mới)</li>
+        <li>AWS CodePipeline (gọi Lambda trong pipeline, Lambda phải callback)</li>
+        <li>CloudWatch Logs (xử lý log), Amazon SES</li>
+        <li>AWS CloudFormation, AWS Config, AWS IoT, AWS IoT Events</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0551.jpg" alt="Trang 551" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 551</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudWatch Events / EventBridge → Lambda</div>
+      <ul>
+        <li><strong>CRON / Rate:</strong> EventBridge Rule trigger Lambda mỗi 1 giờ → thực thi tác vụ định kỳ</li>
+        <li><strong>CodePipeline:</strong> EventBridge Rule trigger Lambda khi có state change trong pipeline</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0552.jpg" alt="Trang 552" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 552</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">S3 Event Notifications</div>
+      <ul>
+        <li>Sự kiện: S3:ObjectCreated, S3:ObjectRemoved, S3:ObjectRestore, S3:Replication...</li>
+        <li>Có thể lọc theo tên object (*.jpg)</li>
+        <li>Use case: tạo thumbnail ảnh khi upload lên S3</li>
+        <li>Notification thường gửi trong vài giây, đôi khi lâu hơn</li>
+        <li>Nếu hai lần ghi vào cùng object non-versioned, có thể chỉ nhận được một notification</li>
+        <li>Để đảm bảo mọi lần ghi đều có notification: <strong>bật versioning trên bucket</strong></li>
+      </ul>
+      <div class="diagram-note">S3 → async → Lambda Function / SQS / SNS → xử lý</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0553.jpg" alt="Trang 553" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 553</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Mẫu đơn giản — Đồng bộ Metadata từ S3</div>
+      <div class="diagram-note">S3 bucket → new file event → Lambda → cập nhật DynamoDB Table hoặc RDS Table (metadata)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0554.jpg" alt="Trang 554" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 554</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda – Event Source Mapping</div>
+      <ul>
+        <li>Áp dụng cho: <strong>Kinesis Data Streams, SQS &amp; SQS FIFO, DynamoDB Streams</strong></li>
+        <li>Điểm chung: records cần được <strong>poll (kéo)</strong> từ source</li>
+        <li>Lambda function được gọi theo kiểu <strong>đồng bộ</strong></li>
+      </ul>
+      <div class="diagram-note">Event Source Mapping (internal) → POLL Kinesis → RETURN BATCH → INVOKE WITH EVENT BATCH → Lambda Function</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0555.jpg" alt="Trang 555" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 555</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Streams &amp; Lambda (Kinesis &amp; DynamoDB)</div>
+      <ul>
+        <li>Event source mapping tạo một iterator cho mỗi shard, xử lý item theo thứ tự</li>
+        <li>Bắt đầu từ item mới, từ đầu stream, hoặc từ timestamp</li>
+        <li>Item đã xử lý <strong>không bị xóa</strong> khỏi stream (consumer khác vẫn đọc được)</li>
+        <li>Traffic thấp: dùng <em>batch window</em> để tích lũy records trước khi xử lý</li>
+        <li>Có thể xử lý nhiều batch song song:
+          <ul>
+            <li>Tối đa <strong>10 batch mỗi shard</strong></li>
+            <li>In-order processing vẫn được đảm bảo theo từng partition key</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0556.jpg" alt="Trang 556" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 556</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Streams &amp; Lambda – Xử lý lỗi</div>
+      <ul>
+        <li>Mặc định: nếu function trả về lỗi, toàn bộ batch sẽ được xử lý lại cho đến khi thành công hoặc item hết hạn</li>
+        <li>Để đảm bảo in-order, shard bị ảnh hưởng sẽ tạm dừng cho đến khi lỗi được giải quyết</li>
+        <li>Có thể cấu hình event source mapping để:
+          <ul>
+            <li>Bỏ qua (discard) event cũ</li>
+            <li>Giới hạn số lần retry</li>
+            <li>Chia nhỏ batch khi lỗi (tránh Lambda timeout)</li>
+          </ul>
+        </li>
+        <li>Event bị discard có thể gửi đến <strong>Destination</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0557.jpg" alt="Trang 557" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 557</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Event Source Mapping — SQS &amp; SQS FIFO</div>
+      <ul>
+        <li>Event Source Mapping poll SQS (Long Polling)</li>
+        <li>Cấu hình batch size: 1–10 messages</li>
+        <li>Khuyến nghị: đặt <strong>visibility timeout = 6× timeout</strong> của Lambda function</li>
+        <li>Để dùng DLQ: cấu hình ở <strong>SQS queue</strong> (không phải Lambda — DLQ của Lambda chỉ cho async invocation)</li>
+        <li>Hoặc dùng <strong>Lambda Destination</strong> cho các failure</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0558.jpg" alt="Trang 558" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 558</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Queues &amp; Lambda</div>
+      <ul>
+        <li>Lambda hỗ trợ in-order processing cho FIFO queue, scale theo số active message group</li>
+        <li>Standard queue: item không nhất thiết được xử lý theo thứ tự</li>
+        <li>Lambda scale nhanh nhất có thể với standard queue</li>
+        <li>Khi có lỗi, batch được đưa trở lại queue dưới dạng từng item riêng lẻ</li>
+        <li>Đôi khi cùng một item có thể được nhận 2 lần dù không có lỗi</li>
+        <li>Lambda xóa item sau khi xử lý thành công</li>
+        <li>Có thể cấu hình DLQ trên source queue cho item không xử lý được</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0559.jpg" alt="Trang 559" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 559</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda Event Mapper Scaling</div>
+      <ul>
+        <li><strong>Kinesis Data Streams &amp; DynamoDB Streams:</strong>
+          <ul>
+            <li>1 Lambda invocation mỗi stream shard</li>
+            <li>Với parallelization: tối đa 10 batch mỗi shard đồng thời</li>
+          </ul>
+        </li>
+        <li><strong>SQS Standard:</strong>
+          <ul>
+            <li>Lambda thêm 60 instance/phút khi scale up</li>
+            <li>Tối đa 1000 batch messages được xử lý đồng thời</li>
+          </ul>
+        </li>
+        <li><strong>SQS FIFO:</strong>
+          <ul>
+            <li>Messages cùng GroupID được xử lý theo thứ tự</li>
+            <li>Lambda scale theo số active message group</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0560.jpg" alt="Trang 560" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 560</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda – Event Object và Context Object</div>
+      <div class="diagram-note">EventBridge → invoke Lambda → Lambda nhận Event Object + Context Object</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0561.jpg" alt="Trang 561" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 561</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda – Event Object và Context Object (chi tiết)</div>
+      <ul>
+        <li><strong>Event Object:</strong>
+          <ul>
+            <li>Document JSON chứa dữ liệu để function xử lý</li>
+            <li>Chứa thông tin từ service kích hoạt (EventBridge, custom...)</li>
+            <li>Lambda runtime chuyển event thành object (dict trong Python)</li>
+            <li>VD: input arguments, invoking service arguments...</li>
+          </ul>
+        </li>
+        <li><strong>Context Object:</strong>
+          <ul>
+            <li>Cung cấp methods và properties về invocation, function, và môi trường runtime</li>
+            <li>Lambda truyền vào function lúc runtime</li>
+            <li>VD: aws_request_id, function_name, memory_limit_in_mb...</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0562.jpg" alt="Trang 562" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 562</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda – Truy cập Event &amp; Context bằng Python</div>
+      <p>Minh họa code Python truy cập Event Object và Context Object trong Lambda handler function.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0563.jpg" alt="Trang 563" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 563</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda – Destinations (Đích đến)</div>
+      <ul>
+        <li>Từ tháng 11/2019: có thể cấu hình gửi kết quả đến destination</li>
+        <li><strong>Async invocations:</strong> định nghĩa destination cho cả thành công và thất bại:
+          <ul>
+            <li>Amazon SQS, Amazon SNS, AWS Lambda, Amazon EventBridge bus</li>
+          </ul>
+        </li>
+        <li>AWS khuyến nghị dùng Destinations thay DLQ (vẫn có thể dùng cả hai)</li>
+        <li><strong>Event Source Mapping:</strong> cho event batch bị discard → SQS hoặc SNS</li>
+      </ul>
+      <div class="tip">Destinations linh hoạt hơn DLQ vì hỗ trợ cả success và failure, không chỉ failure.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0564.jpg" alt="Trang 564" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 564</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda Execution Role (IAM Role)</div>
+      <ul>
+        <li>Cấp quyền cho Lambda function truy cập AWS services / resources</li>
+        <li>Các managed policy mẫu:
+          <ul>
+            <li><code>AWSLambdaBasicExecutionRole</code> – ghi log vào CloudWatch</li>
+            <li><code>AWSLambdaKinesisExecutionRole</code> – đọc từ Kinesis</li>
+            <li><code>AWSLambdaDynamoDBExecutionRole</code> – đọc từ DynamoDB Streams</li>
+            <li><code>AWSLambdaSQSQueueExecutionRole</code> – đọc từ SQS</li>
+            <li><code>AWSLambdaVPCAccessExecutionRole</code> – deploy Lambda trong VPC</li>
+            <li><code>AWSXRayDaemonWriteAccess</code> – gửi trace data lên X-Ray</li>
+          </ul>
+        </li>
+        <li>Khi dùng event source mapping, Lambda dùng execution role để đọc event data</li>
+        <li><strong>Best practice:</strong> Tạo một Lambda Execution Role riêng cho mỗi function</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0565.jpg" alt="Trang 565" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 565</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda Resource-Based Policies</div>
+      <ul>
+        <li>Dùng resource-based policy để cấp quyền cho tài khoản khác và AWS services truy cập Lambda</li>
+        <li>Tương tự S3 bucket policy cho S3</li>
+        <li>IAM principal có thể truy cập Lambda khi:
+          <ul>
+            <li>IAM policy gắn vào principal cho phép (user access), hoặc</li>
+            <li>Resource-based policy cho phép (service access)</li>
+          </ul>
+        </li>
+        <li>Khi AWS service (vd S3) gọi Lambda function → resource-based policy cấp quyền cho service đó</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0566.jpg" alt="Trang 566" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 566</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda Environment Variables</div>
+      <ul>
+        <li>Biến môi trường = cặp key/value dạng String</li>
+        <li>Thay đổi hành vi function mà không cần cập nhật code</li>
+        <li>Các biến môi trường có thể truy cập từ trong code</li>
+        <li>Lambda Service tự thêm các system environment variables của riêng nó</li>
+        <li>Hữu ích để lưu <strong>secrets</strong> (mã hóa bằng KMS)</li>
+        <li>Secrets có thể mã hóa bằng Lambda service key hoặc CMK của bạn</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0567.jpg" alt="Trang 567" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 567</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda Logging &amp; Monitoring</div>
+      <ul>
+        <li><strong>CloudWatch Logs:</strong>
+          <ul>
+            <li>Log thực thi Lambda được lưu trong CloudWatch Logs</li>
+            <li>Lambda function cần IAM policy cho phép ghi vào CloudWatch Logs</li>
+          </ul>
+        </li>
+        <li><strong>CloudWatch Metrics:</strong>
+          <ul>
+            <li>Invocations, Durations, Concurrent Executions</li>
+            <li>Error count, Success Rates, Throttles</li>
+            <li>Async Delivery Failures</li>
+            <li>Iterator Age (Kinesis &amp; DynamoDB Streams)</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0568.jpg" alt="Trang 568" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 568</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda Tracing với X-Ray</div>
+      <ul>
+        <li>Bật trong cấu hình Lambda (<strong>Active Tracing</strong>)</li>
+        <li>Lambda tự chạy X-Ray daemon</li>
+        <li>Dùng AWS X-Ray SDK trong code</li>
+        <li>Lambda function cần IAM Execution Role: <code>AWSXRayDaemonWriteAccess</code></li>
+        <li>Biến môi trường liên quan:
+          <ul>
+            <li><code>_X_AMZN_TRACE_ID</code>: chứa tracing header</li>
+            <li><code>AWS_XRAY_CONTEXT_MISSING</code>: mặc định LOG_ERROR</li>
+            <li><code>AWS_XRAY_DAEMON_ADDRESS</code>: IP:PORT của X-Ray Daemon</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0569.jpg" alt="Trang 569" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 569</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Tùy chỉnh tại Edge (Customization At The Edge)</div>
+      <ul>
+        <li>Nhiều ứng dụng hiện đại thực thi logic tại edge để giảm latency</li>
+        <li><strong>Edge Function:</strong> code gắn vào CloudFront distribution, chạy gần người dùng</li>
+        <li>CloudFront cung cấp 2 loại: <strong>CloudFront Functions</strong> &amp; <strong>Lambda@Edge</strong></li>
+        <li>Không cần quản lý server, deploy toàn cầu</li>
+        <li>Use case: tùy chỉnh nội dung CDN</li>
+        <li>Trả tiền theo mức sử dụng — hoàn toàn serverless</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0570.jpg" alt="Trang 570" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 570</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront Functions &amp; Lambda@Edge — Use Cases</div>
+      <ul>
+        <li>Bảo mật website và quyền riêng tư</li>
+        <li>Ứng dụng web động tại Edge</li>
+        <li>Tối ưu SEO (Search Engine Optimization)</li>
+        <li>Định tuyến thông minh qua nhiều Origin và Data Center</li>
+        <li>Chặn bot tại Edge</li>
+        <li>Chuyển đổi ảnh real-time</li>
+        <li>A/B Testing</li>
+        <li>Xác thực và phân quyền người dùng</li>
+        <li>Ưu tiên người dùng</li>
+        <li>Tracking và phân tích hành vi người dùng</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0571.jpg" alt="Trang 571" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 571</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront Functions</div>
+      <ul>
+        <li>Function nhẹ viết bằng <strong>JavaScript</strong></li>
+        <li>Cho các tùy chỉnh CDN high-scale, latency thấp</li>
+        <li>Startup time &lt; 1ms, hàng triệu request/giây</li>
+        <li>Dùng để thay đổi <strong>Viewer requests</strong> và <strong>Viewer responses</strong>:
+          <ul>
+            <li>Viewer Request: sau khi CloudFront nhận request từ viewer</li>
+            <li>Viewer Response: trước khi CloudFront gửi response về viewer</li>
+          </ul>
+        </li>
+        <li>Tính năng native của CloudFront — quản lý code hoàn toàn trong CloudFront</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0572.jpg" alt="Trang 572" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 572</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda@Edge</div>
+      <ul>
+        <li>Viết bằng NodeJS hoặc Python</li>
+        <li>Scale đến hàng nghìn request/giây</li>
+        <li>Dùng để thay đổi CloudFront requests và responses:
+          <ul>
+            <li>Viewer Request – sau khi CloudFront nhận request từ viewer</li>
+            <li>Origin Request – trước khi CloudFront gửi request lên origin</li>
+            <li>Origin Response – sau khi CloudFront nhận response từ origin</li>
+            <li>Viewer Response – trước khi CloudFront gửi response về viewer</li>
+          </ul>
+        </li>
+        <li>Viết code ở một AWS Region (us-east-1), CloudFront tự replicate ra các location khác</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0573.jpg" alt="Trang 573" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 573</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront Functions vs. Lambda@Edge — So sánh</div>
+      <table>
+        <tr><th></th><th>CloudFront Functions</th><th>Lambda@Edge</th></tr>
+        <tr><td>Runtime</td><td>JavaScript</td><td>Node.js, Python</td></tr>
+        <tr><td>Số request</td><td>Hàng triệu/giây</td><td>Hàng nghìn/giây</td></tr>
+        <tr><td>CloudFront Triggers</td><td>Viewer Request/Response</td><td>Viewer + Origin Request/Response</td></tr>
+        <tr><td>Thời gian thực thi tối đa</td><td>&lt; 1 ms</td><td>5–10 giây</td></tr>
+        <tr><td>RAM tối đa</td><td>2 MB</td><td>128 MB – 10 GB</td></tr>
+        <tr><td>Package size tối đa</td><td>10 KB</td><td>1 MB – 50 MB</td></tr>
+        <tr><td>Network / File System</td><td>Không</td><td>Có</td></tr>
+        <tr><td>Truy cập Request Body</td><td>Không</td><td>Có</td></tr>
+        <tr><td>Giá</td><td>Free tier, 1/6 giá Lambda@Edge</td><td>Không có free tier, tính theo request &amp; duration</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0574.jpg" alt="Trang 574" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 574</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront Functions vs. Lambda@Edge — Use Cases</div>
+      <table>
+        <tr><th>CloudFront Functions</th><th>Lambda@Edge</th></tr>
+        <tr>
+          <td>
+            <ul>
+              <li>Chuẩn hóa cache key (header, cookie, query string, URL)</li>
+              <li>Thao tác header (thêm/sửa/xóa HTTP headers)</li>
+              <li>URL rewrite hoặc redirect</li>
+              <li>Xác thực &amp; phân quyền request (validate JWT token)</li>
+            </ul>
+          </td>
+          <td>
+            <ul>
+              <li>Thời gian thực thi dài hơn (vài ms)</li>
+              <li>CPU/memory điều chỉnh được</li>
+              <li>Dùng thư viện bên thứ 3 (AWS SDK)</li>
+              <li>Truy cập network đến external services</li>
+              <li>Truy cập file system hoặc HTTP request body</li>
+            </ul>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0575.jpg" alt="Trang 575" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 575</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda mặc định (ngoài VPC)</div>
+      <ul>
+        <li>Mặc định, Lambda function chạy <strong>ngoài VPC của bạn</strong> (trong VPC do AWS quản lý)</li>
+        <li>Do đó, Lambda <strong>không thể truy cập</strong> tài nguyên trong VPC của bạn (RDS, ElastiCache, internal ELB...)</li>
+        <li>Nhưng có thể truy cập internet công cộng và DynamoDB, v.v.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0576.jpg" alt="Trang 576" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 576</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda trong VPC</div>
+      <ul>
+        <li>Phải định nghĩa: VPC ID, Subnets, Security Groups</li>
+        <li>Lambda tạo <strong>ENI (Elastic Network Interface)</strong> trong subnet của bạn</li>
+        <li>Cần quyền: <code>AWSLambdaVPCAccessExecutionRole</code></li>
+      </ul>
+      <div class="diagram-note">Lambda Function → Elastic Network Interface (ENI) → Amazon RDS (trong VPC)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0577.jpg" alt="Trang 577" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 577</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda trong VPC – Truy cập Internet</div>
+      <ul>
+        <li>Lambda trong VPC <strong>không có internet access</strong></li>
+        <li>Deploy Lambda vào public subnet <strong>không</strong> cho internet access hay public IP</li>
+        <li>Deploy Lambda vào private subnet có internet access nếu có <strong>NAT Gateway/Instance</strong></li>
+        <li>Có thể dùng <strong>VPC Endpoints</strong> để truy cập AWS services mà không cần NAT</li>
+      </ul>
+      <div class="tip">Lambda ghi log vào CloudWatch Logs hoạt động bình thường kể cả không có endpoint hay NAT Gateway.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0578.jpg" alt="Trang 578" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 578</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cấu hình Lambda Function</div>
+      <ul>
+        <li><strong>RAM:</strong>
+          <ul>
+            <li>128MB đến 10GB (bước 1MB)</li>
+            <li>RAM càng nhiều → vCPU credits càng nhiều</li>
+            <li>Tại 1.792 MB = 1 vCPU đầy đủ</li>
+            <li>Trên 1.792 MB cần multi-threading để tận dụng (tối đa 6 vCPU)</li>
+            <li>Ứng dụng CPU-bound: tăng RAM</li>
+          </ul>
+        </li>
+        <li><strong>Timeout:</strong> mặc định 3 giây, tối đa <strong>900 giây (15 phút)</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0579.jpg" alt="Trang 579" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 579</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda Execution Context</div>
+      <ul>
+        <li>Execution context là môi trường runtime tạm thời, khởi tạo các dependency bên ngoài của Lambda code</li>
+        <li>Hữu ích cho: kết nối database, HTTP client, SDK client...</li>
+        <li>Execution context được duy trì trong một thời gian để tái sử dụng cho lần gọi tiếp theo</li>
+        <li>Lần gọi tiếp có thể "tái sử dụng" context → tiết kiệm thời gian khởi tạo connection</li>
+        <li>Execution context bao gồm thư mục <code>/tmp</code></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0580.jpg" alt="Trang 580" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 580</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Khởi tạo ngoài handler — Best Practice</div>
+      <ul>
+        <li><strong>BAD:</strong> Mở kết nối DB trong handler → kết nối được tạo mỗi lần gọi function</li>
+        <li><strong>GOOD:</strong> Khởi tạo kết nối DB ngoài handler → kết nối tạo 1 lần, tái sử dụng cho các lần gọi tiếp</li>
+      </ul>
+      <div class="tip">Đặt các khởi tạo nặng (DB connection, SDK client) ra ngoài handler để tận dụng Execution Context.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0581.jpg" alt="Trang 581" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 581</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda Functions — Thư mục /tmp</div>
+      <ul>
+        <li>Dùng khi Lambda cần tải file lớn hoặc cần disk space</li>
+        <li>Dung lượng tối đa: <strong>10GB</strong></li>
+        <li>Nội dung thư mục được giữ lại khi execution context bị frozen → dùng như transient cache giữa các invocation</li>
+        <li>Để lưu trữ vĩnh viễn: dùng S3</li>
+        <li>Để mã hóa nội dung /tmp: phải tự tạo KMS Data Keys</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0582.jpg" alt="Trang 582" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 582</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda Layers</div>
+      <ul>
+        <li><strong>Custom Runtimes:</strong> C++, Rust...</li>
+        <li><strong>Externalize Dependencies:</strong> tách thư viện nặng ra khỏi deployment package để tái sử dụng</li>
+      </ul>
+      <div class="diagram-note">Thay vì đóng gói thư viện nặng vào từng function (tổng ~30MB), Lambda Layers cho phép chia sẻ thư viện chung giữa nhiều function — giảm kích thước package và tăng tốc deploy.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0583.jpg" alt="Trang 583" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 583</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda – Mount File System (EFS)</div>
+      <ul>
+        <li>Lambda function trong VPC có thể truy cập EFS file system</li>
+        <li>Cấu hình Lambda mount EFS vào local directory lúc initialization</li>
+        <li>Phải dùng <strong>EFS Access Points</strong></li>
+        <li>Lưu ý: giới hạn kết nối EFS (1 function instance = 1 connection) và connection burst limits</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0584.jpg" alt="Trang 584" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 584</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda – Các tùy chọn Storage</div>
+      <table>
+        <tr><th></th><th>/tmp</th><th>Lambda Layers</th><th>Amazon S3</th><th>Amazon EFS</th></tr>
+        <tr><td>Dung lượng tối đa</td><td>10.240 MB</td><td>5 layers, 250MB tổng</td><td>Elastic</td><td>Elastic</td></tr>
+        <tr><td>Persistence</td><td>Tạm thời</td><td>Durable</td><td>Durable</td><td>Durable</td></tr>
+        <tr><td>Nội dung</td><td>Dynamic</td><td>Static</td><td>Dynamic</td><td>Dynamic</td></tr>
+        <tr><td>Loại lưu trữ</td><td>File System</td><td>Archive</td><td>Object</td><td>File System</td></tr>
+        <tr><td>Chia sẻ giữa invocations</td><td>Không</td><td>Có</td><td>Có</td><td>Có</td></tr>
+        <tr><td>Tốc độ truy cập</td><td>Nhanh nhất</td><td>Nhanh nhất</td><td>Nhanh</td><td>Rất nhanh</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0585.jpg" alt="Trang 585" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 585</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda Concurrency và Throttling</div>
+      <ul>
+        <li>Giới hạn concurrency: tối đa <strong>1000 concurrent executions</strong></li>
+        <li>Có thể đặt <strong>reserved concurrency</strong> ở cấp function (giới hạn trên)</li>
+        <li>Mỗi invocation vượt giới hạn sẽ bị <strong>Throttle</strong>:
+          <ul>
+            <li>Synchronous invocation → ThrottleError 429</li>
+            <li>Asynchronous invocation → tự động retry rồi vào DLQ</li>
+          </ul>
+        </li>
+        <li>Cần giới hạn cao hơn: mở support ticket với AWS</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0586.jpg" alt="Trang 586" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 586</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Vấn đề Concurrency</div>
+      <p>Nếu không đặt reserved concurrency, nhiều function có thể tranh nhau sử dụng concurrency chung:</p>
+      <div class="diagram-note">ALB + API Gateway + SDK/CLI → 1000 concurrent executions → các function khác bị THROTTLE</div>
+      <div class="tip">Reserved concurrency giúp đảm bảo một function quan trọng luôn có concurrency dành riêng, không bị ảnh hưởng bởi function khác.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0587.jpg" alt="Trang 587" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 587</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Concurrency và Async Invocations</div>
+      <ul>
+        <li>Nếu không đủ concurrency để xử lý toàn bộ event, các request thêm sẽ bị throttle</li>
+        <li>Với throttling error (429) và system error (5xx), Lambda đưa event trở lại queue và retry tối đa <strong>6 giờ</strong></li>
+        <li>Retry interval tăng dần theo exponential backoff: từ 1 giây đến tối đa 5 phút</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0588.jpg" alt="Trang 588" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 588</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cold Starts &amp; Provisioned Concurrency</div>
+      <ul>
+        <li><strong>Cold Start:</strong>
+          <ul>
+            <li>Instance mới → load code và chạy code ngoài handler (init)</li>
+            <li>Init lớn (code, dependencies, SDK) → mất nhiều thời gian</li>
+            <li>Request đầu tiên trên instance mới có <strong>latency cao hơn</strong> các request tiếp theo</li>
+          </ul>
+        </li>
+        <li><strong>Provisioned Concurrency:</strong>
+          <ul>
+            <li>Cấp phát concurrency <strong>trước</strong> khi function được gọi</li>
+            <li>Cold start không bao giờ xảy ra → tất cả invocation có latency thấp</li>
+            <li>Application Auto Scaling có thể quản lý concurrency (theo lịch hoặc target utilization)</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="tip">Cold start trong VPC đã được cải thiện đáng kể từ tháng 10-11/2019.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0589.jpg" alt="Trang 589" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 589</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Reserved và Provisioned Concurrency</div>
+      <p>Biểu đồ minh họa sự khác biệt giữa Reserved Concurrency và Provisioned Concurrency theo tải hệ thống.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0590.jpg" alt="Trang 590" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 590</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda Function Dependencies</div>
+      <ul>
+        <li>Nếu Lambda dùng thư viện bên ngoài (X-Ray SDK, Database Clients...), phải install package và zip cùng code</li>
+        <li>Node.js: dùng npm → thư mục <code>node_modules</code></li>
+        <li>Python: dùng <code>pip --target</code></li>
+        <li>Java: include file <code>.jar</code></li>
+        <li>Upload zip lên Lambda nếu &lt;50MB; nếu lớn hơn → upload lên S3 trước</li>
+        <li>Native library cần compile trên Amazon Linux</li>
+        <li>AWS SDK có sẵn mặc định trong mọi Lambda function</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0591.jpg" alt="Trang 591" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 591</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda và CloudFormation – Inline</div>
+      <ul>
+        <li>Inline function rất đơn giản</li>
+        <li>Dùng thuộc tính <code>Code.ZipFile</code> trong CloudFormation template</li>
+        <li><strong>Không thể</strong> include function dependencies với inline function</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0592.jpg" alt="Trang 592" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 592</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda và CloudFormation – Qua S3</div>
+      <ul>
+        <li>Lưu Lambda zip lên S3</li>
+        <li>Tham chiếu vị trí S3 trong CloudFormation:
+          <ul>
+            <li><code>S3Bucket</code></li>
+            <li><code>S3Key</code>: full path đến file zip</li>
+            <li><code>S3ObjectVersion</code>: nếu dùng versioned bucket</li>
+          </ul>
+        </li>
+        <li>Nếu cập nhật code trên S3 nhưng không cập nhật S3Bucket, S3Key hoặc S3ObjectVersion → CloudFormation <strong>sẽ không update</strong> function</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0593.jpg" alt="Trang 593" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 593</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda và CloudFormation – Nhiều tài khoản</div>
+      <div class="diagram-note">
+        S3 bucket (Account 1) chứa Lambda code → Bucket policy cho phép Account 2, Account 3 → CloudFormation Execution Role của từng account cần quyền get &amp; list S3 bucket đó
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0594.jpg" alt="Trang 594" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 594</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda Container Images</div>
+      <ul>
+        <li>Deploy Lambda function dưới dạng container image tối đa <strong>10GB từ ECR</strong></li>
+        <li>Đóng gói dependencies phức tạp/nặng vào container</li>
+        <li>Base image có sẵn cho: Python, Node.js, Java, .NET, Go, Ruby</li>
+        <li>Có thể tự tạo image nếu implement Lambda Runtime API</li>
+        <li>Test container locally bằng Lambda Runtime Interface Emulator</li>
+        <li>Workflow thống nhất: Application Code + Dependencies → Build → Publish (ECR) → Deploy (Lambda)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0595.jpg" alt="Trang 595" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 595</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda Container Images — Ví dụ Dockerfile</div>
+      <p>Ví dụ build từ base image AWS (Node.js 12):</p>
+      <pre><code>FROM amazon/aws-lambda-nodejs:12
+COPY app.js package*.json ./
+RUN npm install
+CMD [ "app.lambdaHandler" ]</code></pre>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0596.jpg" alt="Trang 596" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 596</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda Container Images — Best Practices</div>
+      <ul>
+        <li><strong>Dùng AWS Base Images:</strong> ổn định, xây trên Amazon Linux 2, được Lambda service cache</li>
+        <li><strong>Multi-Stage Builds:</strong> build code trong image lớn, chỉ copy artifacts cần thiết vào image cuối</li>
+        <li><strong>Từ ổn định đến thay đổi thường xuyên:</strong> đặt thay đổi thường xuyên nhất càng cuối Dockerfile càng tốt</li>
+        <li><strong>Single Repository cho Functions nhiều Layer:</strong> ECR so sánh layer khi push để tránh upload trùng lặp</li>
+        <li>Dùng cho Lambda Function lớn (tối đa 10GB)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0597.jpg" alt="Trang 597" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 597</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Lambda Versions</div>
+      <ul>
+        <li>Khi làm việc với Lambda function, bạn làm trên <code>$LATEST</code></li>
+        <li>Khi sẵn sàng publish, tạo một <strong>version</strong></li>
+        <li>Versions là <strong>immutable</strong> (không thể thay đổi)</li>
+        <li>Versions có số tăng dần và ARN riêng</li>
+        <li>Version = code + configuration (bất biến)</li>
+        <li>Mỗi version của Lambda function đều có thể truy cập độc lập</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0598.jpg" alt="Trang 598" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 598</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Lambda Aliases</div>
+      <ul>
+        <li>Aliases là "con trỏ" đến Lambda function versions</li>
+        <li>Có thể định nghĩa alias "dev", "test", "prod" trỏ đến các version khác nhau</li>
+        <li>Aliases là <strong>mutable</strong> (có thể thay đổi)</li>
+        <li>Aliases cho phép <strong>Canary deployment</strong> bằng cách gán trọng số (weights) cho các versions</li>
+        <li>Aliases giúp cấu hình ổn định cho event triggers / destinations</li>
+        <li>Aliases có ARN riêng</li>
+        <li>Aliases <strong>không thể</strong> tham chiếu đến alias khác</li>
+      </ul>
+      <div class="diagram-note">PROD Alias → V1 (95%) + V2 (5%) — Canary deployment</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0599.jpg" alt="Trang 599" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 599</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda &amp; CodeDeploy</div>
+      <ul>
+        <li>CodeDeploy giúp tự động hóa việc chuyển đổi traffic cho Lambda aliases</li>
+        <li>Tích hợp trong SAM framework</li>
+        <li><strong>Linear:</strong> tăng traffic mỗi N phút cho đến 100%
+          <ul>
+            <li>Linear10PercentEvery3Minutes</li>
+            <li>Linear10PercentEvery10Minutes</li>
+          </ul>
+        </li>
+        <li><strong>Canary:</strong> thử X% rồi 100%
+          <ul>
+            <li>Canary10Percent5Minutes</li>
+            <li>Canary10Percent30Minutes</li>
+          </ul>
+        </li>
+        <li><strong>AllAtOnce:</strong> chuyển ngay lập tức</li>
+        <li>Có thể tạo Pre &amp; Post Traffic hooks để kiểm tra sức khỏe Lambda function</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0600.jpg" alt="Trang 600" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 600</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda &amp; CodeDeploy – AppSpec.yml</div>
+      <ul>
+        <li><code>Name</code> (bắt buộc): tên Lambda function cần deploy</li>
+        <li><code>Alias</code> (bắt buộc): tên alias của Lambda function</li>
+        <li><code>CurrentVersion</code> (bắt buộc): version hiện tại mà traffic đang trỏ đến</li>
+        <li><code>TargetVersion</code> (bắt buộc): version mà traffic sẽ được chuyển đến</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0601.jpg" alt="Trang 601" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 601</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda – Function URL</div>
+      <ul>
+        <li>HTTP(S) endpoint chuyên dụng cho Lambda function</li>
+        <li>URL duy nhất được tạo ra (không bao giờ thay đổi): <code>https://&lt;url-id&gt;.lambda-url.&lt;region&gt;.on.aws</code></li>
+        <li>Gọi qua browser, curl, Postman, hoặc bất kỳ HTTP client nào</li>
+        <li>Chỉ truy cập qua <strong>internet công cộng</strong> (không hỗ trợ PrivateLink)</li>
+        <li>Hỗ trợ Resource-based Policies &amp; CORS</li>
+        <li>Áp dụng cho function alias hoặc $LATEST (không áp dụng cho version cụ thể)</li>
+        <li>Tạo và cấu hình qua AWS Console hoặc AWS API</li>
+        <li>Throttle function bằng Reserved Concurrency</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0602.jpg" alt="Trang 602" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 602</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda – Function URL Security</div>
+      <ul>
+        <li><strong>Resource-based Policy:</strong> phân quyền cho tài khoản khác / CIDR / IAM principals</li>
+        <li><strong>CORS:</strong> cần cấu hình khi gọi Lambda Function URL từ domain khác</li>
+      </ul>
+      <div class="diagram-note">Ví dụ: S3 Bucket (example.com) → CloudFront → Users, Lambda Function URL (api.example.com)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0603.jpg" alt="Trang 603" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 603</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda Function URL – AuthType NONE</div>
+      <ul>
+        <li><strong>AuthType NONE:</strong> cho phép truy cập public, không cần xác thực</li>
+        <li>Resource-based Policy vẫn có hiệu lực (phải cấp quyền public access)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0604.jpg" alt="Trang 604" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 604</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda Function URL – AuthType AWS_IAM</div>
+      <ul>
+        <li><strong>AuthType AWS_IAM:</strong> dùng IAM để xác thực và phân quyền request</li>
+        <li>Cả Identity-based Policy và Resource-based Policy đều được đánh giá</li>
+        <li>Principal phải có quyền <code>lambda:InvokeFunctionUrl</code></li>
+        <li>Cùng account: Identity-based Policy <strong>HOẶC</strong> Resource-based Policy = ALLOW là đủ</li>
+        <li>Cross account: cần cả Identity-based Policy <strong>VÀ</strong> Resource-based Policy = ALLOW</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0605.jpg" alt="Trang 605" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 605</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lambda và CodeGuru Profiling</div>
+      <ul>
+        <li>Phân tích hiệu suất runtime của Lambda function bằng CodeGuru Profiler</li>
+        <li>CodeGuru tạo một Profiler Group cho Lambda function</li>
+        <li>Hỗ trợ Java và Python runtime</li>
+        <li>Bật từ AWS Lambda Console</li>
+        <li>Khi bật, Lambda tự động thêm:
+          <ul>
+            <li>CodeGuru Profiler layer vào function</li>
+            <li>Environment variables vào function</li>
+            <li>Policy <code>AmazonCodeGuruProfilerAgentAccess</code> vào function</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0606.jpg" alt="Trang 606" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 606</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Lambda Limits — Theo Region</div>
+      <ul>
+        <li><strong>Thực thi (Execution):</strong>
+          <ul>
+            <li>Memory: 128MB – 10GB (bước 1MB)</li>
+            <li>Thời gian thực thi tối đa: 900 giây (15 phút)</li>
+            <li>Environment variables: 4KB</li>
+            <li>Disk capacity trong /tmp: 512MB – 10GB</li>
+            <li>Concurrent executions: 1000 (có thể tăng)</li>
+          </ul>
+        </li>
+        <li><strong>Deployment:</strong>
+          <ul>
+            <li>Function deployment size (compressed .zip): 50MB</li>
+            <li>Uncompressed deployment (code + dependencies): 250MB</li>
+            <li>Có thể dùng /tmp để load file lúc startup</li>
+            <li>Size của environment variables: 4KB</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0607.jpg" alt="Trang 607" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 607</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Lambda Best Practices</div>
+      <ul>
+        <li><strong>Đặt công việc nặng ngoài handler:</strong>
+          <ul>
+            <li>Kết nối database ngoài handler</li>
+            <li>Khởi tạo AWS SDK ngoài handler</li>
+            <li>Load dependencies/datasets ngoài handler</li>
+          </ul>
+        </li>
+        <li><strong>Dùng environment variables cho:</strong>
+          <ul>
+            <li>Database Connection Strings, S3 bucket — không hardcode trong code</li>
+            <li>Passwords, sensitive values — mã hóa bằng KMS</li>
+          </ul>
+        </li>
+        <li>Giảm thiểu kích thước deployment package (chỉ những gì cần thiết)</li>
+        <li>Chia nhỏ function nếu cần</li>
+        <li>Nhớ các Lambda limits</li>
+        <li>Dùng Layers khi cần thiết</li>
+        <li><strong>Tránh recursive code</strong> — Lambda function không bao giờ nên gọi chính nó</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div><!-- end slide-container -->

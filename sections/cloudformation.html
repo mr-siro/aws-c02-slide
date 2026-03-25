@@ -1,0 +1,885 @@
+<!-- ===== SECTION: CloudFormation ===== -->
+<div id="cloudformation" class="section-header">
+  <h2>AWS CloudFormation</h2>
+  <span class="badge">Trang 384 – 431</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0384.jpg" alt="Trang 384" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 384</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS CloudFormation</div>
+      <p>Quản lý infrastructure của bạn <strong>dưới dạng code (Infrastructure as Code)</strong>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0385.jpg" alt="Trang 385" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 385</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS CloudFormation – Tổng quan</div>
+      <ul>
+        <li>CloudFormation là cách <strong>declarative</strong> (khai báo) để mô tả AWS infrastructure — hỗ trợ hầu hết resources</li>
+        <li>Ví dụ trong template bạn khai báo:
+          <ul>
+            <li>Tôi muốn một security group</li>
+            <li>Tôi muốn 2 EC2 instances dùng security group đó</li>
+            <li>Tôi muốn 2 Elastic IPs cho các EC2 đó</li>
+            <li>Tôi muốn một S3 bucket</li>
+            <li>Tôi muốn một ELB phía trước các EC2 đó</li>
+          </ul>
+        </li>
+        <li>CloudFormation tạo tất cả cho bạn, <strong>đúng thứ tự</strong>, đúng cấu hình</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0386.jpg" alt="Trang 386" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 386</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – Ví dụ Template</div>
+      <div class="diagram-note">Xem ví dụ template trong slide gốc (Infrastructure Composer). Template định nghĩa EC2 instance + Security Group + Elastic IP theo cấu trúc YAML/JSON.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0387.jpg" alt="Trang 387" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 387</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lợi ích của CloudFormation (1/2)</div>
+      <h3>Infrastructure as Code:</h3>
+      <ul>
+        <li>Không tạo resources thủ công — kiểm soát tốt hơn</li>
+        <li>Code có thể version control (Git)</li>
+        <li>Thay đổi infrastructure được review qua code</li>
+      </ul>
+      <h3>Chi phí:</h3>
+      <ul>
+        <li>Mỗi resource trong stack được tag với identifier — dễ theo dõi chi phí từng stack</li>
+        <li>Có thể ước tính chi phí từ CloudFormation template</li>
+        <li>Chiến lược tiết kiệm: ở Dev, tự động xóa templates lúc 5h chiều và tái tạo lúc 8h sáng</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0388.jpg" alt="Trang 388" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 388</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lợi ích của CloudFormation (2/2)</div>
+      <h3>Năng suất:</h3>
+      <ul>
+        <li>Xóa và tái tạo infrastructure trên cloud nhanh chóng</li>
+        <li>Tự động tạo Diagram từ template</li>
+        <li>Lập trình declarative (không cần lo thứ tự và orchestration)</li>
+        <li>Separation of concerns: nhiều stacks cho nhiều apps và layers (VPC stack, Network stack, App stack)</li>
+      </ul>
+      <h3>Không cần phát minh lại bánh xe:</h3>
+      <ul>
+        <li>Tận dụng templates có sẵn trên internet</li>
+        <li>Tận dụng tài liệu AWS</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0389.jpg" alt="Trang 389" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 389</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation hoạt động như thế nào?</div>
+      <ul>
+        <li>Templates phải được upload lên <strong>S3</strong> trước, sau đó được tham chiếu trong CloudFormation</li>
+        <li>Để cập nhật template: không thể sửa template cũ — phải upload <strong>version mới</strong></li>
+        <li>Stacks được định danh bằng tên</li>
+        <li><strong>Xóa stack = xóa toàn bộ resources</strong> được tạo bởi CloudFormation</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0390.jpg" alt="Trang 390" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 390</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Deploy CloudFormation Templates</div>
+      <h3>Thủ công:</h3>
+      <ul>
+        <li>Sửa templates trong Infrastructure Composer hoặc code editor</li>
+        <li>Dùng console để nhập parameters</li>
+        <li>Dùng cho học tập và thử nghiệm</li>
+      </ul>
+      <h3>Tự động (khuyến nghị):</h3>
+      <ul>
+        <li>Sửa templates dưới dạng file YAML</li>
+        <li>Dùng <strong>AWS CLI</strong> để deploy, hoặc dùng CD tool</li>
+        <li>Phù hợp khi muốn tự động hóa hoàn toàn</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0391.jpg" alt="Trang 391" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 391</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – Building Blocks</div>
+      <h3>Template Components:</h3>
+      <ul>
+        <li><code>AWSTemplateFormatVersion</code>: version của template (thường <code>"2010-09-09"</code>)</li>
+        <li><code>Description</code>: mô tả template</li>
+        <li><code>Resources</code> <strong>(BẮT BUỘC)</strong>: khai báo các AWS resources</li>
+        <li><code>Parameters</code>: đầu vào động cho template</li>
+        <li><code>Mappings</code>: biến tĩnh trong template</li>
+        <li><code>Outputs</code>: tham chiếu đến những gì đã tạo</li>
+        <li><code>Conditions</code>: điều kiện để tạo resources</li>
+      </ul>
+      <h3>Template Helpers:</h3>
+      <ul>
+        <li>References và Functions (Intrinsic Functions)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0392.jpg" alt="Trang 392" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 392</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Ví dụ nhập môn</div>
+      <div class="diagram-note">Tạo một EC2 instance đơn giản + Security Group với port 22 (SSH) và port 80 (HTTP). Xem chi tiết code trong slide gốc.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0393.jpg" alt="Trang 393" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 393</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">YAML Crash Course</div>
+      <ul>
+        <li>CloudFormation hỗ trợ <strong>YAML</strong> và JSON — YAML được khuyến nghị (dễ đọc hơn)</li>
+        <li>YAML hỗ trợ: key-value pairs, nested objects, arrays, multi-line strings, comments</li>
+      </ul>
+      <div class="note">JSON không phù hợp với CloudFormation do cú pháp cồng kềnh. Hãy dùng YAML.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0394.jpg" alt="Trang 394" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 394</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – Resources</div>
+      <ul>
+        <li>Resources là <strong>phần core</strong> (bắt buộc) của CloudFormation template</li>
+        <li>Đại diện cho các AWS components sẽ được tạo và cấu hình</li>
+        <li>Resources được khai báo và có thể <strong>tham chiếu lẫn nhau</strong></li>
+        <li>AWS tự lo việc tạo, cập nhật và xóa resources đúng thứ tự</li>
+        <li>Có hơn <strong>700 loại resources</strong></li>
+        <li>Định danh dạng: <code>service-provider::service-name::data-type-name</code> (ví dụ: <code>AWS::EC2::Instance</code>)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0395.jpg" alt="Trang 395" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 395</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Tìm tài liệu Resources ở đâu?</div>
+      <ul>
+        <li>Tất cả 700+ resources có tài liệu tại: <code>docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-template-resource-type-ref.html</code></li>
+        <li>Chỉ cần đọc docs theo từng resource cần dùng</li>
+        <li>Ví dụ EC2 Instance: <code>aws-resource-ec2-instance.html</code></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0396.jpg" alt="Trang 396" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 396</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Phân tích CloudFormation Template</div>
+      <div class="diagram-note">Tham khảo docs chính thức: aws-resource-ec2-instance.html · aws-resource-ec2-securitygroup.html · aws-resource-ec2-eip.html để hiểu cú pháp từng resource type.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0397.jpg" alt="Trang 397" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 397</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – FAQ về Resources</div>
+      <ul>
+        <li><strong>Có thể tạo số lượng resources động không?</strong> — Có, dùng <strong>CloudFormation Macros và Transform</strong> (ngoài phạm vi khóa học này)</li>
+        <li><strong>Mọi AWS Service đều được hỗ trợ không?</strong> — Gần như tất cả. Một số ít chưa có thể dùng <strong>CloudFormation Custom Resources</strong> để thay thế</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0398.jpg" alt="Trang 398" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 398</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – Parameters</div>
+      <ul>
+        <li>Parameters là cách cung cấp <strong>đầu vào động</strong> cho CloudFormation template</li>
+        <li>Quan trọng khi:
+          <ul>
+            <li>Muốn tái sử dụng template trong nhiều team</li>
+            <li>Có giá trị không biết trước khi deploy</li>
+          </ul>
+        </li>
+        <li>Parameters cực kỳ mạnh mẽ, có kiểm soát chặt chẽ và ngăn ngừa lỗi nhờ <strong>type validation</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0399.jpg" alt="Trang 399" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 399</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Khi nào dùng Parameter?</div>
+      <div class="tip">Hỏi bản thân: "Cấu hình này có khả năng thay đổi trong tương lai không?" — Nếu có, hãy làm parameter. Bạn sẽ không phải upload lại template khi muốn thay đổi.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0400.jpg" alt="Trang 400" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 400</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – Cài đặt Parameters</div>
+      <h3>Các kiểu Type:</h3>
+      <ul>
+        <li>String, Number, CommaDelimitedList, List&lt;Number&gt;</li>
+        <li>AWS-Specific Parameter (bắt lỗi giá trị không hợp lệ)</li>
+        <li>SSM Parameter (lấy giá trị từ SSM Parameter Store)</li>
+      </ul>
+      <h3>Cài đặt kiểm soát:</h3>
+      <ul>
+        <li>Description, ConstraintDescription, Min/MaxLength, Min/MaxValue</li>
+        <li>Default, AllowedValues (array), AllowedPattern (regex)</li>
+        <li><strong>NoEcho</strong>: ẩn giá trị (dùng cho mật khẩu)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0401.jpg" alt="Trang 401" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 401</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – Ví dụ Parameters</div>
+      <div class="diagram-note">Xem ví dụ trong slide gốc: sử dụng AllowedValues để giới hạn lựa chọn, và NoEcho để ẩn giá trị nhạy cảm (passwords).</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0402.jpg" alt="Trang 402" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 402</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cách tham chiếu Parameter</div>
+      <ul>
+        <li>Dùng hàm <code>Fn::Ref</code> để tham chiếu parameter</li>
+        <li>Parameters có thể dùng ở bất kỳ đâu trong template</li>
+        <li>Cú pháp rút gọn trong YAML: <code>!Ref</code></li>
+        <li>Hàm cũng có thể tham chiếu các elements khác trong template</li>
+      </ul>
+      <div class="code-block">SecurityGroup:
+  Type: AWS::EC2::SecurityGroup
+  Properties:
+    GroupDescription: !Ref MySecurityGroupDescription</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0403.jpg" alt="Trang 403" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 403</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – Pseudo Parameters</div>
+      <p>AWS cung cấp các Pseudo Parameters có sẵn trong mọi template:</p>
+      <ul>
+        <li><code>AWS::AccountId</code> → ID tài khoản AWS (ví dụ: <code>123456789012</code>)</li>
+        <li><code>AWS::Region</code> → Region hiện tại (ví dụ: <code>us-east-1</code>)</li>
+        <li><code>AWS::StackId</code> → ARN của stack</li>
+        <li><code>AWS::StackName</code> → Tên stack</li>
+        <li><code>AWS::NotificationARNs</code> → Danh sách ARN SNS</li>
+        <li><code>AWS::NoValue</code> → Không trả về giá trị</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0404.jpg" alt="Trang 404" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 404</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – Mappings</div>
+      <ul>
+        <li>Mappings là <strong>biến tĩnh</strong> trong CloudFormation template</li>
+        <li>Rất tiện để phân biệt giữa các environments (dev/prod), regions, AMI types...</li>
+        <li>Tất cả giá trị được <strong>hardcoded</strong> trong template</li>
+      </ul>
+      <div class="note">Ví dụ: map AMI ID theo region — mỗi region có AMI ID khác nhau</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0405.jpg" alt="Trang 405" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 405</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Truy cập giá trị Mapping (Fn::FindInMap)</div>
+      <ul>
+        <li>Dùng <code>Fn::FindInMap</code> để lấy giá trị từ key cụ thể</li>
+        <li>Cú pháp: <code>!FindInMap [ MapName, TopLevelKey, SecondLevelKey ]</code></li>
+      </ul>
+      <div class="code-block">ImageId: !FindInMap [RegionMap, !Ref "AWS::Region", AMI]</div>
+      <div class="tip">Mappings đặc biệt phù hợp cho AMI IDs vì AMI là region-specific</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0406.jpg" alt="Trang 406" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 406</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Mappings vs. Parameters — Khi nào dùng?</div>
+      <ul>
+        <li><strong>Mappings</strong>: dùng khi biết trước tất cả giá trị và có thể suy ra từ biến như Region, AZ, AWS Account, Environment (dev/prod). Kiểm soát template chặt chẽ hơn.</li>
+        <li><strong>Parameters</strong>: dùng khi giá trị thực sự là user-specific (không đoán trước được)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0407.jpg" alt="Trang 407" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 407</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – Outputs</div>
+      <ul>
+        <li>Section Outputs khai báo các giá trị output tùy chọn, có thể <strong>import vào stacks khác</strong></li>
+        <li>Xem outputs trong AWS Console hoặc AWS CLI</li>
+        <li>Ví dụ: Network Stack output VPC ID và Subnet IDs → App Stack import vào</li>
+        <li>Cách tốt nhất để <strong>cộng tác cross-stack</strong> — mỗi chuyên gia quản lý phần stack của mình</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0408.jpg" alt="Trang 408" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 408</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – Outputs (Ví dụ)</div>
+      <div class="diagram-note">Tạo SSH Security Group trong một template, sau đó export output (SecurityGroup ID) để các stacks khác có thể import và sử dụng.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0409.jpg" alt="Trang 409" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 409</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – Cross-Stack Reference</div>
+      <ul>
+        <li>Template thứ hai dùng <code>Fn::ImportValue</code> để import giá trị từ stack khác</li>
+        <li><strong>Không thể xóa stack nguồn</strong> cho đến khi tất cả references đến nó đã bị xóa</li>
+      </ul>
+      <div class="code-block">SecurityGroup: !ImportValue SSHSecurityGroupExport</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0410.jpg" alt="Trang 410" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 410</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – Conditions</div>
+      <ul>
+        <li>Conditions kiểm soát việc tạo resources hoặc outputs dựa trên điều kiện</li>
+        <li>Điều kiện phổ biến: Environment (dev/test/prod), AWS Region, giá trị parameter</li>
+        <li>Mỗi condition có thể tham chiếu condition khác, parameter value hoặc mapping</li>
+      </ul>
+      <div class="note">Ví dụ: chỉ tạo EBS Volume khi environment là "prod"</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0411.jpg" alt="Trang 411" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 411</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Định nghĩa Condition</div>
+      <p>Condition functions hỗ trợ:</p>
+      <ul>
+        <li><code>Fn::And</code></li>
+        <li><code>Fn::Equals</code></li>
+        <li><code>Fn::If</code></li>
+        <li><code>Fn::Not</code></li>
+        <li><code>Fn::Or</code></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0412.jpg" alt="Trang 412" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 412</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Sử dụng Condition</div>
+      <div class="diagram-note">Áp dụng Condition vào resources / outputs. Ví dụ: <code>Condition: IsProd</code> trên một resource → resource chỉ được tạo khi điều kiện đúng.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0413.jpg" alt="Trang 413" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 413</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – Intrinsic Functions</div>
+      <p><strong>Phải biết (in đậm):</strong></p>
+      <ul>
+        <li><code>!Ref</code> / <code>Fn::Ref</code> — tham chiếu parameter hoặc resource</li>
+        <li><code>Fn::GetAtt</code> — lấy attribute của resource</li>
+        <li><code>Fn::FindInMap</code> — tra cứu mapping</li>
+        <li><code>Fn::ImportValue</code> — import output từ stack khác</li>
+        <li><code>Fn::Join</code> — nối chuỗi</li>
+        <li><code>Fn::Sub</code> — thay thế biến trong chuỗi</li>
+        <li>Condition Functions (<code>Fn::If</code>, <code>Fn::Not</code>, <code>Fn::Equals</code>...)</li>
+      </ul>
+      <p>Các hàm khác: <code>Fn::Base64</code>, <code>Fn::Cidr</code>, <code>Fn::GetAZs</code>, <code>Fn::Select</code>, <code>Fn::Split</code>...</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0414.jpg" alt="Trang 414" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 414</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Fn::Ref</div>
+      <ul>
+        <li>Tham chiếu <strong>Parameters</strong>: trả về giá trị của parameter</li>
+        <li>Tham chiếu <strong>Resources</strong>: trả về physical ID của resource (ví dụ: EC2 Instance ID)</li>
+        <li>Cú pháp YAML: <code>!Ref TenResource</code></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0415.jpg" alt="Trang 415" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 415</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Fn::GetAtt</div>
+      <ul>
+        <li>Lấy <strong>attributes</strong> của resource đã tạo</li>
+        <li>Tham khảo docs để biết attributes của từng resource</li>
+        <li>Ví dụ: lấy AZ của EC2 instance: <code>!GetAtt EC2Instance.AvailabilityZone</code></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0416.jpg" alt="Trang 416" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 416</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Fn::FindInMap</div>
+      <ul>
+        <li>Tra cứu giá trị từ Mapping theo key</li>
+        <li>Cú pháp: <code>!FindInMap [ MapName, TopLevelKey, SecondLevelKey ]</code></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0417.jpg" alt="Trang 417" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 417</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Fn::ImportValue</div>
+      <ul>
+        <li>Import các giá trị đã được export từ stacks khác</li>
+        <li>Cú pháp: <code>!ImportValue TenExport</code></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0418.jpg" alt="Trang 418" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 418</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Fn::Base64</div>
+      <ul>
+        <li>Chuyển đổi String sang dạng <strong>Base64</strong></li>
+        <li>Use case phổ biến: truyền encoded data vào thuộc tính <code>UserData</code> của EC2 Instance</li>
+      </ul>
+      <div class="code-block">UserData:
+  Fn::Base64: |
+    #!/bin/bash
+    yum update -y
+    yum install -y httpd</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0419.jpg" alt="Trang 419" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 419</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Condition Functions</div>
+      <p>Các hàm logic cho Conditions:</p>
+      <ul>
+        <li><code>Fn::And</code> — VÀ (logic AND)</li>
+        <li><code>Fn::Equals</code> — so sánh bằng</li>
+        <li><code>Fn::If</code> — rẽ nhánh điều kiện</li>
+        <li><code>Fn::Not</code> — phủ định</li>
+        <li><code>Fn::Or</code> — HOẶC (logic OR)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0420.jpg" alt="Trang 420" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 420</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – Rollbacks</div>
+      <h3>Stack Creation Fails:</h3>
+      <ul>
+        <li>Mặc định: <strong>rollback toàn bộ</strong> (xóa những gì đã tạo). Xem log để tìm nguyên nhân.</li>
+        <li>Tùy chọn: tắt rollback để debug</li>
+      </ul>
+      <h3>Stack Update Fails:</h3>
+      <ul>
+        <li>Stack tự động rollback về trạng thái hoạt động cuối cùng đã biết</li>
+        <li>Xem log để hiểu lỗi</li>
+      </ul>
+      <h3>Rollback thất bại:</h3>
+      <ul>
+        <li>Fix resources thủ công, sau đó dùng API <strong>ContinueUpdateRollback</strong> từ Console hoặc CLI</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0421.jpg" alt="Trang 421" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 421</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – Service Role</div>
+      <ul>
+        <li>IAM Role cho phép CloudFormation tạo/cập nhật/xóa stack resources thay mặt bạn</li>
+        <li>Cho phép users tạo/cập nhật/xóa stack resources <strong>dù không có quyền trực tiếp</strong> với các resources đó</li>
+        <li>Use case: áp dụng principle of least privilege mà không cần cấp quá nhiều quyền cho user</li>
+        <li>User phải có quyền <code>iam:PassRole</code></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0422.jpg" alt="Trang 422" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 422</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – Capabilities</div>
+      <ul>
+        <li><strong>CAPABILITY_IAM / CAPABILITY_NAMED_IAM</strong>: bắt buộc khi template tạo/cập nhật IAM resources (IAM User, Role, Group, Policy...). Dùng CAPABILITY_NAMED_IAM nếu resources được đặt tên.</li>
+        <li><strong>CAPABILITY_AUTO_EXPAND</strong>: bắt buộc khi template có Macros hoặc Nested Stacks (stacks lồng nhau)</li>
+        <li><strong>InsufficientCapabilitiesException</strong>: lỗi khi deploy nếu chưa acknowledge capabilities cần thiết</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0423.jpg" alt="Trang 423" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 423</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – DeletionPolicy Delete</div>
+      <ul>
+        <li><strong>DeletionPolicy</strong>: kiểm soát điều gì xảy ra khi stack bị xóa hoặc resource bị loại bỏ khỏi template</li>
+        <li>Mặc định: <code>DeletionPolicy=Delete</code> — resource bị xóa</li>
+        <li>Lưu ý: Delete không hoạt động với S3 bucket nếu bucket chưa empty</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0424.jpg" alt="Trang 424" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 424</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – DeletionPolicy Retain</div>
+      <ul>
+        <li><code>DeletionPolicy=Retain</code>: giữ nguyên resource khi CloudFormation stack bị xóa</li>
+        <li>Hoạt động với mọi loại resource</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0425.jpg" alt="Trang 425" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 425</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – DeletionPolicy Snapshot</div>
+      <ul>
+        <li><code>DeletionPolicy=Snapshot</code>: tạo snapshot cuối cùng trước khi xóa resource</li>
+        <li>Hỗ trợ: EBS Volume, ElastiCache Cluster, ElastiCache ReplicationGroup, RDS DBInstance, RDS DBCluster, Redshift Cluster, Neptune DBCluster, DocumentDB DBCluster</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0426.jpg" alt="Trang 426" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 426</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – Stack Policies</div>
+      <ul>
+        <li>Mặc định: tất cả update actions đều được phép trên mọi resources</li>
+        <li><strong>Stack Policy</strong>: JSON document định nghĩa các update actions được phép trên resources cụ thể</li>
+        <li>Bảo vệ resources khỏi cập nhật không mong muốn</li>
+        <li>Khi đặt Stack Policy: tất cả resources bị bảo vệ mặc định; phải khai báo <strong>explicit ALLOW</strong> cho resources muốn cập nhật</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0427.jpg" alt="Trang 427" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 427</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – Termination Protection</div>
+      <ul>
+        <li>Bật <strong>TerminationProtection</strong> để ngăn xóa nhầm CloudFormation Stack</li>
+        <li>Phải tắt Termination Protection trước khi có thể xóa stack</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0428.jpg" alt="Trang 428" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 428</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – Custom Resources</div>
+      <p>Dùng để:</p>
+      <ul>
+        <li>Định nghĩa resources chưa được CloudFormation hỗ trợ</li>
+        <li>Logic provisioning tùy chỉnh cho resources ngoài CloudFormation (on-premises, 3rd party)</li>
+        <li>Chạy custom scripts lúc create/update/delete qua Lambda function (ví dụ: empty S3 bucket trước khi xóa)</li>
+      </ul>
+      <ul>
+        <li>Định nghĩa trong template bằng <code>AWS::CloudFormation::CustomResource</code> hoặc <code>Custom::MyCustomTypeName</code> (khuyến nghị)</li>
+        <li>Backed bởi <strong>Lambda function</strong> (phổ biến nhất) hoặc SNS topic</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0429.jpg" alt="Trang 429" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 429</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Định nghĩa Custom Resource</div>
+      <ul>
+        <li><strong>ServiceToken</strong>: chỉ định nơi CloudFormation gửi requests đến — Lambda ARN hoặc SNS ARN (bắt buộc, phải cùng region)</li>
+        <li>Input data parameters (tùy chọn)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0430.jpg" alt="Trang 430" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 430</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Use Case – Xóa nội dung S3 bucket</div>
+      <ul>
+        <li>Không thể xóa S3 bucket khi còn objects bên trong</li>
+        <li>Giải pháp: tạo Custom Resource backed bởi Lambda function để <strong>empty bucket trước khi xóa</strong></li>
+      </ul>
+      <div class="diagram-note">User xóa stack → CloudFormation kích hoạt Custom Resource → Lambda function empty S3 bucket → CloudFormation xóa S3 bucket thành công</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0431.jpg" alt="Trang 431" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 431</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation – StackSets</div>
+      <ul>
+        <li>Tạo, cập nhật hoặc xóa stacks <strong>trên nhiều accounts và regions</strong> bằng một thao tác duy nhất</li>
+        <li>Khi update StackSet → tất cả stack instances liên quan đều được cập nhật</li>
+        <li>Có thể áp dụng cho tất cả accounts trong AWS Organization</li>
+        <li>Chỉ <strong>Administrator account</strong> (hoặc Delegated Administrator) mới có thể tạo StackSets</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div><!-- end CloudFormation slide-container -->

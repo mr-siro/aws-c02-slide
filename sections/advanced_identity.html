@@ -1,0 +1,390 @@
+<!-- ===== SECTION: Advanced Identity ===== -->
+<div id="advanced_identity" class="section-header">
+  <h2>Advanced Identity in AWS</h2>
+  <span class="badge">Trang 815 – 836</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0815.jpg" alt="Trang 815" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 815</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Advanced Identity in AWS</div>
+      <p>Quản lý danh tính nâng cao trong AWS: STS, IAM Best Practices, và Active Directory.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0816.jpg" alt="Trang 816" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 816</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS STS — Security Token Service</div>
+      <ul>
+        <li>Cấp quyền truy cập AWS resources tạm thời, giới hạn (tối đa 1 giờ)</li>
+        <li><strong>AssumeRole:</strong> assume role trong cùng account hoặc cross-account</li>
+        <li><strong>AssumeRoleWithSAML:</strong> trả credentials cho user đăng nhập bằng SAML</li>
+        <li><strong>AssumeRoleWithWebIdentity:</strong> trả credentials cho user đăng nhập với IdP (Facebook, Google, OIDC) — AWS khuyến nghị dùng Cognito Identity Pools thay thế</li>
+        <li><strong>GetSessionToken:</strong> dành cho MFA, từ user hoặc root account</li>
+        <li><strong>GetFederationToken:</strong> lấy temporary credentials cho federated user</li>
+        <li><strong>GetCallerIdentity:</strong> trả thông tin IAM user hoặc role trong API call</li>
+        <li><strong>DecodeAuthorizationMessage:</strong> giải mã thông báo lỗi khi AWS API bị từ chối</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0817.jpg" alt="Trang 817" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 817</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Sử dụng STS để Assume Role</div>
+      <ul>
+        <li>Định nghĩa IAM Role trong account hoặc cross-account</li>
+        <li>Xác định các principal được phép truy cập IAM Role này</li>
+        <li>Dùng AWS STS để lấy credentials và mạo danh IAM Role (AssumeRole API)</li>
+        <li>Temporary credentials có hiệu lực từ <strong>15 phút đến 1 giờ</strong></li>
+      </ul>
+      <div class="diagram-note">IAM user → AssumeRole API → AWS STS → temporary security credentials → Role (same hoặc other account)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0818.jpg" alt="Trang 818" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 818</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cross-Account Access với STS</div>
+      <p>Minh họa quy trình truy cập cross-account: định nghĩa IAM Role ở account đích, cấp quyền AssumeRole cho account nguồn, dùng STS để lấy temporary credentials và thực hiện các API calls trên account đích.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0819.jpg" alt="Trang 819" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 819</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">STS với MFA</div>
+      <ul>
+        <li>Dùng <strong>GetSessionToken</strong> từ STS</li>
+        <li>IAM policy phù hợp với IAM Condition: <code>aws:MultiFactorAuthPresent:true</code></li>
+        <li>GetSessionToken trả về:
+          <ul>
+            <li>Access ID</li>
+            <li>Secret Key</li>
+            <li>Session Token</li>
+            <li>Expiration date</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0820.jpg" alt="Trang 820" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 820</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">IAM Best Practices — Tổng quát</div>
+      <ul>
+        <li>Không bao giờ dùng Root Credentials, bật MFA cho Root Account</li>
+        <li>Áp dụng <strong>Least Privilege</strong> (quyền tối thiểu cần thiết)</li>
+        <li>Không bao giờ cấp policy với quyền <code>*</code> cho một service</li>
+        <li>Theo dõi API calls của user trong CloudTrail (đặc biệt các Denied calls)</li>
+        <li>Không bao giờ lưu trữ IAM key credentials trên bất kỳ máy nào ngoài máy cá nhân hoặc on-premise server</li>
+        <li>On-premise server: best practice là gọi STS để lấy temporary security credentials</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0821.jpg" alt="Trang 821" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 821</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">IAM Best Practices — IAM Roles</div>
+      <ul>
+        <li>EC2 instances nên có role riêng</li>
+        <li>Lambda functions nên có role riêng</li>
+        <li>ECS Tasks nên có role riêng (<code>ECS_ENABLE_TASK_IAM_ROLE=true</code>)</li>
+        <li>CodeBuild nên có service role riêng</li>
+        <li>Tạo role với quyền tối thiểu cho bất kỳ service nào cần</li>
+        <li>Tạo một role riêng cho mỗi application/lambda function (không tái sử dụng role)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0822.jpg" alt="Trang 822" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 822</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">IAM Best Practices — Cross-Account Access</div>
+      <ul>
+        <li>Định nghĩa IAM Role cho account khác truy cập</li>
+        <li>Xác định account nào được phép truy cập IAM Role này</li>
+        <li>Dùng STS (AssumeRole API) để lấy temporary credentials mạo danh IAM Role</li>
+        <li>Temporary credentials có hiệu lực từ 15 phút đến 1 giờ</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0823.jpg" alt="Trang 823" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 823</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Advanced IAM — Authorization Model</div>
+      <p>Quy trình đánh giá policy (đơn giản hóa):</p>
+      <ol>
+        <li>Nếu có <strong>explicit DENY</strong> → kết thúc với DENY</li>
+        <li>Nếu có <strong>ALLOW</strong> → kết thúc với ALLOW</li>
+        <li>Còn lại → DENY (implicit deny)</li>
+      </ol>
+      <p>Decision bắt đầu ở DENY → đánh giá toàn bộ policies applicable → kiểm tra Explicit Deny → kiểm tra Allow → quyết định cuối.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0824.jpg" alt="Trang 824" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 824</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">IAM Policies &amp; S3 Bucket Policies</div>
+      <ul>
+        <li>IAM Policies được gắn vào users, roles, groups</li>
+        <li>S3 Bucket Policies được gắn vào buckets</li>
+        <li>Khi đánh giá quyền thực hiện thao tác X trên bucket: <strong>hợp nhất (union)</strong> IAM Policies và S3 Bucket Policies được đánh giá</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0825.jpg" alt="Trang 825" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 825</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Ví dụ 1</div>
+      <ul>
+        <li>IAM Role gắn vào EC2 instance, cho phép RW vào "my_bucket"</li>
+        <li>Không có S3 Bucket Policy</li>
+        <li>⇒ EC2 instance <strong>có thể</strong> đọc và ghi vào "my_bucket"</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0826.jpg" alt="Trang 826" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 826</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Ví dụ 2</div>
+      <ul>
+        <li>IAM Role gắn vào EC2 instance, cho phép RW vào "my_bucket"</li>
+        <li>S3 Bucket Policy có explicit deny cho IAM Role đó</li>
+        <li>⇒ EC2 instance <strong>không thể</strong> đọc/ghi vào "my_bucket" (explicit deny thắng)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0827.jpg" alt="Trang 827" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 827</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Ví dụ 3</div>
+      <ul>
+        <li>IAM Role gắn vào EC2 instance, không có S3 bucket permissions</li>
+        <li>S3 Bucket Policy có explicit RW allow cho IAM Role đó</li>
+        <li>⇒ EC2 instance <strong>có thể</strong> đọc và ghi vào "my_bucket"</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0828.jpg" alt="Trang 828" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 828</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Ví dụ 4</div>
+      <ul>
+        <li>IAM Role gắn vào EC2 instance, có explicit deny S3 bucket permissions</li>
+        <li>S3 Bucket Policy có explicit RW allow cho IAM Role đó</li>
+        <li>⇒ EC2 instance <strong>không thể</strong> đọc/ghi vào "my_bucket" (explicit deny thắng)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0829.jpg" alt="Trang 829" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 829</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Dynamic Policies với IAM</div>
+      <p>Làm thế nào cấp cho mỗi user một thư mục <code>/home/&lt;user&gt;</code> trong S3?</p>
+      <ul>
+        <li><strong>Cách 1 (không hiệu quả):</strong> Tạo riêng một IAM policy cho từng user → không scale được</li>
+        <li><strong>Cách 2 (tốt hơn):</strong> Tạo một dynamic policy với IAM, dùng biến đặc biệt <code>${aws:username}</code></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0830.jpg" alt="Trang 830" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 830</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Ví dụ Dynamic Policy</div>
+      <p>Policy sử dụng biến <code>${aws:username}</code> để tự động áp dụng đúng đường dẫn S3 cho từng IAM user, giúp quản lý quyền truy cập per-user mà chỉ cần một policy duy nhất.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0831.jpg" alt="Trang 831" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 831</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Inline vs Managed Policies</div>
+      <ul>
+        <li><strong>AWS Managed Policy:</strong> Được AWS quản lý, phù hợp cho power users và administrators, được cập nhật khi có services/APIs mới</li>
+        <li><strong>Customer Managed Policy:</strong> Best practice, có thể tái sử dụng, áp dụng cho nhiều principals, version control &amp; rollback, quản lý tập trung</li>
+        <li><strong>Inline Policy:</strong> Quan hệ 1-1 chặt chẽ với principal, bị xóa khi xóa IAM principal</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0832.jpg" alt="Trang 832" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 832</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cấp quyền Pass Role cho AWS Service</div>
+      <ul>
+        <li>Để cấu hình nhiều AWS services, phải pass một IAM role cho service đó (chỉ xảy ra một lần lúc setup)</li>
+        <li>Service sau đó sẽ assume role và thực hiện các hành động</li>
+        <li>Ví dụ: pass role cho EC2 instance, Lambda function, ECS task, CodePipeline</li>
+        <li>Cần quyền IAM: <code>iam:PassRole</code></li>
+        <li>Thường đi kèm với <code>iam:GetRole</code> để xem role được pass</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0833.jpg" alt="Trang 833" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 833</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Ví dụ IAM PassRole</div>
+      <p>Minh họa cấu hình IAM policy cho phép <code>iam:PassRole</code> và <code>iam:GetRole</code> để user có thể assign role cho EC2 instance hoặc Lambda function.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0834.jpg" alt="Trang 834" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 834</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Role có thể được Pass cho mọi service không?</div>
+      <p><strong>Không:</strong> Role chỉ có thể được pass cho service mà trust policy cho phép. Trust policy của role xác định service nào được phép assume role đó.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0835.jpg" alt="Trang 835" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 835</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Microsoft Active Directory (AD) là gì?</div>
+      <ul>
+        <li>Có trên mọi Windows Server với AD Domain Services</li>
+        <li>Cơ sở dữ liệu các objects: User Accounts, Computers, Printers, File Shares, Security Groups</li>
+        <li>Quản lý bảo mật tập trung: tạo account, gán quyền</li>
+        <li>Objects được tổ chức thành <strong>trees</strong></li>
+        <li>Nhóm các trees tạo thành <strong>forest</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0836.jpg" alt="Trang 836" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 836</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Directory Services</div>
+      <ul>
+        <li><strong>AWS Managed Microsoft AD:</strong> Tạo AD riêng trong AWS, quản lý users locally, hỗ trợ MFA. Thiết lập kết nối "trust" với on-premise AD.</li>
+        <li><strong>AD Connector:</strong> Directory Gateway (proxy) redirect về on-premise AD, hỗ trợ MFA. Users được quản lý trên on-premise AD.</li>
+        <li><strong>Simple AD:</strong> AD-compatible managed directory trên AWS. Không thể join với on-premise AD.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div><!-- end slide-container -->

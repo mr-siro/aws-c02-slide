@@ -1,0 +1,605 @@
+<!-- ===== SECTION: ROUTE 53 ===== -->
+<div id="route53" class="section-header">
+  <h2>Amazon Route 53</h2>
+  <span class="badge">Trang 165 – 196</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0165.jpg" alt="Trang 165" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 165</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon Route 53</div>
+      <p>Phần này giới thiệu <strong>Amazon Route 53</strong> — dịch vụ DNS có quản lý, highly available và authoritative của AWS.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0166.jpg" alt="Trang 166" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 166</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DNS là gì?</div>
+      <ul>
+        <li><strong>DNS</strong> (Domain Name System) — chuyển đổi hostname thân thiện thành địa chỉ IP</li>
+        <li>Ví dụ: www.google.com → 172.217.18.36</li>
+        <li>DNS là xương sống của Internet</li>
+        <li>DNS dùng cấu trúc phân cấp: <code>.com</code> → <code>example.com</code> → <code>www.example.com</code></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0167.jpg" alt="Trang 167" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 167</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Thuật ngữ DNS</div>
+      <ul>
+        <li><strong>Domain Registrar:</strong> Amazon Route 53, GoDaddy... (nơi đăng ký tên miền)</li>
+        <li><strong>DNS Records:</strong> A, AAAA, CNAME, NS...</li>
+        <li><strong>Zone File:</strong> chứa các DNS records</li>
+        <li><strong>Name Server:</strong> giải quyết DNS queries (Authoritative hoặc Non-Authoritative)</li>
+        <li><strong>TLD</strong> (Top Level Domain): .com, .us, .gov, .org...</li>
+        <li><strong>SLD</strong> (Second Level Domain): amazon.com, google.com...</li>
+        <li><strong>FQDN</strong> (Fully Qualified Domain Name): http://api.www.example.com.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0168.jpg" alt="Trang 168" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 168</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DNS hoạt động như thế nào?</div>
+      <ol style="padding-left:18px">
+        <li style="margin-bottom:6px">Browser hỏi Local DNS Server: example.com ở đâu?</li>
+        <li style="margin-bottom:6px">Local DNS hỏi Root DNS Server → trả về NS của .com (1.2.3.4)</li>
+        <li style="margin-bottom:6px">Local DNS hỏi TLD DNS (.com) → trả về NS của example.com (5.6.7.8)</li>
+        <li style="margin-bottom:6px">Local DNS hỏi SLD DNS (example.com) → trả về IP: 9.10.11.12</li>
+        <li style="margin-bottom:6px">Browser kết nối đến Web Server tại 9.10.11.12, kết quả được cache theo TTL</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0169.jpg" alt="Trang 169" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 169</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon Route 53</div>
+      <ul>
+        <li>DNS <strong>highly available</strong>, scalable, fully managed và <strong>Authoritative</strong> (bạn có thể cập nhật DNS records)</li>
+        <li>Là cả <strong>Domain Registrar</strong></li>
+        <li>Có thể kiểm tra health của tài nguyên</li>
+        <li>Dịch vụ AWS duy nhất cung cấp <strong>SLA 100% availability</strong></li>
+        <li>Tên "Route 53": tham chiếu đến port DNS truyền thống là 53</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0170.jpg" alt="Trang 170" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 170</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Route 53 – Records (Bản ghi DNS)</div>
+      <p>Mỗi record chứa:</p>
+      <ul>
+        <li><span class="tag">Domain/Subdomain Name</span> Ví dụ: example.com</li>
+        <li><span class="tag">Record Type</span> A, AAAA, CNAME...</li>
+        <li><span class="tag">Value</span> Ví dụ: 12.34.56.78</li>
+        <li><span class="tag">Routing Policy</span> Cách Route 53 phản hồi queries</li>
+        <li><span class="tag">TTL</span> Thời gian cache tại DNS Resolver</li>
+      </ul>
+      <div class="note">Loại record cần biết: <strong>A / AAAA / CNAME / NS</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0171.jpg" alt="Trang 171" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 171</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Route 53 – Các loại Record</div>
+      <ul>
+        <li><span class="tag green">A</span> Ánh xạ hostname → IPv4</li>
+        <li><span class="tag green">AAAA</span> Ánh xạ hostname → IPv6</li>
+        <li><span class="tag green">CNAME</span> Ánh xạ hostname → hostname khác (phải có A/AAAA record). Không dùng được cho Zone Apex (root domain). Ví dụ: dùng được cho www.example.com nhưng không dùng cho example.com</li>
+        <li><span class="tag green">NS</span> Name Servers cho Hosted Zone — kiểm soát cách route traffic cho domain</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0172.jpg" alt="Trang 172" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 172</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Route 53 – Hosted Zones</div>
+      <ul>
+        <li>Container chứa các records định nghĩa cách route traffic cho domain và subdomain</li>
+        <li><span class="tag green">Public Hosted Zone</span> Chứa records route traffic trên Internet (domain công khai)</li>
+        <li><span class="tag">Private Hosted Zone</span> Route traffic trong một hoặc nhiều VPC (domain nội bộ)</li>
+        <li>Chi phí: <strong>$0.50/tháng/hosted zone</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0173.jpg" alt="Trang 173" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 173</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Route 53 – Public vs Private Hosted Zone</div>
+      <div class="diagram-note">
+        <strong>Public Hosted Zone:</strong> Client từ internet → example.com → Route 53 → EC2 Public IP (54.22.33.44)<br>
+        <strong>Private Hosted Zone:</strong> EC2 bên trong VPC → api.example.internal → IP nội bộ (10.0.0.10) · db.example.internal → IP nội bộ (10.0.0.35)
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0174.jpg" alt="Trang 174" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 174</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Route 53 – Records TTL (Time To Live)</div>
+      <ul>
+        <li><strong>High TTL</strong> (ví dụ: 24 giờ): ít traffic đến Route 53, record có thể lỗi thời</li>
+        <li><strong>Low TTL</strong> (ví dụ: 60 giây): nhiều traffic đến Route 53 (tốn tiền hơn), dễ thay đổi records</li>
+        <li>Trừ Alias records, TTL là bắt buộc với mọi DNS record</li>
+      </ul>
+      <div class="tip">Khi cần thay đổi DNS record: giảm TTL trước, thay đổi, rồi tăng lại TTL</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0175.jpg" alt="Trang 175" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 175</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CNAME vs Alias</div>
+      <h3>CNAME:</h3>
+      <ul>
+        <li>Trỏ hostname → hostname khác bất kỳ</li>
+        <li><strong>Chỉ dùng cho non-root domain</strong> (ví dụ: www.mydomain.com)</li>
+        <li>Tốn phí</li>
+      </ul>
+      <h3>Alias:</h3>
+      <ul>
+        <li>Trỏ hostname → <strong>AWS Resource</strong> (ALB, CloudFront...)</li>
+        <li>Dùng được cho cả <strong>root domain</strong> (mydomain.com) và non-root domain</li>
+        <li><span class="tag green">Miễn phí</span></li>
+        <li>Có native health check tích hợp</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0176.jpg" alt="Trang 176" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 176</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Route 53 – Alias Records</div>
+      <ul>
+        <li>Ánh xạ hostname → AWS Resource</li>
+        <li>Mở rộng chức năng DNS — tự động nhận ra thay đổi IP của resource</li>
+        <li>Dùng được cho Zone Apex (ví dụ: example.com)</li>
+        <li>Luôn có type A/AAAA (IPv4/IPv6)</li>
+        <li><strong>Không thể tự đặt TTL</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0177.jpg" alt="Trang 177" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 177</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Alias Records – Mục tiêu được hỗ trợ</div>
+      <ul>
+        <li>Elastic Load Balancers</li>
+        <li>CloudFront Distributions</li>
+        <li>API Gateway</li>
+        <li>Elastic Beanstalk environments</li>
+        <li>S3 Websites</li>
+        <li>VPC Interface Endpoints</li>
+        <li>Global Accelerator</li>
+        <li>Route 53 record trong cùng hosted zone</li>
+      </ul>
+      <div class="warn">Không thể tạo Alias record cho EC2 DNS name</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0178.jpg" alt="Trang 178" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 178</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Route 53 – Routing Policies</div>
+      <p>Định nghĩa cách Route 53 phản hồi DNS queries. Lưu ý: DNS <strong>không route traffic</strong>, chỉ phản hồi queries.</p>
+      <p>Route 53 hỗ trợ:</p>
+      <ul>
+        <li><span class="tag">Simple</span> <span class="tag">Weighted</span> <span class="tag">Failover</span> <span class="tag">Latency-based</span></li>
+        <li><span class="tag">Geolocation</span> <span class="tag">Multi-Value Answer</span> <span class="tag">Geoproximity</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0179.jpg" alt="Trang 179" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 179</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Routing Policy – Simple (Đơn giản)</div>
+      <ul>
+        <li>Thường route traffic đến một resource duy nhất</li>
+        <li>Có thể chỉ định nhiều giá trị trong cùng record → client tự chọn ngẫu nhiên</li>
+        <li>Khi dùng Alias: chỉ trỏ đến một AWS resource</li>
+        <li><strong>Không kết hợp được với Health Checks</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0180.jpg" alt="Trang 180" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 180</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Routing Policy – Weighted (Có trọng số)</div>
+      <ul>
+        <li>Kiểm soát % request đến mỗi resource</li>
+        <li>Gán trọng số cho từng record (không cần tổng bằng 100)</li>
+        <li>Records phải có cùng tên và loại</li>
+        <li>Kết hợp được với Health Checks</li>
+        <li>Use case: phân tải giữa regions, test phiên bản ứng dụng mới (A/B testing)</li>
+        <li>Đặt weight = 0 để ngừng gửi traffic đến một resource</li>
+        <li>Nếu tất cả weight = 0 → tất cả records được trả về đều nhau</li>
+      </ul>
+      <div class="diagram-note">Ví dụ: weight 70/20/10 → lần lượt nhận 70%/20%/10% traffic</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0181.jpg" alt="Trang 181" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 181</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Routing Policy – Latency-based (Dựa trên độ trễ)</div>
+      <ul>
+        <li>Redirect đến resource có <strong>độ trễ thấp nhất</strong> với người dùng</li>
+        <li>Đặc biệt hữu ích khi latency là ưu tiên hàng đầu</li>
+        <li>Độ trễ dựa trên traffic giữa users và AWS Regions</li>
+        <li>Ví dụ: user ở Đức có thể được route sang US nếu độ trễ thấp hơn</li>
+        <li>Kết hợp được với Health Checks (có khả năng failover)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0182.jpg" alt="Trang 182" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 182</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Route 53 – Health Checks</div>
+      <p>HTTP Health Checks chỉ cho <strong>public resources</strong>. Ba loại:</p>
+      <ol style="padding-left:18px">
+        <li style="margin-bottom:6px">Monitor endpoint (ứng dụng, server, AWS resource)</li>
+        <li style="margin-bottom:6px">Monitor health checks khác (<strong>Calculated Health Checks</strong>)</li>
+        <li style="margin-bottom:6px">Monitor CloudWatch Alarms (hữu ích cho private resources)</li>
+      </ol>
+      <div class="note">Health Checks tích hợp với CloudWatch Metrics</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0183.jpg" alt="Trang 183" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 183</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Health Checks – Monitor Endpoint</div>
+      <ul>
+        <li>Khoảng 15 health checker toàn cầu kiểm tra endpoint</li>
+        <li>Healthy/Unhealthy Threshold: 3 (mặc định)</li>
+        <li>Interval: 30 giây (có thể đặt 10 giây — tốn tiền hơn)</li>
+        <li>Giao thức: HTTP, HTTPS, TCP</li>
+        <li>Nếu &gt;18% health checker báo healthy → Route 53 coi là Healthy</li>
+        <li>Health check pass khi endpoint trả về HTTP 2xx hoặc 3xx</li>
+        <li>Có thể check dựa trên 5120 byte đầu của response</li>
+      </ul>
+      <div class="warn">Cấu hình router/firewall để cho phép request đến từ Route 53 Health Checkers</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0184.jpg" alt="Trang 184" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 184</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Calculated Health Checks</div>
+      <ul>
+        <li>Kết hợp kết quả của nhiều Health Checks thành một Health Check</li>
+        <li>Dùng toán tử: OR, AND, NOT</li>
+        <li>Monitor tối đa 256 Child Health Checks</li>
+        <li>Chỉ định số health check cần pass để parent pass</li>
+        <li>Use case: bảo trì website mà không làm tất cả health check fail</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0185.jpg" alt="Trang 185" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 185</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Health Checks – Private Hosted Zones</div>
+      <ul>
+        <li>Route 53 health checkers <strong>nằm bên ngoài VPC</strong> → không thể truy cập private endpoints</li>
+        <li>Giải pháp: tạo <strong>CloudWatch Metric</strong> → tạo <strong>CloudWatch Alarm</strong> → tạo Health Check monitor alarm đó</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0186.jpg" alt="Trang 186" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 186</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Routing Policy – Failover (Active-Passive)</div>
+      <ul>
+        <li>Traffic đến <strong>Primary</strong> (có Health Check bắt buộc)</li>
+        <li>Nếu Primary unhealthy → tự động chuyển sang <strong>Secondary (Disaster Recovery)</strong></li>
+      </ul>
+      <div class="diagram-note">Client → Route 53 → EC2 Primary (khi healthy) / EC2 Secondary DR (khi primary fail)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div name="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0187.jpg" alt="Trang 187" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 187</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Routing Policy – Geolocation (Vị trí địa lý)</div>
+      <ul>
+        <li>Khác với Latency-based — route dựa trên <strong>vị trí của user</strong></li>
+        <li>Chỉ định theo: Continent, Country, hoặc US State (chọn vị trí cụ thể nhất khi trùng)</li>
+        <li>Nên tạo record <strong>Default</strong> (khi không khớp vị trí nào)</li>
+        <li>Use case: bản địa hóa website, hạn chế phân phối nội dung, load balancing</li>
+        <li>Kết hợp được với Health Checks</li>
+      </ul>
+    </div>
+  </div>
+</div></div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0188.jpg" alt="Trang 188" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 188</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Routing Policy – Geoproximity</div>
+      <ul>
+        <li>Route traffic dựa trên vị trí địa lý của users <strong>và</strong> resources</li>
+        <li>Điều chỉnh lượng traffic bằng <strong>bias</strong>:
+          <ul>
+            <li>Bias dương (1 đến 99): mở rộng vùng địa lý → nhiều traffic hơn</li>
+            <li>Bias âm (-1 đến -99): thu hẹp vùng địa lý → ít traffic hơn</li>
+          </ul>
+        </li>
+        <li>Resources: AWS (chỉ định Region) hoặc Non-AWS (chỉ định Latitude/Longitude)</li>
+        <li>Phải dùng <strong>Route 53 Traffic Flow</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0189.jpg" alt="Trang 189" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 189</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Geoproximity – Bias = 0 (Cân bằng)</div>
+      <div class="diagram-note">us-east-1 (Bias 0) và us-west-1 (Bias 0) → vùng địa lý chia đều, ranh giới nằm giữa hai region</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0190.jpg" alt="Trang 190" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 190</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Geoproximity – Bias cao ở us-east-1</div>
+      <div class="diagram-note">us-east-1 (Bias 50) vs us-west-1 (Bias 0) → vùng địa lý của us-east-1 mở rộng → nhận được nhiều traffic hơn</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0191.jpg" alt="Trang 191" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 191</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Route 53 – Traffic Flow</div>
+      <ul>
+        <li>Đơn giản hóa việc tạo và duy trì records trong cấu hình phức tạp</li>
+        <li>Visual editor để quản lý cây quyết định routing phức tạp</li>
+        <li>Cấu hình lưu thành <strong>Traffic Flow Policy</strong></li>
+        <li>Áp dụng được cho nhiều Hosted Zones</li>
+        <li>Hỗ trợ versioning</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0192.jpg" alt="Trang 192" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 192</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Routing Policy – IP-based Routing</div>
+      <ul>
+        <li>Route dựa trên <strong>địa chỉ IP của client</strong></li>
+        <li>Cung cấp danh sách CIDR của client và endpoint/location tương ứng</li>
+        <li>Use case: tối ưu hiệu suất, giảm chi phí mạng</li>
+        <li>Ví dụ: route user từ ISP cụ thể đến endpoint riêng</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0193.jpg" alt="Trang 193" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 193</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Routing Policy – Multi-Value</div>
+      <ul>
+        <li>Dùng khi route traffic đến nhiều resources</li>
+        <li>Route 53 trả về nhiều values/resources cùng lúc</li>
+        <li>Kết hợp được với Health Checks (chỉ trả về values cho healthy resources)</li>
+        <li>Tối đa <strong>8 healthy records</strong> trả về cho mỗi query</li>
+      </ul>
+      <div class="warn">Multi-Value <strong>không thay thế</strong> cho ELB — đây là routing DNS, không phải load balancing thực sự</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0194.jpg" alt="Trang 194" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 194</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Domain Registrar vs DNS Service</div>
+      <ul>
+        <li>Bạn mua domain từ <strong>Domain Registrar</strong> (GoDaddy, Amazon Registrar...) với phí hàng năm</li>
+        <li>Registrar thường cung cấp DNS service để quản lý DNS records</li>
+        <li>Nhưng bạn có thể dùng <strong>DNS service khác</strong> để quản lý records</li>
+        <li>Ví dụ: mua domain từ GoDaddy nhưng dùng Route 53 để quản lý DNS</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0195.jpg" alt="Trang 195" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 195</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">GoDaddy là Registrar, Route 53 là DNS Service</div>
+      <div class="diagram-note">Mua domain từ GoDaddy → cấu hình NS record trỏ về Route 53 Name Servers → Route 53 quản lý DNS records cho domain đó</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0196.jpg" alt="Trang 196" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 196</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Dùng Registrar ngoài với Amazon Route 53</div>
+      <ul>
+        <li>Mua domain từ bất kỳ registrar ngoài, vẫn dùng Route 53 làm DNS Service</li>
+        <li>Các bước:
+          <ol style="padding-left:16px">
+            <li>Tạo Hosted Zone trên Route 53</li>
+            <li>Cập nhật NS Records trên website của registrar ngoài để trỏ về Route 53 Name Servers</li>
+          </ol>
+        </li>
+        <li>Domain Registrar ≠ DNS Service (nhưng registrar thường đi kèm DNS cơ bản)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div><!-- end Route 53 slide-container -->

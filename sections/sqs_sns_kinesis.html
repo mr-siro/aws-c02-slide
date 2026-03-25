@@ -1,0 +1,833 @@
+<!-- ===== SECTION: SQS, SNS & Kinesis ===== -->
+<div id="messaging" class="section-header">
+  <h2>AWS Integration &amp; Messaging: SQS, SNS &amp; Kinesis</h2>
+  <span class="badge">Trang 432 – 473</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0432.jpg" alt="Trang 432" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 432</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Integration &amp; Messaging</div>
+      <p>Phần này giới thiệu các dịch vụ integration và messaging của AWS: <strong>SQS</strong> (queue), <strong>SNS</strong> (pub/sub) và <strong>Kinesis</strong> (real-time streaming).</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0433.jpg" alt="Trang 433" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 433</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Giới thiệu – Tại sao cần Messaging?</div>
+      <ul>
+        <li>Khi deploy nhiều ứng dụng, chúng cần giao tiếp với nhau</li>
+        <li>Hai mô hình giao tiếp:
+          <ul>
+            <li><strong>Synchronous</strong> (đồng bộ): ứng dụng gọi trực tiếp nhau → dễ bị overload khi traffic đột biến</li>
+            <li><strong>Asynchronous/Event-based</strong> (bất đồng bộ): ứng dụng → queue → ứng dụng → tách rời, linh hoạt hơn</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0434.jpg" alt="Trang 434" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 434</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Decouple Applications</div>
+      <ul>
+        <li>Giao tiếp đồng bộ có vấn đề khi traffic đột biến (ví dụ: thường xử lý 10 video/ngày, đột nhiên cần 1000)</li>
+        <li>Giải pháp: <strong>decouple</strong> ứng dụng bằng:
+          <ul>
+            <li><span class="tag green">SQS</span>: mô hình queue</li>
+            <li><span class="tag green">SNS</span>: mô hình pub/sub</li>
+            <li><span class="tag green">Kinesis</span>: mô hình real-time streaming</li>
+          </ul>
+        </li>
+        <li>Các dịch vụ này có thể <strong>scale độc lập</strong> với ứng dụng</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0435.jpg" alt="Trang 435" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 435</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon SQS – Queue là gì?</div>
+      <div class="diagram-note">Producers gửi messages vào SQS Queue → Consumers poll và nhận messages để xử lý. Nhiều producers và consumers có thể hoạt động song song.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0436.jpg" alt="Trang 436" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 436</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon SQS – Standard Queue</div>
+      <ul>
+        <li>Dịch vụ lâu đời nhất của AWS (hơn 10 năm)</li>
+        <li>Fully managed, dùng để decouple applications</li>
+        <li>Throughput không giới hạn, số messages không giới hạn</li>
+        <li>Retention mặc định: <strong>4 ngày</strong>, tối đa 14 ngày</li>
+        <li>Độ trễ thấp (&lt;10ms)</li>
+        <li>Giới hạn <strong>1.024 KB</strong> mỗi message</li>
+        <li>Có thể có <strong>duplicate messages</strong> (at-least-once delivery)</li>
+        <li>Có thể có <strong>out-of-order messages</strong> (best-effort ordering)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0437.jpg" alt="Trang 437" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 437</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SQS – Gửi Messages (Producing)</div>
+      <ul>
+        <li>Gửi vào SQS bằng SDK (API <code>SendMessage</code>)</li>
+        <li>Message được lưu trong SQS cho đến khi consumer xóa đi</li>
+        <li>Message retention: mặc định 4 ngày, tối đa 14 ngày</li>
+        <li>Ví dụ: gửi đơn hàng cần xử lý (Order ID, Customer ID, các attributes...)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0438.jpg" alt="Trang 438" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 438</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SQS – Nhận Messages (Consuming)</div>
+      <ul>
+        <li>Consumers chạy trên EC2, servers hoặc Lambda</li>
+        <li>Poll SQS lấy messages (nhận tối đa <strong>10 messages</strong> mỗi lần)</li>
+        <li>Xử lý messages (ví dụ: ghi vào RDS)</li>
+        <li>Xóa messages bằng API <code>DeleteMessage</code></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0439.jpg" alt="Trang 439" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 439</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SQS – Nhiều Consumers</div>
+      <ul>
+        <li>Consumers nhận và xử lý messages <strong>song song</strong></li>
+        <li>At-least-once delivery</li>
+        <li>Best-effort message ordering</li>
+        <li>Consumers xóa message sau khi xử lý xong</li>
+        <li>Có thể scale consumers horizontally để tăng throughput xử lý</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0440.jpg" alt="Trang 440" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 440</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SQS với Auto Scaling Group</div>
+      <div class="diagram-note">
+        EC2 Instances poll SQS Queue → CloudWatch Metric (ApproximateNumberOfMessages) theo dõi độ dài queue → CloudWatch Alarm kích hoạt → Auto Scaling Group scale out thêm EC2 khi queue dài
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0441.jpg" alt="Trang 441" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 441</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SQS – Tách rời Application Tiers</div>
+      <div class="diagram-note">
+        Front-end Web App (Auto Scaling) → gửi messages vào SQS Queue → Back-end Processing (Auto Scaling, xử lý video) poll messages → Hai tiers scale độc lập nhau
+      </div>
+      <div class="tip">Pattern kinh điển: dùng SQS để buffer requests giữa frontend và backend, cho phép backend scale theo workload thực tế</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0442.jpg" alt="Trang 442" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 442</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon SQS – Security</div>
+      <h3>Mã hóa:</h3>
+      <ul>
+        <li>In-flight: HTTPS API</li>
+        <li>At-rest: KMS keys</li>
+        <li>Client-side encryption (nếu muốn tự quản lý)</li>
+      </ul>
+      <h3>Access Controls:</h3>
+      <ul>
+        <li>IAM policies để kiểm soát quyền truy cập SQS API</li>
+        <li><strong>SQS Access Policies</strong> (tương tự S3 bucket policies): dùng cho cross-account access hoặc cho phép services khác (SNS, S3...) ghi vào SQS queue</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0443.jpg" alt="Trang 443" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 443</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SQS Queue Access Policy</div>
+      <div class="diagram-note">
+        <strong>Cross-Account Access:</strong> Account A cho phép Account B ReceiveMessage từ queue<br>
+        <strong>S3 Event → SQS:</strong> Cho phép S3 bucket gửi event notification (SendMessage) đến SQS queue bằng cách dùng điều kiện <code>aws:SourceArn</code>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0444.jpg" alt="Trang 444" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 444</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SQS – Message Visibility Timeout</div>
+      <ul>
+        <li>Sau khi consumer poll message, message trở nên <strong>invisible</strong> với consumers khác</li>
+        <li>Mặc định: <strong>30 giây</strong></li>
+        <li>Consumer phải xử lý xong trong 30 giây</li>
+        <li>Sau khi timeout hết, message trở lại visible trong queue</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0445.jpg" alt="Trang 445" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 445</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SQS – Visibility Timeout (chi tiết)</div>
+      <ul>
+        <li>Nếu không xử lý xong trong thời gian timeout → message được xử lý <strong>hai lần</strong></li>
+        <li>Consumer có thể gọi API <code>ChangeMessageVisibility</code> để xin thêm thời gian</li>
+        <li>Timeout quá cao (vài giờ): nếu consumer crash, phải chờ lâu mới retry được</li>
+        <li>Timeout quá thấp (vài giây): dễ bị duplicate processing</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0446.jpg" alt="Trang 446" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 446</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon SQS – Dead Letter Queue (DLQ)</div>
+      <ul>
+        <li>Nếu consumer xử lý thất bại → message quay lại queue</li>
+        <li>Có thể đặt ngưỡng <strong>MaximumReceives</strong></li>
+        <li>Khi vượt ngưỡng → message chuyển vào <strong>Dead Letter Queue (DLQ)</strong> để debug</li>
+        <li>DLQ của FIFO queue phải là FIFO; DLQ của Standard queue phải là Standard</li>
+        <li>Nên đặt retention <strong>14 ngày</strong> cho DLQ để có đủ thời gian debug</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0447.jpg" alt="Trang 447" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 447</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SQS DLQ – Redrive to Source</div>
+      <ul>
+        <li>Khi code đã được fix, có thể <strong>redrive messages từ DLQ</strong> về source queue (hoặc queue bất kỳ) theo batches</li>
+        <li>Không cần viết custom code</li>
+        <li>Dùng tính năng "Redrive task" có sẵn trong SQS console</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0448.jpg" alt="Trang 448" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 448</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon SQS – Delay Queue</div>
+      <ul>
+        <li>Trì hoãn message (consumer chưa thấy ngay) tối đa <strong>15 phút</strong></li>
+        <li>Mặc định: 0 giây (message sẵn sàng ngay)</li>
+        <li>Có thể đặt delay mặc định ở cấp queue</li>
+        <li>Override khi gửi bằng tham số <code>DelaySeconds</code></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0449.jpg" alt="Trang 449" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 449</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon SQS – Long Polling</div>
+      <ul>
+        <li>Consumer có thể "chờ" messages nếu queue đang rỗng</li>
+        <li><strong>Long Polling</strong> giảm số API calls đến SQS, tăng hiệu quả và giảm latency</li>
+        <li>Thời gian chờ: 1–20 giây (khuyến nghị 20 giây)</li>
+        <li>Long Polling tốt hơn Short Polling</li>
+        <li>Bật tại queue level hoặc qua tham số <code>ReceiveMessageWaitTimeSeconds</code></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0450.jpg" alt="Trang 450" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 450</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SQS Extended Client</div>
+      <ul>
+        <li>Giới hạn message: 1024 KB — làm thế nào để gửi messages lớn hơn (ví dụ 1GB)?</li>
+        <li>Dùng <strong>SQS Extended Client (Java Library)</strong>:
+          <ul>
+            <li>Producer gửi dữ liệu lớn lên <strong>S3</strong>, gửi <em>metadata message nhỏ</em> vào SQS</li>
+            <li>Consumer nhận metadata message → lấy dữ liệu thực từ S3</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0451.jpg" alt="Trang 451" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 451</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SQS – Các API quan trọng phải biết</div>
+      <ul>
+        <li><code>CreateQueue</code> (MessageRetentionPeriod), <code>DeleteQueue</code></li>
+        <li><code>PurgeQueue</code>: xóa tất cả messages trong queue</li>
+        <li><code>SendMessage</code> (DelaySeconds), <code>ReceiveMessage</code>, <code>DeleteMessage</code></li>
+        <li><code>MaxNumberOfMessages</code>: mặc định 1, tối đa 10</li>
+        <li><code>ReceiveMessageWaitTimeSeconds</code>: Long Polling</li>
+        <li><code>ChangeMessageVisibility</code>: thay đổi message timeout</li>
+        <li>Batch APIs cho SendMessage, DeleteMessage, ChangeMessageVisibility → giảm chi phí</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0452.jpg" alt="Trang 452" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 452</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon SQS – FIFO Queue</div>
+      <ul>
+        <li>FIFO = First In First Out — messages được xử lý đúng thứ tự</li>
+        <li>Throughput giới hạn: <strong>300 msg/s</strong> (không batch), <strong>3000 msg/s</strong> (với batch)</li>
+        <li>Exactly-once send (loại duplicate qua Deduplication ID)</li>
+        <li>Messages được xử lý đúng thứ tự bởi consumer</li>
+        <li>Sắp xếp theo <strong>Message Group ID</strong> (bắt buộc) — tất cả messages trong cùng group được sắp xếp theo thứ tự</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0453.jpg" alt="Trang 453" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 453</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SQS FIFO – Deduplication</div>
+      <ul>
+        <li>Khoảng thời gian deduplication: <strong>5 phút</strong></li>
+        <li>Hai phương thức:
+          <ul>
+            <li><strong>Content-based deduplication</strong>: tạo SHA-256 hash của message body</li>
+            <li>Cung cấp <strong>Message Deduplication ID</strong> trực tiếp</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0454.jpg" alt="Trang 454" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 454</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SQS FIFO – Message Grouping</div>
+      <ul>
+        <li>Cùng <code>MessageGroupID</code>: một consumer, tất cả messages theo thứ tự</li>
+        <li>Dùng nhiều <code>MessageGroupID</code> khác nhau để có ordering theo nhóm con:
+          <ul>
+            <li>Messages cùng Group ID được sắp xếp trong group đó</li>
+            <li>Mỗi Group ID có thể có consumer riêng → xử lý song song</li>
+            <li>Ordering giữa các groups không được đảm bảo</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0455.jpg" alt="Trang 455" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 455</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon SNS – Pub/Sub</div>
+      <ul>
+        <li>SNS dùng khi muốn gửi <strong>một message đến nhiều receivers</strong></li>
+        <li>Thay vì Buying Service gọi trực tiếp nhiều services (tight coupling), dùng SNS Topic:
+          <ul>
+            <li>Buying Service publish vào SNS Topic</li>
+            <li>Email Notification, Fraud Service, Shipping Service, SQS Queue... đều subscribe và nhận message</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0456.jpg" alt="Trang 456" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 456</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon SNS – Tổng quan</div>
+      <ul>
+        <li>Event producer gửi message đến <strong>một SNS topic</strong></li>
+        <li>Nhiều event receivers (subscriptions) lắng nghe topic</li>
+        <li>Mỗi subscriber nhận <strong>tất cả messages</strong> (có thể lọc với message filtering)</li>
+        <li>Tối đa <strong>12.500.000 subscriptions</strong> mỗi topic</li>
+        <li>Tối đa <strong>100.000 topics</strong></li>
+        <li>Subscribers: SQS, Lambda, Kinesis Data Firehose, HTTP(S) Endpoints, SMS, Email</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0457.jpg" alt="Trang 457" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 457</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SNS tích hợp với nhiều AWS Services</div>
+      <div class="diagram-note">Nhiều AWS services tự động publish notifications đến SNS: CloudWatch Alarms, S3 Events, Auto Scaling Group Notifications, CloudFormation State Changes, AWS Budgets, Lambda, DMS, DynamoDB, RDS Events...</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0458.jpg" alt="Trang 458" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 458</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon SNS – Cách Publish</div>
+      <h3>Topic Publish (SDK):</h3>
+      <ol>
+        <li>Tạo topic</li>
+        <li>Tạo subscriptions</li>
+        <li>Publish vào topic</li>
+      </ol>
+      <h3>Direct Publish (Mobile Apps):</h3>
+      <ol>
+        <li>Tạo platform application</li>
+        <li>Tạo platform endpoint</li>
+        <li>Publish đến platform endpoint</li>
+      </ol>
+      <div class="note">Direct Publish hỗ trợ: Google GCM (Firebase), Apple APNS, Amazon ADM</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0459.jpg" alt="Trang 459" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 459</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon SNS – Security</div>
+      <ul>
+        <li><strong>Mã hóa:</strong> In-flight (HTTPS), At-rest (KMS), Client-side</li>
+        <li><strong>Access Controls:</strong> IAM policies</li>
+        <li><strong>SNS Access Policies</strong>: cross-account access, cho phép services khác (S3...) ghi vào SNS topic</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0460.jpg" alt="Trang 460" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 460</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SNS + SQS: Fan Out Pattern</div>
+      <ul>
+        <li>Push một lần vào SNS → nhận ở tất cả SQS queues subscribing</li>
+        <li>Fully decoupled, không mất dữ liệu</li>
+        <li>SQS cung cấp: data persistence, delayed processing, retry</li>
+        <li>Dễ thêm SQS subscribers mới theo thời gian</li>
+        <li>Đảm bảo SQS queue access policy cho phép SNS ghi vào</li>
+        <li>Cross-Region Delivery: hoạt động với SQS ở region khác</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0461.jpg" alt="Trang 461" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 461</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">S3 Events → Nhiều Queues (Fan-out)</div>
+      <ul>
+        <li>Với cùng một event type + prefix, chỉ có thể có <strong>một S3 Event rule</strong></li>
+        <li>Để gửi cùng event đến nhiều SQS queues: dùng <strong>Fan-out pattern</strong> qua SNS Topic</li>
+      </ul>
+      <div class="diagram-note">S3 event → SNS Topic → fan-out đến nhiều SQS Queues và Lambda Functions</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0462.jpg" alt="Trang 462" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 462</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SNS → S3 qua Kinesis Data Firehose</div>
+      <div class="diagram-note">SNS Topic → Kinesis Data Firehose → Amazon S3 (và các destinations khác của KDF như Redshift, OpenSearch...)</div>
+      <div class="note">SNS có thể gửi đến Kinesis Data Firehose → dùng được tất cả destinations của Firehose</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0463.jpg" alt="Trang 463" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 463</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon SNS – FIFO Topic</div>
+      <ul>
+        <li>FIFO = First In First Out — ordering cho messages trong topic</li>
+        <li>Tính năng tương tự SQS FIFO:
+          <ul>
+            <li>Sắp xếp theo Message Group ID</li>
+            <li>Deduplication qua Deduplication ID hoặc Content Based</li>
+          </ul>
+        </li>
+        <li>Subscribers: SQS Standard và FIFO queues</li>
+        <li>Throughput giới hạn (giống SQS FIFO)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0464.jpg" alt="Trang 464" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 464</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SNS FIFO + SQS FIFO: Fan Out</div>
+      <p>Khi cần kết hợp cả ba tính năng:</p>
+      <ul>
+        <li><strong>Fan-out</strong>: một message đến nhiều queues</li>
+        <li><strong>Ordering</strong>: đảm bảo thứ tự</li>
+        <li><strong>Deduplication</strong>: loại bỏ duplicate</li>
+      </ul>
+      <div class="diagram-note">SNS FIFO Topic → SQS FIFO Queue A (Fraud Service) + SQS FIFO Queue B (Shipping Service)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0465.jpg" alt="Trang 465" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 465</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SNS – Message Filtering</div>
+      <ul>
+        <li>Dùng <strong>JSON policy</strong> để lọc messages gửi đến từng subscription</li>
+        <li>Subscription không có filter policy → nhận mọi message</li>
+      </ul>
+      <div class="diagram-note">
+        Buying Service → SNS Topic:<br>
+        • Filter <code>State: Placed</code> → SQS Queue (Placed orders)<br>
+        • Filter <code>State: Cancelled</code> → Email + SQS Queue (Cancelled orders)<br>
+        • Filter <code>State: Declined</code> → SQS Queue (Declined orders)<br>
+        • Không filter → SQS Queue (All)
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0466.jpg" alt="Trang 466" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 466</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon Kinesis Data Streams</div>
+      <ul>
+        <li>Thu thập và lưu trữ streaming data theo <strong>thời gian thực</strong></li>
+        <li>Producers: Applications, Kinesis Agent, SDK, Click Streams, IoT devices, Metrics &amp; Logs</li>
+        <li>Consumers: Lambda, Kinesis Application, Amazon Data Firehose, Managed Service for Apache Flink</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0467.jpg" alt="Trang 467" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 467</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Kinesis Data Streams – Đặc điểm</div>
+      <ul>
+        <li>Retention: tối đa <strong>365 ngày</strong></li>
+        <li>Có thể <strong>replay/reprocess</strong> data</li>
+        <li>Data không thể xóa (chỉ hết hạn sau thời gian retention)</li>
+        <li>Data tối đa 10MiB (thường dùng cho nhiều dữ liệu nhỏ real-time)</li>
+        <li>Đảm bảo ordering cho data cùng <strong>Partition ID</strong></li>
+        <li>Mã hóa: KMS (at-rest), HTTPS (in-flight)</li>
+        <li><strong>Kinesis Producer Library (KPL)</strong>: viết producer tối ưu</li>
+        <li><strong>Kinesis Client Library (KCL)</strong>: viết consumer tối ưu</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0468.jpg" alt="Trang 468" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 468</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Kinesis Data Streams – Capacity Modes</div>
+      <h3>Provisioned Mode:</h3>
+      <ul>
+        <li>Chọn số shards; mỗi shard: 1MB/s in (1000 records/s), 2MB/s out</li>
+        <li>Scale thủ công; trả tiền theo shard/giờ</li>
+      </ul>
+      <h3>On-Demand Mode:</h3>
+      <ul>
+        <li>Không cần provision; capacity mặc định: 4MB/s in hoặc 4000 records/s</li>
+        <li>Tự động scale dựa trên throughput peak 30 ngày qua</li>
+        <li>Trả tiền theo stream/giờ + data in/out per GB</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0469.jpg" alt="Trang 469" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 469</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon Data Firehose</div>
+      <div class="diagram-note">
+        Producers (Applications, Kinesis Agent, SDK, Kinesis Data Streams, CloudWatch, IoT) → Data Firehose → Lambda transformation (tùy chọn) → Destinations:<br>
+        • AWS: S3, Redshift, OpenSearch, HTTP Endpoint<br>
+        • 3rd-party: Datadog, Splunk...<br>
+        S3 backup bucket cho All hoặc Failed data
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0470.jpg" alt="Trang 470" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 470</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon Data Firehose – Tổng quan</div>
+      <ul>
+        <li>Trước đây gọi là "Kinesis Data Firehose"</li>
+        <li>Fully Managed Service, Automatic scaling, Serverless, pay-per-use</li>
+        <li>Destinations: Redshift, S3, OpenSearch, Splunk, MongoDB, Datadog, NewRelic, Custom HTTP Endpoint</li>
+        <li><strong>Near Real-Time</strong> với buffering theo size/time</li>
+        <li>Hỗ trợ: CSV, JSON, Parquet, Avro, Raw Text, Binary</li>
+        <li>Chuyển đổi sang Parquet/ORC, nén gzip/snappy</li>
+        <li>Custom data transformation qua Lambda (ví dụ: CSV → JSON)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0471.jpg" alt="Trang 471" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 471</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Kinesis Data Streams vs Amazon Data Firehose</div>
+      <h3>Kinesis Data Streams:</h3>
+      <ul>
+        <li>Thu thập streaming data</li>
+        <li>Viết Producer &amp; Consumer code</li>
+        <li>Real-time</li>
+        <li>Provisioned / On-Demand mode</li>
+        <li>Lưu dữ liệu tối đa 365 ngày</li>
+        <li>Hỗ trợ Replay</li>
+      </ul>
+      <h3>Amazon Data Firehose:</h3>
+      <ul>
+        <li>Load streaming data vào S3/Redshift/OpenSearch/3rd-party</li>
+        <li>Fully managed, không cần code</li>
+        <li>Near real-time</li>
+        <li>Automatic scaling</li>
+        <li>Không lưu data, không hỗ trợ replay</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0472.jpg" alt="Trang 472" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 472</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon Managed Service for Apache Flink</div>
+      <ul>
+        <li>Trước đây gọi là Kinesis Data Analytics for Apache Flink</li>
+        <li>Apache Flink (Java, Scala, SQL): framework xử lý data streams</li>
+        <li>Chạy Apache Flink application trên managed cluster trên AWS</li>
+        <li>Provisioned compute, parallel computation, automatic scaling</li>
+        <li>Application backups (checkpoints và snapshots)</li>
+        <li>Sources: <strong>Kinesis Data Streams</strong>, <strong>Amazon MSK (Apache Kafka)</strong></li>
+      </ul>
+      <div class="warn">Flink <strong>không</strong> đọc từ Amazon Data Firehose</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0473.jpg" alt="Trang 473" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 473</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">So sánh SQS vs SNS vs Kinesis</div>
+      <h3>SQS:</h3>
+      <ul>
+        <li>Consumer <strong>pull</strong> data; data bị xóa sau khi consumed</li>
+        <li>Nhiều consumers tùy ý; không cần provision throughput</li>
+        <li>Ordering chỉ trên FIFO queue; hỗ trợ message delay</li>
+      </ul>
+      <h3>SNS:</h3>
+      <ul>
+        <li><strong>Push</strong> data đến nhiều subscribers (tối đa 12.5M)</li>
+        <li>Data không được persist (mất nếu không giao được); Pub/Sub</li>
+        <li>Không cần provision throughput; tích hợp với SQS (fan-out)</li>
+      </ul>
+      <h3>Kinesis:</h3>
+      <ul>
+        <li>Standard: pull (2MB/shard); Enhanced fan-out: push (2MB/shard/consumer)</li>
+        <li>Replay data; real-time big data, analytics, ETL</li>
+        <li>Ordering tại shard level; Data hết hạn sau X ngày</li>
+        <li>Provisioned hoặc On-Demand capacity</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div><!-- end SQS/SNS/Kinesis slide-container -->

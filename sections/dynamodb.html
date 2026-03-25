@@ -1,0 +1,1122 @@
+<!-- ===== SECTION: Amazon DynamoDB ===== -->
+<div id="dynamodb" class="section-header">
+  <h2>Amazon DynamoDB</h2>
+  <span class="badge">Trang 608 – 661</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0608.jpg" alt="Trang 608" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 608</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon DynamoDB — NoSQL Serverless Database</div>
+      <p>Cơ sở dữ liệu NoSQL được quản lý hoàn toàn, không cần server.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0609.jpg" alt="Trang 609" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 609</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Kiến trúc truyền thống (RDBMS)</div>
+      <ul>
+        <li>Ứng dụng truyền thống dùng database quan hệ (RDBMS)</li>
+        <li>Các database này sử dụng ngôn ngữ truy vấn SQL</li>
+        <li>Yêu cầu chặt chẽ về cách mô hình hóa dữ liệu</li>
+        <li>Hỗ trợ query joins, aggregations, tính toán phức tạp</li>
+        <li>Scale dọc (CPU/RAM/IO mạnh hơn) hoặc scale ngang (Read Replicas)</li>
+      </ul>
+      <div class="diagram-note">Clients → ELB → Auto Scaling Group EC2 → Amazon RDS (MySQL, PostgreSQL...)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0610.jpg" alt="Trang 610" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 610</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">NoSQL Databases</div>
+      <ul>
+        <li>NoSQL là database phi quan hệ và phân tán</li>
+        <li>Gồm: MongoDB, DynamoDB...</li>
+        <li>Không hỗ trợ query joins (hoặc hỗ trợ rất hạn chế)</li>
+        <li>Tất cả dữ liệu cần cho query nằm trong một row</li>
+        <li>Không thực hiện aggregation như "SUM", "AVG"...</li>
+        <li>Scale ngang (horizontal scaling)</li>
+        <li>NoSQL vs SQL không có đúng/sai — chỉ cần mô hình hóa dữ liệu và thiết kế query khác nhau</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0611.jpg" alt="Trang 611" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 611</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon DynamoDB</div>
+      <ul>
+        <li>Fully managed, highly available — replicate trên nhiều AZ</li>
+        <li>NoSQL database (không phải quan hệ)</li>
+        <li>Scale lên workload khổng lồ: hàng triệu request/giây, hàng nghìn tỷ row, hàng trăm TB storage</li>
+        <li>Hiệu suất nhanh và nhất quán (low latency khi truy xuất)</li>
+        <li>Tích hợp IAM cho bảo mật, phân quyền và quản trị</li>
+        <li>Hỗ trợ event-driven programming với DynamoDB Streams</li>
+        <li>Chi phí thấp, khả năng auto-scaling</li>
+        <li>Có 2 loại Table Class: <strong>Standard</strong> và <strong>Infrequent Access (IA)</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0612.jpg" alt="Trang 612" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 612</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB — Cơ bản</div>
+      <ul>
+        <li>DynamoDB gồm các <strong>Tables</strong></li>
+        <li>Mỗi table có một <strong>Primary Key</strong> (phải xác định lúc tạo table)</li>
+        <li>Mỗi table có thể có vô số items (= rows)</li>
+        <li>Mỗi item có các <strong>attributes</strong> (có thể thêm dần, có thể null)</li>
+        <li>Kích thước tối đa của một item: <strong>400KB</strong></li>
+        <li>Kiểu dữ liệu hỗ trợ:
+          <ul>
+            <li><strong>Scalar Types:</strong> String, Number, Binary, Boolean, Null</li>
+            <li><strong>Document Types:</strong> List, Map</li>
+            <li><strong>Set Types:</strong> String Set, Number Set, Binary Set</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0613.jpg" alt="Trang 613" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 613</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Primary Keys (Option 1)</div>
+      <ul>
+        <li><strong>Option 1: Partition Key (HASH)</strong></li>
+        <li>Partition key phải <strong>duy nhất</strong> cho mỗi item</li>
+        <li>Partition key phải "đa dạng" để phân phối dữ liệu đều</li>
+        <li>Ví dụ: "User_ID" cho bảng users</li>
+      </ul>
+      <div class="diagram-note">User_ID (Partition Key) → First_Name, Last_Name, Age (Attributes)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0614.jpg" alt="Trang 614" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 614</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Primary Keys (Option 2)</div>
+      <ul>
+        <li><strong>Option 2: Partition Key + Sort Key (HASH + RANGE)</strong></li>
+        <li>Tổ hợp hai key phải duy nhất cho mỗi item</li>
+        <li>Dữ liệu được nhóm theo partition key</li>
+        <li>Ví dụ: bảng users-games với "User_ID" là Partition Key và "Game_ID" là Sort Key</li>
+      </ul>
+      <div class="diagram-note">Cùng User_ID có thể có nhiều Game_ID khác nhau (nhiều sort key)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0615.jpg" alt="Trang 615" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 615</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Partition Keys (Bài tập)</div>
+      <p>Đang xây dựng movie database. Partition Key nào tốt nhất để phân phối dữ liệu tối ưu?</p>
+      <ul>
+        <li>movie_id</li>
+        <li>producer_name</li>
+        <li>leader_actor_name</li>
+        <li>movie_language</li>
+      </ul>
+      <div class="tip"><strong>Đáp án:</strong> <code>movie_id</code> có cardinality cao nhất → lựa chọn tốt nhất. <code>movie_language</code> ít giá trị, nghiêng về tiếng Anh → không nên dùng làm Partition Key.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0616.jpg" alt="Trang 616" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 616</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Read/Write Capacity Modes</div>
+      <ul>
+        <li><strong>Provisioned Mode:</strong>
+          <ul>
+            <li>Chỉ định số reads/writes mỗi giây trước</li>
+            <li>Cần lên kế hoạch dung lượng từ trước</li>
+            <li>Trả tiền theo provisioned RCU &amp; WCU</li>
+          </ul>
+        </li>
+        <li><strong>On-Demand Mode (mặc định):</strong>
+          <ul>
+            <li>Tự động scale up/down theo workload</li>
+            <li>Không cần lên kế hoạch</li>
+            <li>Trả theo mức sử dụng thực tế — đắt hơn ($$$)</li>
+          </ul>
+        </li>
+        <li>Có thể chuyển đổi giữa các mode <strong>mỗi 24 giờ một lần</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0617.jpg" alt="Trang 617" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 617</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">R/W Capacity Modes – Provisioned</div>
+      <ul>
+        <li>Table phải có provisioned RCU và WCU</li>
+        <li><strong>RCU (Read Capacity Units):</strong> throughput cho reads</li>
+        <li><strong>WCU (Write Capacity Units):</strong> throughput cho writes</li>
+        <li>Có thể cài đặt auto-scaling để đáp ứng nhu cầu</li>
+        <li>Throughput có thể vượt tạm thời bằng <strong>Burst Capacity</strong></li>
+        <li>Nếu Burst Capacity hết → <code>ProvisionedThroughputExceededException</code></li>
+        <li>Khuyến nghị: dùng exponential backoff khi retry</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0618.jpg" alt="Trang 618" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 618</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Write Capacity Units (WCU)</div>
+      <ul>
+        <li>1 WCU = 1 lần ghi/giây cho item tối đa <strong>1KB</strong></li>
+        <li>Item lớn hơn 1KB → tiêu thụ nhiều WCU hơn (làm tròn lên KB)</li>
+      </ul>
+      <table>
+        <tr><th>Ví dụ</th><th>Tính toán</th><th>Kết quả</th></tr>
+        <tr><td>10 item/giây, 2KB</td><td>10 × (2KB ÷ 1KB)</td><td>20 WCU</td></tr>
+        <tr><td>6 item/giây, 4.5KB</td><td>6 × (5KB ÷ 1KB) [làm tròn lên]</td><td>30 WCU</td></tr>
+        <tr><td>120 item/phút, 2KB</td><td>(120÷60) × (2KB ÷ 1KB)</td><td>4 WCU</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0619.jpg" alt="Trang 619" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 619</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Strongly Consistent Read vs. Eventually Consistent Read</div>
+      <ul>
+        <li><strong>Eventually Consistent Read (mặc định):</strong> Đọc ngay sau khi ghi có thể nhận dữ liệu cũ do quá trình replication</li>
+        <li><strong>Strongly Consistent Read:</strong> Đọc ngay sau khi ghi sẽ luôn nhận dữ liệu mới nhất
+          <ul>
+            <li>Đặt parameter <code>ConsistentRead = True</code> trong API calls (GetItem, BatchGetItem, Query, Scan)</li>
+            <li>Tiêu thụ gấp đôi RCU</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0620.jpg" alt="Trang 620" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 620</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Read Capacity Units (RCU)</div>
+      <ul>
+        <li>1 RCU = 1 Strongly Consistent Read/giây, hoặc 2 Eventually Consistent Reads/giây, cho item tối đa <strong>4KB</strong></li>
+      </ul>
+      <table>
+        <tr><th>Ví dụ</th><th>Tính toán</th><th>Kết quả</th></tr>
+        <tr><td>10 Strongly Consistent Read/giây, 4KB</td><td>10 × (4KB ÷ 4KB)</td><td>10 RCU</td></tr>
+        <tr><td>16 Eventually Consistent Read/giây, 12KB</td><td>(16÷2) × (12KB ÷ 4KB)</td><td>24 RCU</td></tr>
+        <tr><td>10 Strongly Consistent Read/giây, 6KB</td><td>10 × (8KB ÷ 4KB) [làm tròn lên]</td><td>20 RCU</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0621.jpg" alt="Trang 621" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 621</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Phân vùng nội bộ (Partitions Internal)</div>
+      <ul>
+        <li>Dữ liệu được lưu trong các partitions</li>
+        <li>Partition Keys đi qua hashing algorithm để xác định partition</li>
+        <li>Công thức tính số partitions:
+          <ul>
+            <li>Theo dung lượng: (RCU tổng ÷ 3000) + (WCU tổng ÷ 1000)</li>
+            <li>Theo kích thước: ceil(Tổng dữ liệu ÷ 10GB)</li>
+            <li>Số partitions = max(hai giá trị trên)</li>
+          </ul>
+        </li>
+        <li>WCU và RCU được phân bổ đều trên các partitions</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0622.jpg" alt="Trang 622" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 622</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Throttling</div>
+      <ul>
+        <li>Vượt provisioned RCU hoặc WCU → <code>ProvisionedThroughputExceededException</code></li>
+        <li>Nguyên nhân:
+          <ul>
+            <li><strong>Hot Key:</strong> một partition key bị đọc quá nhiều (item phổ biến)</li>
+            <li>Hot Partitions</li>
+            <li>Item quá lớn (RCU/WCU phụ thuộc kích thước item)</li>
+          </ul>
+        </li>
+        <li>Giải pháp:
+          <ul>
+            <li>Exponential backoff khi gặp exception (đã có sẵn trong SDK)</li>
+            <li>Phân phối partition keys đa dạng hơn</li>
+            <li>Nếu vấn đề về RCU: dùng <strong>DynamoDB Accelerator (DAX)</strong></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0623.jpg" alt="Trang 623" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 623</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">R/W Capacity Modes – On-Demand</div>
+      <ul>
+        <li>Tự động scale up/down theo workload</li>
+        <li>Không cần lên kế hoạch dung lượng (WCU/RCU)</li>
+        <li>Unlimited WCU &amp; RCU, không throttle, đắt hơn</li>
+        <li>Tính phí theo RRU (Read Request Units) và WRU (Write Request Units)</li>
+        <li>Đắt hơn 2.5× so với provisioned — dùng thận trọng</li>
+        <li>Use cases: workload chưa biết trước, traffic khó đoán</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0624.jpg" alt="Trang 624" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 624</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Ghi dữ liệu</div>
+      <ul>
+        <li><strong>PutItem:</strong> Tạo item mới hoặc thay thế hoàn toàn item cũ (cùng Primary Key). Tiêu thụ WCU.</li>
+        <li><strong>UpdateItem:</strong> Chỉnh sửa attributes của item hiện có, hoặc tạo mới nếu chưa tồn tại. Dùng để implement <em>Atomic Counters</em> (tăng số không điều kiện).</li>
+        <li><strong>Conditional Writes:</strong> Chỉ chấp nhận ghi/update/delete nếu điều kiện thỏa mãn, ngược lại trả về lỗi. Giúp xử lý concurrent access. Không ảnh hưởng hiệu suất.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0625.jpg" alt="Trang 625" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 625</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Đọc dữ liệu</div>
+      <ul>
+        <li><strong>GetItem:</strong> Đọc dựa trên Primary Key (HASH hoặc HASH+RANGE)</li>
+        <li>Mặc định: Eventually Consistent Read</li>
+        <li>Có thể dùng Strongly Consistent Read (tốn nhiều RCU hơn, có thể chậm hơn)</li>
+        <li><strong>ProjectionExpression:</strong> chỉ lấy một số attributes cụ thể</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0626.jpg" alt="Trang 626" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 626</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Đọc dữ liệu (Query)</div>
+      <ul>
+        <li>Query trả về items dựa trên:
+          <ul>
+            <li><strong>KeyConditionExpression:</strong>
+              <ul>
+                <li>Partition Key value (phải dùng toán tử =, bắt buộc)</li>
+                <li>Sort Key value (=, &lt;, &lt;=, &gt;, &gt;=, Between, Begins with — tùy chọn)</li>
+              </ul>
+            </li>
+            <li><strong>FilterExpression:</strong> lọc thêm sau Query (chỉ với non-key attributes)</li>
+          </ul>
+        </li>
+        <li>Trả về: số item theo Limit, hoặc tối đa 1MB dữ liệu</li>
+        <li>Hỗ trợ phân trang (pagination)</li>
+        <li>Có thể query table, Local Secondary Index, hoặc Global Secondary Index</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0627.jpg" alt="Trang 627" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 627</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Đọc dữ liệu (Scan)</div>
+      <ul>
+        <li>Scan toàn bộ table rồi lọc dữ liệu (kém hiệu quả)</li>
+        <li>Trả về tối đa 1MB — dùng pagination để tiếp tục đọc</li>
+        <li>Tiêu thụ nhiều RCU</li>
+        <li>Giảm ảnh hưởng bằng Limit hoặc giảm kích thước kết quả và tạm dừng</li>
+        <li>Tăng hiệu suất: dùng <strong>Parallel Scan</strong>
+          <ul>
+            <li>Nhiều worker scan nhiều data segment đồng thời</li>
+            <li>Tăng throughput nhưng cũng tiêu thụ nhiều RCU hơn</li>
+          </ul>
+        </li>
+        <li>Có thể dùng ProjectionExpression &amp; FilterExpression (không ảnh hưởng RCU)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0628.jpg" alt="Trang 628" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 628</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Xóa dữ liệu</div>
+      <ul>
+        <li><strong>DeleteItem:</strong> Xóa từng item riêng lẻ. Có thể conditional delete.</li>
+        <li><strong>DeleteTable:</strong> Xóa toàn bộ table và tất cả items. Nhanh hơn nhiều so với gọi DeleteItem từng item.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0629.jpg" alt="Trang 629" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 629</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Batch Operations</div>
+      <ul>
+        <li>Giảm latency bằng cách giảm số API calls</li>
+        <li>Các thao tác thực hiện song song để tăng hiệu quả</li>
+        <li>Một phần batch có thể thất bại → cần retry cho phần đó</li>
+        <li><strong>BatchWriteItem:</strong>
+          <ul>
+            <li>Tối đa 25 PutItem và/hoặc DeleteItem trong một call</li>
+            <li>Tối đa 16MB dữ liệu, tối đa 400KB mỗi item</li>
+            <li>Không thể UpdateItem (dùng UpdateItem riêng)</li>
+            <li>UnprocessedItems cho các write thất bại</li>
+          </ul>
+        </li>
+        <li><strong>BatchGetItem:</strong>
+          <ul>
+            <li>Lấy items từ một hoặc nhiều table</li>
+            <li>Tối đa 100 items, tối đa 16MB</li>
+            <li>Items được lấy song song để giảm latency</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0630.jpg" alt="Trang 630" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 630</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – PartiQL</div>
+      <ul>
+        <li>Ngôn ngữ query tương thích SQL cho DynamoDB</li>
+        <li>Hỗ trợ SELECT, INSERT, UPDATE, DELETE</li>
+        <li>Có thể chạy query trên nhiều DynamoDB table</li>
+        <li>Chạy từ: AWS Console, NoSQL Workbench, DynamoDB APIs, AWS CLI, AWS SDK</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0631.jpg" alt="Trang 631" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 631</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Conditional Writes</div>
+      <ul>
+        <li>Áp dụng cho PutItem, UpdateItem, DeleteItem, BatchWriteItem</li>
+        <li>Chỉ định Condition Expression để xác định item nào được sửa đổi:
+          <ul>
+            <li><code>attribute_exists</code></li>
+            <li><code>attribute_not_exists</code></li>
+            <li><code>attribute_type</code></li>
+            <li><code>contains</code> (cho string)</li>
+            <li><code>begins_with</code> (cho string)</li>
+            <li><code>ProductCategory IN (:cat1, :cat2) and Price between :low and :high</code></li>
+            <li><code>size</code> (độ dài string)</li>
+          </ul>
+        </li>
+        <li><strong>Lưu ý:</strong> Filter Expression lọc kết quả read queries; Condition Expressions dành cho write operations</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0632.jpg" alt="Trang 632" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 632</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Conditional Writes – Ví dụ UpdateItem</div>
+      <p>Minh họa cú pháp Conditional Write với UpdateItem và file values.json.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0633.jpg" alt="Trang 633" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 633</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Conditional Writes – Ví dụ DeleteItem</div>
+      <ul>
+        <li><code>attribute_not_exists</code>: Chỉ thành công nếu attribute chưa tồn tại (không có giá trị)</li>
+        <li><code>attribute_exists</code>: Ngược lại của attribute_not_exists</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0634.jpg" alt="Trang 634" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 634</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Conditional Writes – Không ghi đè phần tử</div>
+      <ul>
+        <li><code>attribute_not_exists(partition_key)</code>: đảm bảo item không bị ghi đè</li>
+        <li><code>attribute_not_exists(partition_key) and attribute_not_exists(sort_key)</code>: đảm bảo tổ hợp partition key + sort key không bị ghi đè</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0635.jpg" alt="Trang 635" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 635</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Conditional Writes – Ví dụ điều kiện phức tạp</div>
+      <p>Minh họa Condition Expression phức tạp kết hợp nhiều điều kiện với values.json.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0636.jpg" alt="Trang 636" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 636</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Conditional Writes – So sánh String</div>
+      <ul>
+        <li><code>begins_with</code>: kiểm tra prefix của string</li>
+        <li><code>contains</code>: kiểm tra một string có chứa trong string khác không</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0637.jpg" alt="Trang 637" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 637</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Local Secondary Index (LSI)</div>
+      <ul>
+        <li>Sort Key thay thế cho table (cùng Partition Key với table gốc)</li>
+        <li>Sort Key gồm một scalar attribute (String, Number, hoặc Binary)</li>
+        <li>Tối đa <strong>5 LSI</strong> mỗi table</li>
+        <li>Phải định nghĩa <strong>lúc tạo table</strong></li>
+        <li>Attribute Projections: chứa một số hoặc tất cả attributes (KEYS_ONLY, INCLUDE, ALL)</li>
+      </ul>
+      <div class="diagram-note">Ví dụ: bảng users-games có LSI là Game_TS (timestamp) → query theo thời gian chơi game</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0638.jpg" alt="Trang 638" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 638</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Global Secondary Index (GSI)</div>
+      <ul>
+        <li>Primary Key thay thế (HASH hoặc HASH+RANGE) từ table gốc</li>
+        <li>Tăng tốc query trên non-key attributes</li>
+        <li>Index Key là scalar attribute (String, Number, Binary)</li>
+        <li>Attribute Projections: KEYS_ONLY, INCLUDE, ALL</li>
+        <li>Phải provision RCU &amp; WCU riêng cho index</li>
+        <li>Có thể thêm/sửa <strong>sau khi tạo table</strong></li>
+      </ul>
+      <div class="diagram-note">VD: TABLE query theo User_ID, GSI query theo Game_ID → hai cách truy cập khác nhau cho cùng dữ liệu</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0639.jpg" alt="Trang 639" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 639</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Indexes và Throttling</div>
+      <ul>
+        <li><strong>GSI:</strong>
+          <ul>
+            <li>Nếu GSI bị throttle → main table cũng bị throttle</li>
+            <li>Dù WCU của main table vẫn ổn</li>
+            <li>Chọn GSI partition key thật cẩn thận!</li>
+            <li>Phân bổ WCU cho GSI cẩn thận!</li>
+          </ul>
+        </li>
+        <li><strong>LSI:</strong>
+          <ul>
+            <li>Dùng chung WCU và RCU của main table</li>
+            <li>Không có vấn đề throttling đặc biệt</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0640.jpg" alt="Trang 640" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 640</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – PartiQL (chi tiết)</div>
+      <ul>
+        <li>Cú pháp giống SQL để thao tác DynamoDB tables</li>
+        <li>Hỗ trợ (không phải tất cả): INSERT, UPDATE, SELECT, DELETE</li>
+        <li>Hỗ trợ Batch operations</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0641.jpg" alt="Trang 641" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 641</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Optimistic Locking</div>
+      <ul>
+        <li>DynamoDB có tính năng "Conditional Writes"</li>
+        <li>Chiến lược đảm bảo item không bị thay đổi trước khi update/delete</li>
+        <li>Mỗi item có attribute đóng vai trò <strong>version number</strong></li>
+      </ul>
+      <div class="diagram-note">
+        Client 1: Update Name=John, only if version=1<br>
+        Client 2: Update Name=Lisa, only if version=1<br>
+        → Chỉ một client thành công, client kia nhận lỗi do version đã thay đổi
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0642.jpg" alt="Trang 642" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 642</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB Accelerator (DAX)</div>
+      <ul>
+        <li>In-memory cache fully managed, highly available, liền mạch cho DynamoDB</li>
+        <li>Latency <strong>microseconds</strong> cho reads &amp; queries được cache</li>
+        <li>Không cần thay đổi logic ứng dụng (tương thích API DynamoDB hiện có)</li>
+        <li>Giải quyết vấn đề "Hot Key" (đọc quá nhiều)</li>
+        <li>TTL cache mặc định: 5 phút</li>
+        <li>Tối đa 10 nodes trong cluster</li>
+        <li>Multi-AZ (khuyến nghị tối thiểu 3 nodes cho production)</li>
+        <li>Bảo mật: Encryption at rest (KMS), VPC, IAM, CloudTrail</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0643.jpg" alt="Trang 643" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 643</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DAX vs. ElastiCache</div>
+      <ul>
+        <li><strong>DAX:</strong> Dùng cho Individual object cache, Query &amp; Scan cache — thích hợp cho DynamoDB</li>
+        <li><strong>ElastiCache:</strong> Dùng để lưu kết quả Aggregation (ví dụ: tổng hợp dữ liệu phức tạp)</li>
+      </ul>
+      <div class="diagram-note">Application → DAX → DynamoDB Tables | Application → ElastiCache (Store Aggregation Result)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0644.jpg" alt="Trang 644" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 644</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB Streams</div>
+      <ul>
+        <li>Luồng có thứ tự các thay đổi cấp item (create/update/delete) trong table</li>
+        <li>Stream records có thể được gửi đến:
+          <ul>
+            <li>Kinesis Data Streams</li>
+            <li>AWS Lambda</li>
+            <li>Kinesis Client Library applications</li>
+          </ul>
+        </li>
+        <li>Data Retention tối đa <strong>24 giờ</strong></li>
+        <li>Use cases:
+          <ul>
+            <li>Phản ứng real-time với thay đổi (ví dụ: gửi email chào mừng)</li>
+            <li>Analytics</li>
+            <li>Insert vào derivative tables</li>
+            <li>Insert vào OpenSearch Service</li>
+            <li>Cross-region replication</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0645.jpg" alt="Trang 645" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 645</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB Streams — Kiến trúc</div>
+      <div class="diagram-note">
+        DynamoDB Table → create/update/delete → DynamoDB Streams → Kinesis Data Streams → Processing Layer:<br>
+        · KCL App / Lambda → SNS (messaging, notifications), DDB Table (filtering, transforming)<br>
+        · Kinesis Data Firehose → Redshift (analytics), S3 (archiving), OpenSearch (indexing)
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0646.jpg" alt="Trang 646" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 646</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB Streams — Cấu hình</div>
+      <ul>
+        <li>Chọn thông tin ghi vào stream:
+          <ul>
+            <li><strong>KEYS_ONLY:</strong> chỉ key attributes của item bị sửa đổi</li>
+            <li><strong>NEW_IMAGE:</strong> toàn bộ item sau khi sửa đổi</li>
+            <li><strong>OLD_IMAGE:</strong> toàn bộ item trước khi sửa đổi</li>
+            <li><strong>NEW_AND_OLD_IMAGES:</strong> cả hai phiên bản mới và cũ</li>
+          </ul>
+        </li>
+        <li>DynamoDB Streams gồm các shards (giống Kinesis Data Streams)</li>
+        <li>Không cần provision shards — AWS tự động quản lý</li>
+        <li>Records <strong>không</strong> được populate retroactively sau khi bật stream</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0647.jpg" alt="Trang 647" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 647</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB Streams &amp; AWS Lambda</div>
+      <ul>
+        <li>Cần định nghĩa <strong>Event Source Mapping</strong> để đọc từ DynamoDB Streams</li>
+        <li>Lambda function cần có quyền phù hợp</li>
+        <li>Lambda được gọi theo kiểu <strong>đồng bộ</strong></li>
+      </ul>
+      <div class="diagram-note">Event Source Mapping → poll DynamoDB Streams → return batch → invoke Lambda with Event Batch</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0648.jpg" alt="Trang 648" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 648</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Time To Live (TTL)</div>
+      <ul>
+        <li>Tự động xóa items sau timestamp hết hạn</li>
+        <li>Không tiêu thụ WCU (không tốn thêm chi phí)</li>
+        <li>Attribute TTL phải là kiểu "Number" với giá trị Unix Epoch timestamp</li>
+        <li>Items hết hạn được xóa trong vài ngày sau khi expire</li>
+        <li>Items đã hết hạn nhưng chưa xóa vẫn xuất hiện trong reads/queries/scans (lọc chủ động nếu không muốn)</li>
+        <li>Items bị xóa khỏi cả LSI và GSI</li>
+        <li>Mỗi lần xóa tạo một entry trong DynamoDB Streams (có thể dùng để khôi phục)</li>
+        <li>Use cases: giảm dữ liệu lưu trữ, tuân thủ quy định lưu trữ dữ liệu</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0649.jpg" alt="Trang 649" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 649</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB CLI – Cần biết</div>
+      <ul>
+        <li><code>--projection-expression</code>: một hoặc nhiều attributes cần lấy</li>
+        <li><code>--filter-expression</code>: lọc items trước khi trả về</li>
+        <li>Tùy chọn phân trang AWS CLI:
+          <ul>
+            <li><code>--page-size</code>: AWS CLI lấy toàn bộ list nhưng với nhiều API calls nhỏ hơn (mặc định 1000 items)</li>
+            <li><code>--max-items</code>: số item tối đa hiển thị (trả về NextToken)</li>
+            <li><code>--starting-token</code>: chỉ định NextToken cuối để lấy tập items tiếp theo</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0650.jpg" alt="Trang 650" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 650</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB Transactions</div>
+      <ul>
+        <li>Thao tác all-or-nothing có điều phối trên nhiều items và nhiều tables</li>
+        <li>Đảm bảo ACID (Atomicity, Consistency, Isolation, Durability)</li>
+        <li>Read Modes: Eventually Consistent, Strong Consistent, Transactional</li>
+        <li>Write Modes: Standard, Transactional</li>
+        <li>Tiêu thụ <strong>2× WCU &amp; RCU</strong> (DynamoDB thực hiện 2 operations: prepare &amp; commit)</li>
+        <li><strong>TransactGetItems:</strong> một hoặc nhiều GetItem</li>
+        <li><strong>TransactWriteItems:</strong> một hoặc nhiều PutItem, UpdateItem, DeleteItem</li>
+        <li>Use cases: giao dịch tài chính, quản lý đơn hàng, game nhiều người</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0651.jpg" alt="Trang 651" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 651</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB Transactions — Ví dụ</div>
+      <div class="diagram-note">
+        Một Transaction được ghi vào cả hai table hoặc không table nào:<br>
+        Application → một transaction → UpdateItem (AccountBalance Table) + PutItem (BankTransactions Table)
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0652.jpg" alt="Trang 652" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 652</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB Transactions – Tính dung lượng</div>
+      <div class="tip">Quan trọng cho kỳ thi!</div>
+      <table>
+        <tr><th>Ví dụ</th><th>Tính toán</th><th>Kết quả</th></tr>
+        <tr><td>3 Transactional writes/giây, 5KB</td><td>3 × (5KB ÷ 1KB) × 2</td><td>30 WCU</td></tr>
+        <tr><td>5 Transactional reads/giây, 5KB</td><td>5 × (8KB ÷ 4KB) × 2 [làm tròn 5→8]</td><td>20 RCU</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0653.jpg" alt="Trang 653" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 653</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB làm Session State Cache</div>
+      <ul>
+        <li>Dùng phổ biến để lưu session state</li>
+        <li><strong>vs. ElastiCache:</strong> ElastiCache là in-memory, DynamoDB là serverless — cả hai đều là key/value store</li>
+        <li><strong>vs. EFS:</strong> EFS phải gắn vào EC2 instance như network drive</li>
+        <li><strong>vs. EBS &amp; Instance Store:</strong> Chỉ dùng cho local caching, không phải shared caching</li>
+        <li><strong>vs. S3:</strong> S3 có latency cao hơn, không phù hợp cho object nhỏ</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0654.jpg" alt="Trang 654" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 654</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB Write Sharding</div>
+      <ul>
+        <li>Ví dụ: voting app với candidate A và B — nếu Partition Key là "Candidate_ID" → chỉ 2 partition → Hot Partition</li>
+        <li>Chiến lược phân phối đều hơn: thêm <strong>suffix</strong> vào giá trị Partition Key</li>
+        <li>Hai phương pháp:
+          <ul>
+            <li><strong>Sharding dùng Random Suffix:</strong> thêm số ngẫu nhiên</li>
+            <li><strong>Sharding dùng Calculated Suffix:</strong> thêm số được tính toán</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="diagram-note">VD: "Candidate_A-11", "Candidate_A-20" thay vì chỉ "Candidate_A"</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0655.jpg" alt="Trang 655" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 655</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Các loại Write</div>
+      <ul>
+        <li><strong>Concurrent Writes:</strong> Lần ghi thứ hai ghi đè lần thứ nhất</li>
+        <li><strong>Atomic Writes:</strong> Cả hai write thành công (INCREASE value) → giá trị cuối là tổng</li>
+        <li><strong>Conditional Writes:</strong> Chỉ lần ghi đầu thành công (value=0 thỏa), lần thứ hai thất bại</li>
+        <li><strong>Batch Writes:</strong> Ghi/update nhiều items cùng lúc</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0656.jpg" alt="Trang 656" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 656</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Large Objects Pattern</div>
+      <div class="diagram-note">
+        Application → upload ảnh lên S3 Bucket (media-assets-bucket) → lưu metadata vào DynamoDB Products Table (Product_ID, Product_Name, Image_URL trỏ về S3)<br>
+        Application → get metadata từ DynamoDB → download ảnh từ S3
+      </div>
+      <p>DynamoDB giới hạn item 400KB — object lớn lưu S3, chỉ lưu URL trong DynamoDB.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0657.jpg" alt="Trang 657" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 657</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Index S3 Object Metadata</div>
+      <div class="diagram-note">Application → upload S3 → Lambda invoke → DynamoDB Table (lưu object metadata)</div>
+      <p>Cho phép client tìm kiếm theo: ngày, tổng storage của customer, object theo attributes, objects trong khoảng thời gian.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0658.jpg" alt="Trang 658" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 658</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB Operations</div>
+      <ul>
+        <li><strong>Table Cleanup:</strong>
+          <ul>
+            <li>Option 1: Scan + DeleteItem → chậm, tốn RCU &amp; WCU, đắt</li>
+            <li>Option 2: Drop Table + Recreate → nhanh, hiệu quả, rẻ</li>
+          </ul>
+        </li>
+        <li><strong>Copy DynamoDB Table:</strong>
+          <ul>
+            <li>Option 1: AWS Backup</li>
+            <li>Option 2: AWS Glue (ETL Job)</li>
+            <li>Option 3: Scan + PutItem hoặc BatchWriteItem (tự viết code)</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0659.jpg" alt="Trang 659" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 659</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Bảo mật &amp; Tính năng khác</div>
+      <ul>
+        <li><strong>Bảo mật:</strong> VPC Endpoints, IAM, KMS encryption at rest, SSL/TLS in-transit</li>
+        <li><strong>Backup &amp; Restore:</strong> Point-in-time Recovery (PITR) như RDS, không ảnh hưởng hiệu suất</li>
+        <li><strong>Global Tables:</strong> Multi-region, multi-active, fully replicated, high performance</li>
+        <li><strong>DynamoDB Local:</strong> Phát triển và test app local mà không cần truy cập DynamoDB web service (không cần Internet)</li>
+        <li><strong>AWS DMS:</strong> Migrate dữ liệu vào DynamoDB từ MongoDB, Oracle, MySQL, S3...</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0660.jpg" alt="Trang 660" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 660</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Người dùng tương tác trực tiếp</div>
+      <div class="diagram-note">
+        Clients (Web &amp; Mobile) → đăng nhập qua Identity Providers (Cognito User Pools, Google, Facebook, OpenID Connect) → nhận temporary AWS credentials → Obtain IAM Role → truy cập DynamoDB Table trực tiếp
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0661.jpg" alt="Trang 661" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 661</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">DynamoDB – Fine-Grained Access Control</div>
+      <ul>
+        <li>Dùng Web Identity Federation hoặc Cognito Identity Pools → mỗi user nhận AWS credentials</li>
+        <li>Gán IAM Role cho user với Condition để giới hạn API access vào DynamoDB</li>
+        <li><strong>LeadingKeys:</strong> giới hạn row-level access theo Primary Key</li>
+        <li><strong>Attributes:</strong> giới hạn attributes cụ thể mà user có thể xem</li>
+      </ul>
+      <div class="tip">Fine-grained access cho phép mỗi user chỉ đọc/ghi dữ liệu của chính mình trong DynamoDB — không cần tầng middleware phức tạp.</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end slide-container -->

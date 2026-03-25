@@ -1,0 +1,498 @@
+<!-- ===== SECTION: Elastic Beanstalk ===== -->
+<div id="beanstalk" class="section-header">
+  <h2>AWS Elastic Beanstalk</h2>
+  <span class="badge">Trang 359 – 383</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0359.jpg" alt="Trang 359" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 359</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Elastic Beanstalk</div>
+      <p>Deploy ứng dụng trên AWS một cách <strong>an toàn và có thể dự đoán được</strong>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0360.jpg" alt="Trang 360" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 360</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Kiến trúc điển hình: Web App 3-tier</div>
+      <div class="diagram-note">Route 53 → ELB (Multi-AZ) → Auto Scaling Group EC2 (Private Subnet) → Amazon RDS (Data Subnet) + ElastiCache (lưu session data và cached data)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0361.jpg" alt="Trang 361" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 361</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Vấn đề của Developer trên AWS</div>
+      <ul>
+        <li>Phải quản lý infrastructure</li>
+        <li>Phải deploy code</li>
+        <li>Phải cấu hình database, load balancers...</li>
+        <li>Lo về scaling</li>
+        <li>Hầu hết web apps có cùng kiến trúc (ALB + ASG)</li>
+      </ul>
+      <div class="tip">Developer chỉ muốn code của mình chạy được — nhất quán trên nhiều môi trường khác nhau. Đó là lý do sinh ra Elastic Beanstalk.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0362.jpg" alt="Trang 362" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 362</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Elastic Beanstalk – Tổng quan</div>
+      <ul>
+        <li>Là cách nhìn của developer khi deploy ứng dụng trên AWS</li>
+        <li>Sử dụng tất cả components đã học: EC2, ASG, ELB, RDS...</li>
+        <li><strong>Managed service</strong>: tự động xử lý capacity provisioning, load balancing, scaling, app health monitoring, instance configuration...</li>
+        <li>Developer <strong>chỉ chịu trách nhiệm về application code</strong></li>
+        <li>Vẫn giữ toàn quyền kiểm soát cấu hình</li>
+        <li>Beanstalk <strong>miễn phí</strong> — chỉ trả tiền cho các resources bên dưới (EC2, RDS...)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0363.jpg" alt="Trang 363" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 363</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Elastic Beanstalk – Components</div>
+      <ul>
+        <li><strong>Application</strong>: tập hợp các Beanstalk components (environments, versions, configurations...)</li>
+        <li><strong>Application Version</strong>: một phiên bản của application code</li>
+        <li><strong>Environment</strong>: tập hợp AWS resources chạy một application version (chỉ một version tại một thời điểm)
+          <ul>
+            <li>Tiers: <strong>Web Server Environment Tier</strong> &amp; <strong>Worker Environment Tier</strong></li>
+            <li>Có thể tạo nhiều environments: dev, test, prod...</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="diagram-note">Luồng: Create Application → Upload Version → Launch Environment → Manage Environment (update/deploy version mới)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0364.jpg" alt="Trang 364" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 364</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Elastic Beanstalk – Nền tảng hỗ trợ</div>
+      <div class="diagram-note">Go · Java SE · Java with Tomcat · .NET Core on Linux · .NET on Windows Server · Node.js · PHP · Python · Ruby · Packer Builder · Single Container Docker · Multi-container Docker · Preconfigured Docker</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0365.jpg" alt="Trang 365" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 365</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Web Server Tier vs. Worker Tier</div>
+      <h3>Web Server Tier:</h3>
+      <ul>
+        <li>ELB → EC2 instances (Web Server) trong Auto Scaling Group</li>
+        <li>Phục vụ HTTP requests trực tiếp</li>
+      </ul>
+      <h3>Worker Tier:</h3>
+      <ul>
+        <li>EC2 instances (Worker) poll messages từ <strong>SQS Queue</strong></li>
+        <li>Scale dựa trên số lượng SQS messages</li>
+        <li>Web Server Tier có thể đẩy messages vào SQS queue cho Worker Tier xử lý</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0366.jpg" alt="Trang 366" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 366</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Elastic Beanstalk Deployment Modes</div>
+      <ul>
+        <li><strong>Single Instance</strong>: một EC2 instance với Elastic IP — phù hợp cho <em>dev/test</em></li>
+        <li><strong>High Availability with Load Balancer</strong>: ALB + Auto Scaling Group + RDS Multi-AZ — phù hợp cho <em>production</em></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0367.jpg" alt="Trang 367" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 367</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Các chiến lược Deploy của Beanstalk</div>
+      <ul>
+        <li><strong>All at once</strong>: deploy toàn bộ cùng lúc — nhanh nhất nhưng có downtime</li>
+        <li><strong>Rolling</strong>: cập nhật từng nhóm nhỏ (bucket), không downtime nhưng chạy dưới capacity</li>
+        <li><strong>Rolling with additional batches</strong>: như Rolling nhưng thêm instances mới trước — giữ nguyên capacity</li>
+        <li><strong>Immutable</strong>: deploy lên ASG mới hoàn toàn, sau đó swap — zero downtime, rollback nhanh</li>
+        <li><strong>Blue/Green</strong>: tạo environment mới, chuyển traffic khi sẵn sàng</li>
+        <li><strong>Traffic Splitting</strong>: Canary testing — gửi % nhỏ traffic đến deployment mới</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0368.jpg" alt="Trang 368" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 368</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Deploy: All at Once</div>
+      <ul>
+        <li>Deploy nhanh nhất — cập nhật tất cả instances cùng lúc</li>
+        <li>Ứng dụng bị <strong>downtime</strong> trong quá trình deploy</li>
+        <li>Tốt cho môi trường dev nơi không cần uptime liên tục</li>
+        <li>Không có chi phí thêm</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0369.jpg" alt="Trang 369" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 369</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Deploy: Rolling</div>
+      <ul>
+        <li>Ứng dụng chạy dưới capacity trong quá trình deploy</li>
+        <li>Có thể thiết lập kích thước bucket (số instances cập nhật mỗi lần)</li>
+        <li>Cả v1 và v2 chạy đồng thời trong quá trình deploy</li>
+        <li>Không có chi phí thêm</li>
+        <li>Thời gian deploy lâu hơn All at Once</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0370.jpg" alt="Trang 370" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 370</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Deploy: Rolling with Additional Batches</div>
+      <ul>
+        <li>Ứng dụng luôn chạy đủ capacity (thêm instances mới trước khi bỏ cũ)</li>
+        <li>Cả v1 và v2 chạy đồng thời</li>
+        <li>Chi phí thêm nhỏ (instances bổ sung)</li>
+        <li>Batch thêm được xóa sau khi deploy xong</li>
+        <li>Deploy lâu hơn; phù hợp cho prod</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0371.jpg" alt="Trang 371" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 371</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Deploy: Immutable</div>
+      <ul>
+        <li><strong>Zero downtime</strong></li>
+        <li>Code mới deploy lên instances hoàn toàn mới trong <strong>ASG tạm thời</strong></li>
+        <li>Chi phí cao (double capacity)</li>
+        <li>Deploy lâu nhất</li>
+        <li><strong>Rollback nhanh</strong>: chỉ cần terminate ASG tạm thời</li>
+        <li>Phù hợp cho production</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0372.jpg" alt="Trang 372" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 372</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Deploy: Blue/Green</div>
+      <ul>
+        <li>Không phải tính năng trực tiếp của Beanstalk</li>
+        <li><strong>Zero downtime</strong> và dễ rollback</li>
+        <li>Tạo environment "stage" mới (green) và deploy v2 ở đó</li>
+        <li>Green environment có thể kiểm tra độc lập</li>
+        <li>Route 53 dùng <strong>weighted policies</strong> chuyển dần traffic sang green (ví dụ: 10%)</li>
+        <li>Khi mọi thứ ổn: dùng Beanstalk "<strong>swap URLs</strong>" để hoán đổi hoàn toàn</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0373.jpg" alt="Trang 373" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 373</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Deploy: Traffic Splitting (Canary Testing)</div>
+      <ul>
+        <li>Version mới deploy lên <strong>ASG tạm thời</strong> cùng capacity</li>
+        <li>% nhỏ traffic gửi đến ASG tạm thời trong khoảng thời gian có thể cấu hình</li>
+        <li>Theo dõi health của deployment</li>
+        <li>Nếu deployment thất bại → <strong>tự động rollback</strong> (rất nhanh)</li>
+        <li>Không có downtime</li>
+        <li>Sau khi xác nhận ổn: instances di chuyển từ ASG tạm sang ASG chính; version cũ bị terminate</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0374.jpg" alt="Trang 374" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 374</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Tóm tắt các chiến lược Deploy</div>
+      <div class="diagram-note">Xem bảng tóm tắt đầy đủ trong slide gốc hoặc AWS Documentation: docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.deploy-existing-version.html</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0375.jpg" alt="Trang 375" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 375</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Elastic Beanstalk CLI</div>
+      <p>Cài thêm CLI "<strong>EB CLI</strong>" để làm việc với Beanstalk từ command line dễ hơn:</p>
+      <div class="code-block">eb create      # Tạo environment mới
+eb status      # Xem trạng thái environment
+eb health      # Kiểm tra health
+eb events      # Xem events
+eb logs        # Xem logs
+eb open        # Mở ứng dụng trên browser
+eb deploy      # Deploy version mới
+eb config      # Xem/chỉnh cấu hình
+eb terminate   # Xóa environment</div>
+      <div class="tip">EB CLI rất hữu ích trong automated deployment pipelines (CI/CD)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0376.jpg" alt="Trang 376" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 376</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Quy trình Deploy của Beanstalk</div>
+      <ol>
+        <li>Mô tả dependencies:
+          <ul>
+            <li>Python: <code>requirements.txt</code></li>
+            <li>Node.js: <code>package.json</code></li>
+          </ul>
+        </li>
+        <li>Đóng gói code thành file <strong>zip</strong></li>
+        <li>
+          <ul>
+            <li><strong>Console</strong>: upload zip → tạo app version mới → deploy</li>
+            <li><strong>CLI</strong>: tạo app version mới (upload zip) → deploy</li>
+          </ul>
+        </li>
+        <li>Beanstalk deploy zip lên từng EC2 instance, giải quyết dependencies và khởi động ứng dụng</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0377.jpg" alt="Trang 377" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 377</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Beanstalk Lifecycle Policy</div>
+      <ul>
+        <li>Beanstalk lưu tối đa <strong>1000 application versions</strong></li>
+        <li>Nếu không xóa versions cũ → không thể deploy thêm</li>
+        <li>Dùng <strong>Lifecycle Policy</strong> để tự động loại bỏ versions cũ:
+          <ul>
+            <li>Dựa trên <strong>thời gian</strong> (xóa versions cũ hơn X ngày)</li>
+            <li>Dựa trên <strong>số lượng</strong> (giữ tối đa N versions)</li>
+          </ul>
+        </li>
+        <li>Versions đang được dùng sẽ không bị xóa</li>
+        <li>Tùy chọn: không xóa source bundle trên S3 để tránh mất dữ liệu</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0378.jpg" alt="Trang 378" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 378</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Elastic Beanstalk Extensions</div>
+      <ul>
+        <li>Mọi tham số đặt trong UI đều có thể cấu hình bằng code qua <strong>.ebextensions</strong></li>
+        <li>Yêu cầu:
+          <ul>
+            <li>Nằm trong thư mục <code>.ebextensions/</code> ở root của source code</li>
+            <li>Định dạng YAML hoặc JSON</li>
+            <li>Đuôi file <code>.config</code> (ví dụ: <code>logging.config</code>)</li>
+          </ul>
+        </li>
+        <li>Có thể chỉnh sửa default settings qua <code>option_settings</code></li>
+        <li>Có thể thêm resources: RDS, ElastiCache, DynamoDB...</li>
+        <li>Resources quản lý bởi .ebextensions sẽ bị <strong>xóa khi environment bị xóa</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0379.jpg" alt="Trang 379" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 379</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Elastic Beanstalk – Bên dưới sử dụng CloudFormation</div>
+      <ul>
+        <li>Elastic Beanstalk sử dụng <strong>CloudFormation</strong> để provision các AWS services bên dưới</li>
+        <li>Use case: trong file <code>.ebextensions</code>, bạn có thể định nghĩa CloudFormation resources để provision ElastiCache, S3 bucket, bất kỳ thứ gì!</li>
+      </ul>
+      <div class="note">Khi hiểu CloudFormation, bạn sẽ hiểu sâu hơn cách Beanstalk hoạt động bên dưới</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0380.jpg" alt="Trang 380" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 380</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Elastic Beanstalk Cloning</div>
+      <ul>
+        <li>Clone một environment với cấu hình y hệt</li>
+        <li>Hữu ích để deploy phiên bản "test" của ứng dụng</li>
+        <li>Tất cả resources và cấu hình được giữ nguyên:
+          <ul>
+            <li>Loại và cấu hình Load Balancer</li>
+            <li>Loại RDS database (nhưng <strong>dữ liệu không được sao chép</strong>)</li>
+            <li>Environment variables</li>
+          </ul>
+        </li>
+        <li>Sau khi clone, có thể thay đổi settings</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0381.jpg" alt="Trang 381" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 381</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Beanstalk Migration: Thay đổi Load Balancer</div>
+      <ul>
+        <li>Sau khi tạo Beanstalk environment, <strong>không thể thay đổi loại ELB</strong> (chỉ có thể thay cấu hình)</li>
+      </ul>
+      <h3>Cách migrate:</h3>
+      <ol>
+        <li>Tạo environment mới với cấu hình tương tự nhưng loại LB khác (không thể clone — phải tạo mới)</li>
+        <li>Deploy ứng dụng lên environment mới</li>
+        <li>Thực hiện <strong>CNAME swap</strong> hoặc cập nhật Route 53</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0382.jpg" alt="Trang 382" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 382</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">RDS với Elastic Beanstalk</div>
+      <ul>
+        <li>RDS có thể provision cùng với Beanstalk — tốt cho <em>dev/test</em></li>
+        <li>Không tốt cho <em>production</em> vì vòng đời database gắn liền với vòng đời Beanstalk environment</li>
+        <li>Best practice cho prod: tạo RDS riêng biệt, cung cấp connection string cho Beanstalk app</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0383.jpg" alt="Trang 383" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 383</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Beanstalk Migration: Tách RDS khỏi Beanstalk</div>
+      <ol>
+        <li>Tạo <strong>snapshot của RDS DB</strong> (đề phòng)</li>
+        <li>Vào RDS console: bật <strong>bảo vệ khỏi xóa</strong> (deletion protection) cho RDS</li>
+        <li>Tạo <strong>Beanstalk environment mới</strong> không có RDS, trỏ ứng dụng đến RDS hiện có</li>
+        <li>Thực hiện <strong>CNAME swap</strong> (blue/green) hoặc cập nhật Route 53, xác nhận hoạt động bình thường</li>
+        <li>Terminate environment cũ (RDS sẽ không bị xóa nhờ deletion protection)</li>
+        <li>Xóa CloudFormation stack (đang ở trạng thái DELETE_FAILED)</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+</div><!-- end Beanstalk slide-container -->

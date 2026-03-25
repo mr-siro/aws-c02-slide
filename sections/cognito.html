@@ -1,0 +1,474 @@
+<!-- ===== SECTION: Amazon Cognito ===== -->
+<div id="cognito" class="section-header">
+  <h2>Amazon Cognito</h2>
+  <span class="badge">Trang 768 – 791</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0768.jpg" alt="Trang 768" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 768</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon Cognito</div>
+      <p>Dịch vụ quản lý danh tính và xác thực người dùng cho ứng dụng web và mobile.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0769.jpg" alt="Trang 769" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 769</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon Cognito — Tổng quan</div>
+      <ul>
+        <li>Cấp identity cho users để tương tác với web/mobile app</li>
+        <li><strong>Cognito User Pools:</strong>
+          <ul>
+            <li>Chức năng đăng nhập cho người dùng app</li>
+            <li>Tích hợp với API Gateway &amp; ALB</li>
+          </ul>
+        </li>
+        <li><strong>Cognito Identity Pools (Federated Identity):</strong>
+          <ul>
+            <li>Cấp AWS credentials cho user để truy cập AWS resources trực tiếp</li>
+            <li>Tích hợp với Cognito User Pools như identity provider</li>
+          </ul>
+        </li>
+        <li>Cognito vs IAM: "hàng trăm users", "mobile users", "xác thực với SAML"</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0770.jpg" alt="Trang 770" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 770</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cognito User Pools (CUP) – Tính năng</div>
+      <ul>
+        <li>Tạo serverless database of users cho web &amp; mobile apps</li>
+        <li>Đăng nhập đơn giản: Username (hoặc email) / password</li>
+        <li>Password reset</li>
+        <li>Xác minh Email &amp; Phone Number</li>
+        <li>Multi-factor Authentication (MFA)</li>
+        <li>Federated Identities: Facebook, Google, SAML...</li>
+        <li>Tính năng: block users nếu credentials bị lộ ở nơi khác</li>
+        <li>Đăng nhập trả về <strong>JSON Web Token (JWT)</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0771.jpg" alt="Trang 771" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 771</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cognito User Pools – Sơ đồ</div>
+      <div class="diagram-note">
+        Web/Mobile Applications → login → Cognito User Pools (database of users)<br>
+        ← Federation qua Social Identity Provider / Third Party IdP<br>
+        → Trả về JWT (JSON Web Token)
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0772.jpg" alt="Trang 772" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 772</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cognito User Pools – Tích hợp</div>
+      <ul>
+        <li>CUP tích hợp với API Gateway và Application Load Balancer</li>
+      </ul>
+      <div class="diagram-note">
+        <strong>API Gateway:</strong> Client → REST API + Pass Token → API Gateway (Evaluate Cognito Token) → Backend<br>
+        <strong>ALB:</strong> Client → ALB + Listeners &amp; Rules (Authenticate via Cognito) → Target Group → Backend
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0773.jpg" alt="Trang 773" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 773</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cognito User Pools – Lambda Triggers</div>
+      <p>CUP có thể gọi Lambda function đồng bộ khi có các triggers:</p>
+      <table>
+        <tr><th>Loại</th><th>Trigger</th><th>Mô tả</th></tr>
+        <tr><td>Authentication</td><td>Pre Authentication</td><td>Custom validation để chấp nhận/từ chối sign-in</td></tr>
+        <tr><td></td><td>Post Authentication</td><td>Event logging cho custom analytics</td></tr>
+        <tr><td>Sign-Up</td><td>Pre Sign-up</td><td>Custom validation để chấp nhận/từ chối sign-up</td></tr>
+        <tr><td></td><td>Post Confirmation</td><td>Custom welcome messages hoặc event logging</td></tr>
+        <tr><td></td><td>Migrate User</td><td>Migrate user từ user directory cũ sang user pools</td></tr>
+        <tr><td>Messages</td><td>Custom Message</td><td>Tùy chỉnh nâng cao và localization messages</td></tr>
+        <tr><td>Token</td><td>Pre Token Generation</td><td>Thêm/xóa attributes trong ID tokens</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0774.jpg" alt="Trang 774" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 774</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cognito User Pools – Hosted Authentication UI</div>
+      <ul>
+        <li>Cognito có hosted authentication UI để thêm vào app xử lý sign-up và sign-in</li>
+        <li>Tích hợp sẵn với: social logins, OIDC, SAML</li>
+        <li>Có thể customize với custom logo và custom CSS</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0775.jpg" alt="Trang 775" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 775</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CUP – Hosted UI Custom Domain</div>
+      <ul>
+        <li>Với custom domain: phải tạo ACM certificate ở <strong>us-east-1</strong></li>
+        <li>Custom domain phải định nghĩa trong "App Integration" section</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0776.jpg" alt="Trang 776" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 776</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CUP – Adaptive Authentication</div>
+      <ul>
+        <li>Block sign-in hoặc yêu cầu MFA nếu đăng nhập có vẻ đáng ngờ</li>
+        <li>Cognito tạo risk score (low, medium, high) cho mỗi lần đăng nhập</li>
+        <li>Chỉ yêu cầu MFA thứ 2 khi phát hiện rủi ro</li>
+        <li>Risk score dựa trên: thiết bị, vị trí, IP address</li>
+        <li>Kiểm tra: compromised credentials, account takeover protection, xác minh phone/email</li>
+        <li>Tích hợp với CloudWatch Logs (sign-in attempts, risk score, failed challenges...)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0777.jpg" alt="Trang 777" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 777</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Decoding JWT Token</div>
+      <ul>
+        <li>CUP phát hành JWT tokens (Base64 encoded): Header, Payload, Signature</li>
+        <li>Signature phải được verify để đảm bảo JWT đáng tin cậy</li>
+        <li>Libraries giúp verify tính hợp lệ của JWT tokens từ Cognito User Pools</li>
+        <li>Payload chứa thông tin user (sub UUID, given_name, email, phone_number, attributes...)</li>
+        <li>Từ sub UUID có thể lấy toàn bộ thông tin user từ Cognito / OIDC</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0778.jpg" alt="Trang 778" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 778</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Application Load Balancer – Xác thực Người dùng</div>
+      <ul>
+        <li>ALB có thể xác thực users một cách bảo mật</li>
+        <li>Offload công việc xác thực sang load balancer, app tập trung vào business logic</li>
+        <li>Xác thực qua:
+          <ul>
+            <li>Identity Provider (IdP): OIDC compliant</li>
+            <li>Cognito User Pools (Social IdPs, SAML, LDAP, Microsoft AD)</li>
+          </ul>
+        </li>
+        <li>Phải dùng HTTPS listener với rules <code>authenticate-oidc</code> hoặc <code>authenticate-cognito</code></li>
+        <li><code>OnUnauthenticatedRequest</code>: authenticate (mặc định), deny, allow</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0779.jpg" alt="Trang 779" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 779</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ALB – Xác thực qua Cognito</div>
+      <div class="diagram-note">
+        Users → 1. GET /api/data → HTTPS listener (Action: authenticate-cognito)<br>
+        → 2. authenticate → Amazon Cognito<br>
+        → 3. GET /api/data → Amazon ECS
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0780.jpg" alt="Trang 780" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 780</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ALB – Auth qua Cognito User Pools</div>
+      <ul>
+        <li>Tạo Cognito User Pool, Client và Domain</li>
+        <li>Đảm bảo ID token được trả về</li>
+        <li>Thêm Social hoặc Corporate IdP nếu cần</li>
+        <li>Cần nhiều URL redirections</li>
+        <li>Cho phép Cognito User Pool Domain trong callback URL của IdP app:
+          <ul>
+            <li><code>https://domain-prefix.auth.region.amazoncognito.com/saml2/idpresponse</code></li>
+            <li><code>https://user-pool-domain/oauth2/idpresponse</code></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0781.jpg" alt="Trang 781" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 781</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ALB – Xác thực OIDC</div>
+      <div class="diagram-note">
+        Users → 1. HTTPS request → ALB → 2. redirect User để authenticate → Identity Provider (Auth Endpoint)<br>
+        → 3. Auth. Grant Code → 4. Auth. Grant Code → Token Endpoint → 5. ID Token + Access Token<br>
+        → 6. Access Token → User Info Endpoint → 7. User Claims → 8. Redirect to Original Request<br>
+        → 9. Response → Amazon ECS → 10. Response → Users
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0782.jpg" alt="Trang 782" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 782</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ALB – Auth qua OIDC Identity Provider</div>
+      <ul>
+        <li>Cấu hình Client ID &amp; Client Secret</li>
+        <li>Cho phép redirect từ OIDC về ALB DNS name (AWS provided) và CNAME:
+          <ul>
+            <li><code>https://DNS/oauth2/idpresponse</code></li>
+            <li><code>https://CNAME/oauth2/idpresponse</code></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0783.jpg" alt="Trang 783" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 783</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cognito Identity Pools (Federated Identities)</div>
+      <ul>
+        <li>Cấp temporary AWS credentials cho users</li>
+        <li>Identity sources có thể gồm:
+          <ul>
+            <li>Public Providers (Amazon, Facebook, Google, Apple)</li>
+            <li>Amazon Cognito User Pool</li>
+            <li>OpenID Connect Providers &amp; SAML Identity Providers</li>
+            <li>Developer Authenticated Identities (custom login server)</li>
+          </ul>
+        </li>
+        <li>Cho phép unauthenticated (guest) access</li>
+        <li>Users có thể truy cập AWS services trực tiếp hoặc qua API Gateway</li>
+        <li>IAM policies áp dụng cho credentials được định nghĩa trong Cognito</li>
+        <li>Có thể tùy chỉnh theo user_id cho fine-grained control</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0784.jpg" alt="Trang 784" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 784</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cognito Identity Pools – Sơ đồ</div>
+      <div class="diagram-note">
+        Web &amp; Mobile Applications → Login with Social IdP → Get Token<br>
+        → Exchange token for temporary AWS credentials (via Cognito Identity Pools, validate)<br>
+        → Get temp creds → Direct access to Private S3 Bucket / DynamoDB Table
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0785.jpg" alt="Trang 785" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 785</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cognito Identity Pools – Sơ đồ với CUP</div>
+      <div class="diagram-note">
+        Web &amp; Mobile Applications → Login (Cognito User Pools — Internal DB of users) → Get Token<br>
+        → Exchange token (Cognito Identity Pools, validate) → Get temp creds<br>
+        → Direct access to Private S3 Bucket / DynamoDB Table
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0786.jpg" alt="Trang 786" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 786</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cognito Identity Pools – IAM Roles</div>
+      <ul>
+        <li>Default IAM roles cho authenticated và guest users</li>
+        <li>Định nghĩa rules chọn role cho mỗi user dựa trên user's ID</li>
+        <li>Phân vùng quyền truy cập user bằng policy variables</li>
+        <li>IAM credentials được lấy qua STS với <code>AssumeRoleForWebIdentity</code> API Call</li>
+        <li>Roles phải có "trust" policy của Cognito Identity Pools</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0787.jpg" alt="Trang 787" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 787</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cognito Identity Pools – Ví dụ Guest User</div>
+      <p>Minh họa IAM policy cho Guest User (unauthenticated) trong Cognito Identity Pools — quyền truy cập hạn chế vào AWS resources.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0788.jpg" alt="Trang 788" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 788</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cognito Identity Pools – Policy variable trên S3</div>
+      <p>Minh họa dùng policy variables (như <code>${cognito-identity.amazonaws.com:sub}</code>) để giới hạn mỗi user chỉ truy cập được prefix S3 tương ứng với user ID của họ.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0789.jpg" alt="Trang 789" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 789</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cognito Identity Pools – DynamoDB</div>
+      <p>Minh họa fine-grained access control với DynamoDB — mỗi user chỉ đọc/ghi được rows có LeadingKey tương ứng với Cognito Identity ID của họ.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0790.jpg" alt="Trang 790" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 790</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cognito User Pools vs Identity Pools</div>
+      <ul>
+        <li><strong>Cognito User Pools (Authentication = xác minh danh tính):</strong>
+          <ul>
+            <li>Database of users cho web/mobile app</li>
+            <li>Federation qua Social, OIDC, SAML</li>
+            <li>Customize hosted UI (logo)</li>
+            <li>Lambda triggers trong authentication flow</li>
+            <li>Adaptive authentication theo mức rủi ro</li>
+          </ul>
+        </li>
+        <li><strong>Cognito Identity Pools (Authorization = kiểm soát truy cập):</strong>
+          <ul>
+            <li>Lấy AWS credentials cho users</li>
+            <li>Login qua Social, OIDC, SAML, Cognito User Pools</li>
+            <li>Cho phép unauthenticated (guest) users</li>
+            <li>Map users với IAM roles &amp; policies, dùng policy variables</li>
+          </ul>
+        </li>
+        <li><strong>CUP + CIP = Authentication + Authorization</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0791.jpg" alt="Trang 791" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 791</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cognito Identity Pools – Sơ đồ đầy đủ với CUP</div>
+      <div class="diagram-note">
+        Kiến trúc đầy đủ: Web &amp; Mobile Apps → Cognito User Pools (internal DB) → Cognito Identity Pools (validate + get temp creds) → Direct access to Private S3 / DynamoDB
+      </div>
+      <p>Đây là kiến trúc hoàn chỉnh kết hợp CUP (xác thực) + CIP (cấp quyền truy cập AWS resources).</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- end slide-container -->

@@ -1,0 +1,680 @@
+<!-- ===== SECTION: S3 ADVANCED ===== -->
+<div id="s3-advanced" class="section-header">
+  <h2>Amazon S3 – Advanced</h2>
+  <span class="badge">Trang 253 – 285</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0253.jpg" alt="Trang 253" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 253</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon S3 – Advanced</div>
+      <p>Phần này đi sâu vào các tính năng nâng cao của Amazon S3: lifecycle rules, event notifications, hiệu năng, bảo mật và mã hóa.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0254.jpg" alt="Trang 254" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 254</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Di chuyển giữa các Storage Classes</div>
+      <ul>
+        <li>Có thể chuyển objects giữa các storage class</li>
+        <li>Với objects ít được truy cập → chuyển sang <strong>Standard IA</strong></li>
+        <li>Với objects cần lưu trữ lâu dài, không cần truy cập nhanh → chuyển sang <strong>Glacier</strong> hoặc <strong>Glacier Deep Archive</strong></li>
+        <li>Việc di chuyển có thể tự động hóa bằng <strong>Lifecycle Rules</strong></li>
+      </ul>
+      <div class="diagram-note">Thứ tự chuyển xuống: Standard → Standard IA → Intelligent Tiering → One-Zone IA → Glacier Instant Retrieval → Glacier Flexible Retrieval → Glacier Deep Archive</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0255.jpg" alt="Trang 255" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 255</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon S3 – Lifecycle Rules</div>
+      <h3>Transition Actions – chuyển object sang storage class khác:</h3>
+      <ul>
+        <li>Chuyển sang Standard IA sau 60 ngày kể từ ngày tạo</li>
+        <li>Chuyển sang Glacier để lưu trữ sau 6 tháng</li>
+      </ul>
+      <h3>Expiration Actions – xóa object sau một thời gian:</h3>
+      <ul>
+        <li>Xóa access log files sau 365 ngày</li>
+        <li>Xóa các phiên bản cũ (nếu versioning được bật)</li>
+        <li>Xóa các Multi-Part upload chưa hoàn thành</li>
+      </ul>
+      <div class="note">Rules có thể áp dụng cho prefix cụ thể (vd: s3://mybucket/mp3/*) hoặc theo Object Tags (vd: Department: Finance)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0256.jpg" alt="Trang 256" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 256</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lifecycle Rules – Tình huống 1</div>
+      <p><strong>Bài toán:</strong> Ứng dụng trên EC2 tạo thumbnail ảnh sau khi ảnh gốc được upload lên S3. Thumbnail có thể tái tạo dễ dàng, chỉ cần lưu 60 ngày. Ảnh gốc cần truy cập ngay trong 60 ngày đó; sau đó người dùng có thể chờ tối đa 6 giờ.</p>
+      <h3>Thiết kế:</h3>
+      <ul>
+        <li><strong>Ảnh gốc</strong>: lưu ở Standard, dùng Lifecycle chuyển sang Glacier sau 60 ngày</li>
+        <li><strong>Thumbnail</strong>: lưu ở One-Zone IA, dùng Lifecycle để xóa (expire) sau 60 ngày</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0257.jpg" alt="Trang 257" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 257</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lifecycle Rules – Tình huống 2</div>
+      <p><strong>Bài toán:</strong> Yêu cầu phục hồi object bị xóa ngay lập tức trong 30 ngày đầu. Sau 30 ngày đến 365 ngày, object có thể phục hồi trong vòng 48 giờ.</p>
+      <h3>Thiết kế:</h3>
+      <ul>
+        <li>Bật <strong>S3 Versioning</strong> — object "bị xóa" thực ra chỉ bị ẩn bằng "delete marker" và vẫn có thể phục hồi</li>
+        <li>Chuyển <em>noncurrent versions</em> sang <strong>Standard IA</strong></li>
+        <li>Sau đó chuyển <em>noncurrent versions</em> sang <strong>Glacier Deep Archive</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0258.jpg" alt="Trang 258" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 258</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">S3 Analytics – Storage Class Analysis</div>
+      <ul>
+        <li>Giúp quyết định khi nào nên chuyển objects sang storage class phù hợp</li>
+        <li>Đưa ra khuyến nghị cho <strong>Standard</strong> và <strong>Standard IA</strong></li>
+        <li>Không hỗ trợ One-Zone IA hoặc Glacier</li>
+        <li>Report được cập nhật hàng ngày</li>
+        <li>Mất 24–48 giờ để bắt đầu thấy dữ liệu phân tích</li>
+        <li>Đây là bước đầu tốt để xây dựng (hoặc cải thiện) Lifecycle Rules</li>
+      </ul>
+      <div class="note">Kết quả xuất ra file .csv report, có thể phân tích theo ngày, storage class, và tuổi của object</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0259.jpg" alt="Trang 259" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 259</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">S3 Event Notifications</div>
+      <ul>
+        <li>Các sự kiện: <code>S3:ObjectCreated</code>, <code>S3:ObjectRemoved</code>, <code>S3:ObjectRestore</code>, <code>S3:Replication</code>…</li>
+        <li>Có thể lọc theo tên object (ví dụ: <code>*.jpg</code>)</li>
+        <li>Use case: tạo thumbnail cho ảnh vừa upload lên S3</li>
+        <li>Có thể tạo nhiều S3 events tùy ý</li>
+        <li>Thường gửi event trong vài giây, nhưng đôi khi có thể lâu hơn</li>
+      </ul>
+      <div class="diagram-note">S3 → gửi event đến: Lambda Function / SQS / SNS</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0260.jpg" alt="Trang 260" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 260</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">S3 Event Notifications – IAM Permissions</div>
+      <p>Để S3 gửi event đến các dịch vụ khác, cần cấu hình đúng permissions:</p>
+      <ul>
+        <li>Gửi đến <strong>Lambda</strong>: cần <strong>Lambda Resource Policy</strong> cho phép S3 invoke Lambda</li>
+        <li>Gửi đến <strong>SNS</strong>: cần <strong>SNS Resource (Access) Policy</strong></li>
+        <li>Gửi đến <strong>SQS</strong>: cần <strong>SQS Resource (Access) Policy</strong></li>
+      </ul>
+      <div class="note">Đây là Resource-based policies — cấu hình ở phía destination (không phải IAM Role)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0261.jpg" alt="Trang 261" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 261</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">S3 Event Notifications với Amazon EventBridge</div>
+      <ul>
+        <li>Tất cả events từ S3 đều có thể chuyển qua <strong>Amazon EventBridge</strong></li>
+        <li><strong>Advanced filtering</strong> với JSON rules (theo metadata, kích thước, tên object...)</li>
+        <li><strong>Multiple Destinations</strong>: Step Functions, Kinesis Streams / Firehose và hơn 18 dịch vụ AWS</li>
+        <li><strong>EventBridge Capabilities</strong>: Archive (lưu trữ), Replay Events (phát lại), Reliable delivery (đảm bảo giao nhận)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0262.jpg" alt="Trang 262" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 262</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">S3 – Hiệu năng cơ bản (Baseline Performance)</div>
+      <ul>
+        <li>S3 tự động scale ở tốc độ request cao, độ trễ 100–200ms</li>
+        <li>Mỗi prefix đạt tối thiểu: <strong>3.500 PUT/COPY/POST/DELETE</strong> và <strong>5.500 GET/HEAD</strong> requests/giây</li>
+        <li>Không giới hạn số prefix trong một bucket</li>
+      </ul>
+      <h3>Ví dụ prefix:</h3>
+      <ul>
+        <li><code>bucket/folder1/sub1/file</code> → prefix: <code>/folder1/sub1/</code></li>
+        <li><code>bucket/folder1/sub2/file</code> → prefix: <code>/folder1/sub2/</code></li>
+        <li><code>bucket/1/file</code> → prefix: <code>/1/</code></li>
+        <li><code>bucket/2/file</code> → prefix: <code>/2/</code></li>
+      </ul>
+      <div class="tip">Nếu trải đều reads trên 4 prefix, đạt được 22.000 GET/HEAD requests/giây</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0263.jpg" alt="Trang 263" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 263</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">S3 Performance – Upload</div>
+      <h3>Multi-Part Upload:</h3>
+      <ul>
+        <li>Khuyến nghị cho files &gt; 100MB, bắt buộc với files &gt; 5GB</li>
+        <li>Upload song song các parts để tăng tốc độ truyền</li>
+      </ul>
+      <h3>S3 Transfer Acceleration:</h3>
+      <ul>
+        <li>Tăng tốc bằng cách truyền file lên <strong>AWS Edge Location</strong> gần nhất, sau đó chuyển tiếp đến S3 bucket ở region đích qua mạng nội bộ AWS</li>
+        <li>Tương thích với Multi-Part Upload</li>
+      </ul>
+      <div class="diagram-note">File ở Úc → Edge Location (nhanh qua internet) → S3 ở US (nhanh qua mạng AWS nội bộ)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0264.jpg" alt="Trang 264" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 264</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">S3 Performance – Byte-Range Fetches</div>
+      <ul>
+        <li>Song song hóa GETs bằng cách yêu cầu từng dải byte cụ thể</li>
+        <li>Tăng khả năng chịu lỗi (nếu 1 phần thất bại chỉ retry phần đó)</li>
+      </ul>
+      <h3>Hai ứng dụng:</h3>
+      <ul>
+        <li><strong>Tăng tốc download</strong>: chia file thành nhiều phần, tải song song</li>
+        <li><strong>Lấy một phần dữ liệu</strong>: ví dụ chỉ lấy header (vài byte đầu) của file</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0265.jpg" alt="Trang 265" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 265</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">S3 User-Defined Object Metadata &amp; Object Tags</div>
+      <h3>User-Defined Object Metadata:</h3>
+      <ul>
+        <li>Gán metadata khi upload object — dạng cặp key-value</li>
+        <li>Tên metadata phải bắt đầu bằng <code>x-amz-meta-</code></li>
+        <li>S3 lưu key ở dạng chữ thường (lowercase)</li>
+        <li>Có thể lấy metadata khi retrieve object</li>
+      </ul>
+      <h3>S3 Object Tags:</h3>
+      <ul>
+        <li>Cặp key-value gắn vào object</li>
+        <li>Hữu ích cho phân quyền chi tiết (chỉ truy cập object có tag cụ thể)</li>
+        <li>Dùng cho phân tích (S3 Analytics nhóm theo tag)</li>
+      </ul>
+      <div class="warn">Không thể tìm kiếm trực tiếp theo metadata hoặc tag — cần dùng database ngoài (như DynamoDB) làm index tìm kiếm</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0266.jpg" alt="Trang 266" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 266</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon S3 – Security (Bảo mật)</div>
+      <p>Phần này đề cập các cơ chế bảo mật nâng cao của S3: mã hóa object, CORS, MFA Delete, Access Logs, Pre-Signed URLs, Access Points và S3 Object Lambda.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0267.jpg" alt="Trang 267" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 267</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon S3 – Mã hóa Object</div>
+      <p>Có 4 phương thức mã hóa objects trong S3:</p>
+      <h3>Server-Side Encryption (SSE):</h3>
+      <ul>
+        <li><span class="tag">SSE-S3</span> – Mã hóa bằng key do AWS quản lý. <em>Bật mặc định</em></li>
+        <li><span class="tag">SSE-KMS</span> – Dùng AWS KMS để quản lý encryption key (kiểm soát &amp; audit được)</li>
+        <li><span class="tag">SSE-C</span> – Bạn tự quản lý encryption key, gửi kèm theo mỗi request</li>
+      </ul>
+      <h3>Client-Side Encryption:</h3>
+      <ul>
+        <li>Client tự mã hóa dữ liệu trước khi gửi lên S3</li>
+      </ul>
+      <div class="note">Cần nắm rõ từng phương thức dùng trong tình huống nào — hay ra trong đề thi</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0268.jpg" alt="Trang 268" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 268</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SSE-S3 (Amazon S3-Managed Keys)</div>
+      <ul>
+        <li>Mã hóa bằng key do AWS quản lý hoàn toàn</li>
+        <li>Object được mã hóa phía server</li>
+        <li>Thuật toán: <strong>AES-256</strong></li>
+        <li>Phải set header: <code>"x-amz-server-side-encryption": "AES256"</code></li>
+        <li><strong>Bật mặc định</strong> cho buckets và objects mới</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0269.jpg" alt="Trang 269" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 269</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SSE-KMS (KMS Keys)</div>
+      <ul>
+        <li>Mã hóa bằng key được quản lý qua <strong>AWS KMS</strong> (Key Management Service)</li>
+        <li>Ưu điểm: người dùng kiểm soát được key + audit việc sử dụng key qua <strong>CloudTrail</strong></li>
+        <li>Object được mã hóa phía server</li>
+        <li>Phải set header: <code>"x-amz-server-side-encryption": "aws:kms"</code></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0270.jpg" alt="Trang 270" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 270</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SSE-KMS – Giới hạn (Limitation)</div>
+      <ul>
+        <li>Khi dùng SSE-KMS, có thể bị ảnh hưởng bởi <strong>KMS quota</strong></li>
+        <li>Upload → gọi API <code>GenerateDataKey</code> của KMS</li>
+        <li>Download → gọi API <code>Decrypt</code> của KMS</li>
+        <li>Tính vào KMS quota: <strong>5.500, 10.000 hoặc 30.000 req/s</strong> tùy region</li>
+        <li>Có thể yêu cầu tăng quota qua <strong>Service Quotas Console</strong></li>
+      </ul>
+      <div class="warn">Nếu upload/download nhiều object cùng lúc, có thể bị throttle do KMS limits</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0271.jpg" alt="Trang 271" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 271</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SSE-C (Customer-Provided Keys)</div>
+      <ul>
+        <li>Mã hóa phía server nhưng key do <strong>khách hàng tự quản lý</strong> bên ngoài AWS</li>
+        <li>Amazon S3 <strong>không lưu trữ</strong> encryption key bạn cung cấp</li>
+        <li>Bắt buộc dùng <strong>HTTPS</strong></li>
+        <li>Encryption key phải được gửi kèm trong <strong>HTTP headers</strong> cho mỗi request</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0272.jpg" alt="Trang 272" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 272</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Client-Side Encryption</div>
+      <ul>
+        <li>Dùng thư viện như <strong>Amazon S3 Client-Side Encryption Library</strong></li>
+        <li>Client phải <strong>tự mã hóa</strong> dữ liệu trước khi gửi lên S3</li>
+        <li>Client phải <strong>tự giải mã</strong> dữ liệu khi lấy từ S3 về</li>
+        <li>Khách hàng hoàn toàn kiểm soát key và chu trình mã hóa</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0273.jpg" alt="Trang 273" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 273</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Mã hóa khi truyền tải (Encryption in Transit / SSL/TLS)</div>
+      <ul>
+        <li>Amazon S3 cung cấp 2 endpoints:
+          <ul>
+            <li><strong>HTTP Endpoint</strong> – không mã hóa</li>
+            <li><strong>HTTPS Endpoint</strong> – mã hóa khi truyền (in-flight)</li>
+          </ul>
+        </li>
+        <li>Khuyến nghị dùng HTTPS</li>
+        <li>HTTPS là <strong>bắt buộc</strong> với SSE-C</li>
+        <li>Hầu hết clients mặc định dùng HTTPS endpoint</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0274.jpg" alt="Trang 274" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 274</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Bắt buộc Encryption in Transit</div>
+      <p>Dùng <strong>Bucket Policy</strong> với điều kiện <code>aws:SecureTransport</code> để từ chối tất cả request HTTP (không mã hóa):</p>
+      <div class="code-block">
+{
+  "Condition": {
+    "Bool": {
+      "aws:SecureTransport": "false"
+    }
+  },
+  "Effect": "Deny"
+}
+      </div>
+      <div class="note">Chính sách này ép buộc mọi kết nối đến S3 phải dùng HTTPS</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0275.jpg" alt="Trang 275" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 275</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Default Encryption vs. Bucket Policies</div>
+      <ul>
+        <li><strong>SSE-S3</strong> tự động áp dụng cho objects mới trong S3 bucket</li>
+        <li>Có thể "force encryption" bằng Bucket Policy — từ chối mọi API PUT không có encryption headers (SSE-KMS hoặc SSE-C)</li>
+      </ul>
+      <div class="note"><strong>Lưu ý:</strong> Bucket Policies được đánh giá <em>trước</em> Default Encryption</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0276.jpg" alt="Trang 276" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 276</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CORS là gì?</div>
+      <ul>
+        <li><strong>CORS</strong> = Cross-Origin Resource Sharing</li>
+        <li><strong>Origin</strong> = scheme (protocol) + host (domain) + port. Ví dụ: <code>https://www.example.com</code> (port 443)</li>
+        <li>Cơ chế web browser cho phép request đến origin khác khi đang ở origin chính</li>
+        <li><strong>Same origin:</strong> <code>http://example.com/app1</code> &amp; <code>http://example.com/app2</code></li>
+        <li><strong>Different origins:</strong> <code>http://www.example.com</code> &amp; <code>http://other.example.com</code></li>
+        <li>Request sẽ bị chặn trừ khi origin kia cho phép qua <strong>CORS Headers</strong> (<code>Access-Control-Allow-Origin</code>)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0277.jpg" alt="Trang 277" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 277</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Luồng CORS (Preflight Request)</div>
+      <div class="diagram-note">
+        1. Browser gửi <strong>Preflight Request</strong> (OPTIONS) đến cross-origin server, kèm header <code>Origin: https://www.example.com</code><br>
+        2. Server phản hồi với <code>Access-Control-Allow-Origin</code> và <code>Access-Control-Allow-Methods</code><br>
+        3. Browser nhận được CORS headers → tiến hành gửi request thực sự
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0278.jpg" alt="Trang 278" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 278</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon S3 – CORS</div>
+      <ul>
+        <li>Nếu client thực hiện cross-origin request đến S3 bucket, cần bật <strong>CORS headers</strong> đúng cách</li>
+        <li>Câu hỏi phổ biến trong đề thi</li>
+        <li>Có thể cho phép một origin cụ thể hoặc tất cả (<code>*</code>)</li>
+      </ul>
+      <div class="diagram-note">index.html ở bucket HTML → tải ảnh từ bucket Assets → cần CORS header <code>Access-Control-Allow-Origin</code> trên bucket Assets</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0279.jpg" alt="Trang 279" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 279</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon S3 – MFA Delete</div>
+      <ul>
+        <li><strong>MFA Delete</strong>: buộc người dùng xác thực MFA trước khi thực hiện các thao tác quan trọng trên S3</li>
+        <li><strong>Yêu cầu MFA để:</strong>
+          <ul>
+            <li>Xóa vĩnh viễn một object version</li>
+            <li>Tắt Versioning trên bucket</li>
+          </ul>
+        </li>
+        <li><strong>Không yêu cầu MFA để:</strong>
+          <ul>
+            <li>Bật Versioning</li>
+            <li>Liệt kê các phiên bản đã xóa</li>
+          </ul>
+        </li>
+        <li>Để dùng MFA Delete: Versioning phải được bật</li>
+        <li>Chỉ <strong>bucket owner (root account)</strong> mới có thể bật/tắt MFA Delete</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0280.jpg" alt="Trang 280" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 280</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">S3 Access Logs</div>
+      <ul>
+        <li>Dùng cho mục đích audit — ghi log mọi request đến S3 buckets</li>
+        <li>Mọi request từ bất kỳ account nào (được phép hay bị từ chối) đều được ghi vào <strong>một S3 bucket khác</strong></li>
+        <li>Dữ liệu log có thể phân tích bằng các công cụ data analysis</li>
+        <li>Logging bucket phải ở <strong>cùng AWS Region</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0281.jpg" alt="Trang 281" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 281</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">S3 Access Logs – Cảnh báo</div>
+      <div class="warn"><strong>KHÔNG</strong> đặt logging bucket chính là bucket đang được monitor!</div>
+      <p>Nếu làm vậy sẽ tạo ra <strong>logging loop</strong>: mỗi log write lại sinh ra một access event mới → bucket sẽ tăng kích thước theo hàm mũ và tốn chi phí rất lớn.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0282.jpg" alt="Trang 282" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 282</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon S3 – Pre-Signed URLs</div>
+      <ul>
+        <li>Tạo pre-signed URL qua S3 Console, AWS CLI hoặc SDK</li>
+        <li><strong>Thời gian hết hạn:</strong>
+          <ul>
+            <li>S3 Console: 1 phút đến 720 phút (12 giờ)</li>
+            <li>AWS CLI: cấu hình qua <code>--expires-in</code> (mặc định 3600s, tối đa 604800s ≈ 168 giờ)</li>
+          </ul>
+        </li>
+        <li>Người dùng có pre-signed URL <strong>kế thừa quyền</strong> của người tạo URL đó (GET/PUT)</li>
+      </ul>
+      <h3>Use cases:</h3>
+      <ul>
+        <li>Chỉ cho người dùng đã đăng nhập tải xuống video premium từ S3 private</li>
+        <li>Cấp phép tải file tạm thời cho người dùng thay đổi theo thời gian</li>
+        <li>Cho phép người dùng upload file vào một vị trí cụ thể trong S3</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0283.jpg" alt="Trang 283" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 283</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">S3 – Access Points</div>
+      <ul>
+        <li>Đơn giản hóa quản lý bảo mật cho S3 Buckets có nhiều nhóm người dùng</li>
+        <li>Mỗi Access Point có:
+          <ul>
+            <li>DNS name riêng (Internet Origin hoặc VPC Origin)</li>
+            <li>Access Point Policy riêng (tương tự bucket policy) — quản lý bảo mật ở quy mô lớn</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="diagram-note">
+        Finance Access Point → quyền R/W trên prefix /finance/<br>
+        Sales Access Point → quyền R/W trên prefix /sales/<br>
+        Analytics Access Point → quyền Read trên toàn bucket
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0284.jpg" alt="Trang 284" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 284</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">S3 Access Points – VPC Origin</div>
+      <ul>
+        <li>Cấu hình Access Point chỉ cho phép truy cập từ bên trong VPC</li>
+        <li>Phải tạo <strong>VPC Endpoint</strong> (Gateway hoặc Interface) để truy cập Access Point</li>
+        <li><strong>VPC Endpoint Policy</strong> phải cho phép truy cập đến target bucket và Access Point</li>
+      </ul>
+      <div class="diagram-note">EC2 Instance → VPC Endpoint → Access Point (VPC Origin) → S3 Bucket · Cần cả 3 policies: VPC Endpoint Policy + Access Point Policy + Bucket Policy</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0285.jpg" alt="Trang 285" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 285</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">S3 Object Lambda</div>
+      <ul>
+        <li>Dùng <strong>AWS Lambda</strong> để biến đổi object <em>trước khi</em> trả về cho ứng dụng</li>
+        <li>Chỉ cần một S3 bucket duy nhất — tạo thêm S3 Access Point và S3 Object Lambda Access Points phía trên</li>
+      </ul>
+      <h3>Use cases:</h3>
+      <ul>
+        <li><strong>Redact PII</strong>: ẩn thông tin nhận dạng cá nhân (tên, số điện thoại...) cho môi trường analytics hoặc non-production</li>
+        <li><strong>Chuyển đổi format</strong>: ví dụ XML → JSON</li>
+        <li><strong>Resize &amp; watermark ảnh</strong>: xử lý theo từng user yêu cầu</li>
+      </ul>
+      <div class="diagram-note">S3 Bucket → S3 Access Point → Redacting Lambda → S3 Object Lambda Access Point → E-Commerce App (nhận object đã được xử lý)</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end S3 Advanced slide-container -->

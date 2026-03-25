@@ -1,0 +1,261 @@
+<!-- ===== SECTION: AWS SAM ===== -->
+<div id="sam" class="section-header">
+  <h2>AWS Serverless Application Model (SAM)</h2>
+  <span class="badge">Trang 743 – 754</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0743.jpg" alt="Trang 743" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 743</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Serverless Application Model (SAM)</div>
+      <p>Đưa Serverless Development lên tầm cao mới.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0744.jpg" alt="Trang 744" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 744</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS SAM — Tổng quan</div>
+      <ul>
+        <li>SAM = Serverless Application Model</li>
+        <li>Framework để phát triển và deploy serverless applications</li>
+        <li>Toàn bộ cấu hình viết bằng YAML</li>
+        <li>Generate CloudFormation phức tạp từ SAM YAML đơn giản</li>
+        <li>Hỗ trợ tất cả tính năng CloudFormation: Outputs, Mappings, Parameters, Resources...</li>
+        <li>SAM có thể dùng CodeDeploy để deploy Lambda functions</li>
+        <li>SAM giúp chạy Lambda, API Gateway, DynamoDB <strong>locally</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0745.jpg" alt="Trang 745" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 745</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS SAM – Recipe (Công thức)</div>
+      <ul>
+        <li><strong>Transform Header</strong> cho biết đây là SAM template:
+          <code>Transform: 'AWS::Serverless-2016-10-31'</code>
+        </li>
+        <li><strong>Viết Code:</strong>
+          <ul>
+            <li><code>AWS::Serverless::Function</code></li>
+            <li><code>AWS::Serverless::Api</code></li>
+            <li><code>AWS::Serverless::SimpleTable</code></li>
+          </ul>
+        </li>
+        <li><strong>Package &amp; Deploy:</strong> <code>sam deploy</code> (tùy chọn trước đó chạy <code>sam package</code>)</li>
+        <li><strong>Sync nhanh thay đổi local lên Lambda (SAM Accelerate):</strong> <code>sam sync --watch</code></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0746.jpg" alt="Trang 746" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 746</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Deep Dive: SAM Deployment</div>
+      <div class="diagram-note">
+        SAM Template (YAML) → <code>sam build</code> (build app locally) → CloudFormation Template (YAML) + Application Code<br>
+        → transform → zip &amp; upload → S3 Bucket<br>
+        → <code>sam deploy</code> → CloudFormation create/execute ChangeSet → CloudFormation Stack (Lambda + API Gateway + DynamoDB)
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0747.jpg" alt="Trang 747" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 747</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SAM Accelerate (sam sync)</div>
+      <ul>
+        <li>Bộ tính năng giảm latency khi deploy resources lên AWS</li>
+        <li><code>sam sync</code>: đồng bộ project trong SAM templates lên AWS</li>
+        <li>Đồng bộ code changes mà không cần update infrastructure (dùng service APIs, bypass CloudFormation)</li>
+      </ul>
+      <div class="diagram-note">SAM Template → sam sync → synchronize → Resources &amp; Lambda Application Code</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0748.jpg" alt="Trang 748" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 748</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SAM Accelerate – Các lệnh</div>
+      <ul>
+        <li><code>sam sync</code>: đồng bộ cả code lẫn infrastructure</li>
+        <li><code>sam sync --code</code>: chỉ đồng bộ code (bypass CloudFormation, cập nhật trong vài giây)</li>
+        <li><code>sam sync --code --resource AWS::Serverless::Function</code>: đồng bộ tất cả Lambda functions và dependencies</li>
+        <li><code>sam sync --code --resource-id HelloWorldLambdaFunction</code>: đồng bộ resource cụ thể theo ID</li>
+        <li><code>sam sync --watch</code>: theo dõi thay đổi file, tự động sync khi phát hiện thay đổi
+          <ul>
+            <li>Thay đổi configuration → dùng <code>sam sync</code></li>
+            <li>Chỉ thay đổi code → dùng <code>sam sync --code</code></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0749.jpg" alt="Trang 749" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 749</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SAM Policy Templates</div>
+      <ul>
+        <li>Danh sách templates để cấp quyền cho Lambda Functions</li>
+        <li>Các ví dụ quan trọng:
+          <ul>
+            <li><strong>S3ReadPolicy:</strong> quyền đọc objects trong S3</li>
+            <li><strong>SQSPollerPolicy:</strong> quyền poll SQS queue</li>
+            <li><strong>DynamoDBCrudPolicy:</strong> CRUD (create, read, update, delete) DynamoDB</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0750.jpg" alt="Trang 750" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 750</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SAM và CodeDeploy</div>
+      <ul>
+        <li>SAM framework tích hợp sẵn CodeDeploy để update Lambda functions</li>
+        <li>Traffic Shifting feature</li>
+        <li>Pre và Post traffic hooks để validate deployment (trước và sau khi shift traffic)</li>
+        <li>Rollback tự động dễ dàng qua CloudWatch Alarms</li>
+      </ul>
+      <div class="diagram-note">CICD → trigger deployment → CodeDeploy → traffic shifting (v1/v2 với Lambda Alias) → Pre-Traffic Hook (Run tests) → Post-Traffic Hook (Run tests) → CloudWatch Alarm (nếu lỗi)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0751.jpg" alt="Trang 751" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 751</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SAM và CodeDeploy — Cấu hình</div>
+      <ul>
+        <li><strong>AutoPublishAlias:</strong>
+          <ul>
+            <li>Phát hiện code mới được deploy</li>
+            <li>Tạo và publish version mới với code mới nhất</li>
+            <li>Trỏ alias đến version mới</li>
+          </ul>
+        </li>
+        <li><strong>DeploymentPreference:</strong> Canary, Linear, AllAtOnce</li>
+        <li><strong>Alarms:</strong> Alarms có thể trigger rollback</li>
+        <li><strong>Hooks:</strong> Pre và Post traffic shifting Lambda functions để test deployment</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0752.jpg" alt="Trang 752" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 752</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SAM – Khả năng Local (1)</div>
+      <ul>
+        <li><strong>Chạy Lambda locally:</strong>
+          <ul>
+            <li><code>sam local start-lambda</code>: Khởi động local endpoint emulate AWS Lambda. Có thể chạy automated tests với endpoint này.</li>
+          </ul>
+        </li>
+        <li><strong>Invoke Lambda Function locally:</strong>
+          <ul>
+            <li><code>sam local invoke</code>: Gọi Lambda function với payload một lần rồi thoát. Hữu ích để generate test cases.</li>
+            <li>Nếu function gọi AWS API → đảm bảo dùng đúng <code>--profile</code></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0753.jpg" alt="Trang 753" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 753</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SAM – Khả năng Local (2)</div>
+      <ul>
+        <li><strong>Chạy API Gateway Endpoint locally:</strong>
+          <ul>
+            <li><code>sam local start-api</code>: Khởi động HTTP server local host tất cả functions. Thay đổi functions được tự động reload.</li>
+          </ul>
+        </li>
+        <li><strong>Generate AWS Events cho Lambda:</strong>
+          <ul>
+            <li><code>sam local generate-event</code>: Generate sample payloads cho event sources (S3, API Gateway, SNS, Kinesis, DynamoDB...)</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="diagram-note">VD: <code>sam local generate-event s3 put --bucket &lt;bucket&gt; --key &lt;key&gt; | sam local invoke -e - &lt;function_logical_id&gt;</code></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0754.jpg" alt="Trang 754" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 754</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SAM – Multiple Environments</div>
+      <div class="diagram-note">
+        <code>samconfig.toml</code> → cấu hình nhiều môi trường<br>
+        <code>sam deploy --config-env dev</code> → deploy lên Resources (Dev)<br>
+        <code>sam deploy --config-env prod</code> → deploy lên Resources (Prod)
+      </div>
+      <p>SAM Template + samconfig.toml cho phép quản lý nhiều môi trường từ cùng một template.</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- end slide-container -->

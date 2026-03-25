@@ -1,0 +1,846 @@
+<!-- ===== SECTION: AWS Security & Encryption ===== -->
+<div id="security" class="section-header">
+  <h2>AWS Security &amp; Encryption</h2>
+  <span class="badge">Trang 837 – 881</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0837.jpg" alt="Trang 837" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 837</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Security &amp; Encryption</div>
+      <p>KMS, Encryption SDK, SSM Parameter Store — Bảo mật và mã hóa trong AWS.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0838.jpg" alt="Trang 838" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 838</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Tại sao cần mã hóa? — Encryption in flight (TLS/SSL)</div>
+      <ul>
+        <li>Dữ liệu được mã hóa trước khi gửi và giải mã sau khi nhận</li>
+        <li>TLS certificates hỗ trợ mã hóa (HTTPS)</li>
+        <li>Mã hóa in-flight đảm bảo không xảy ra tấn công MITM (man-in-the-middle)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0839.jpg" alt="Trang 839" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 839</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Tại sao cần mã hóa? — Server-side Encryption at Rest</div>
+      <ul>
+        <li>Dữ liệu được mã hóa sau khi server nhận</li>
+        <li>Dữ liệu được giải mã trước khi gửi</li>
+        <li>Lưu trữ ở dạng mã hóa nhờ một key (thường là data key)</li>
+        <li>Encryption/decryption keys phải được quản lý và server phải có quyền truy cập</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0840.jpg" alt="Trang 840" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 840</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Tại sao cần mã hóa? — Client-side Encryption</div>
+      <ul>
+        <li>Dữ liệu được mã hóa bởi client và server không bao giờ giải mã được</li>
+        <li>Chỉ receiving client mới giải mã được dữ liệu</li>
+        <li>Server không thể giải mã dữ liệu</li>
+        <li>Có thể tận dụng <strong>Envelope Encryption</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0841.jpg" alt="Trang 841" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 841</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS KMS (Key Management Service)</div>
+      <ul>
+        <li>Mỗi khi nghe đến "encryption" cho AWS service, đó hầu hết là KMS</li>
+        <li>AWS quản lý encryption keys cho chúng ta</li>
+        <li>Tích hợp đầy đủ với IAM để authorization</li>
+        <li>Dễ dàng kiểm soát quyền truy cập dữ liệu</li>
+        <li>Audit KMS Key usage qua CloudTrail</li>
+        <li>Tích hợp liền mạch với hầu hết AWS services (EBS, S3, RDS, SSM...)</li>
+        <li><strong>Không bao giờ</strong> lưu secrets dưới dạng plaintext, đặc biệt trong code!</li>
+        <li>KMS Key Encryption cũng có sẵn qua API calls (SDK, CLI)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0842.jpg" alt="Trang 842" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 842</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Các loại KMS Keys</div>
+      <ul>
+        <li><strong>Symmetric (AES-256 keys):</strong> Một key duy nhất dùng để Encrypt và Decrypt. AWS services tích hợp KMS đều dùng Symmetric CMKs. Không bao giờ lấy được KMS Key dạng unencrypted (phải gọi KMS API).</li>
+        <li><strong>Asymmetric (RSA &amp; ECC key pairs):</strong> Cặp Public Key (Encrypt) và Private Key (Decrypt). Dùng cho Encrypt/Decrypt hoặc Sign/Verify. Public key có thể download, Private key không lấy được dạng unencrypted. Use case: mã hóa ngoài AWS bởi users không gọi được KMS API.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0843.jpg" alt="Trang 843" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 843</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS KMS — Các loại KMS Keys và Chi phí</div>
+      <ul>
+        <li><strong>AWS Owned Keys (miễn phí):</strong> SSE-S3, SSE-SQS, SSE-DDB (default key)</li>
+        <li><strong>AWS Managed Key (miễn phí):</strong> aws/service-name (VD: aws/rds, aws/ebs)</li>
+        <li><strong>Customer managed keys tạo trong KMS:</strong> $1/tháng</li>
+        <li><strong>Customer managed keys imported:</strong> $1/tháng</li>
+        <li>+ $0.03 / 10.000 API calls</li>
+        <li>Tự động rotate key:
+          <ul>
+            <li>AWS-managed KMS Key: tự động mỗi 1 năm</li>
+            <li>Customer-managed KMS Key: phải bật, có thể tự động &amp; theo yêu cầu</li>
+            <li>Imported KMS Key: chỉ rotate thủ công qua alias</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0844.jpg" alt="Trang 844" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 844</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Copy Snapshots giữa các Region</div>
+      <div class="diagram-note">
+        EBS Volume (encrypted với KMS Key A, Region eu-west-2) → EBS Snapshot → KMS ReEncrypt với KMS Key B → EBS Snapshot (encrypted với KMS Key B, Region ap-southeast-2) → EBS Volume
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0845.jpg" alt="Trang 845" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 845</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">KMS Key Policies</div>
+      <ul>
+        <li>Kiểm soát quyền truy cập KMS keys, "tương tự" S3 bucket policies</li>
+        <li>Khác biệt: không thể kiểm soát access nếu không có Key Policy</li>
+        <li><strong>Default KMS Key Policy:</strong> Tạo ra nếu không cung cấp Key Policy cụ thể. Cho root user toàn quyền = entire AWS account.</li>
+        <li><strong>Custom KMS Key Policy:</strong> Định nghĩa users/roles được truy cập key. Định nghĩa ai quản trị key. Hữu ích cho cross-account access.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0846.jpg" alt="Trang 846" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 846</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Copy Snapshots giữa các Account</div>
+      <ol>
+        <li>Tạo Snapshot, mã hóa với Customer Managed Key</li>
+        <li>Gắn KMS Key Policy để ủy quyền cross-account access</li>
+        <li>Chia sẻ encrypted snapshot</li>
+        <li>(Ở account đích) Tạo bản sao Snapshot, mã hóa với CMK trong account đích</li>
+        <li>Tạo volume từ snapshot</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0847.jpg" alt="Trang 847" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 847</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">KMS hoạt động như thế nào?</div>
+      <div class="diagram-note">
+        Encrypt API: Secret (&lt;4KB) + CMK (kiểm tra IAM) → Encrypted Data<br>
+        Decrypt API: Encrypted Data + CMK (kiểm tra IAM) → Decrypted Secret (plaintext)
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0848.jpg" alt="Trang 848" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 848</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Envelope Encryption</div>
+      <ul>
+        <li>KMS Encrypt API có giới hạn <strong>4 KB</strong></li>
+        <li>Để mã hóa &gt;4 KB, phải dùng <strong>Envelope Encryption</strong></li>
+        <li>API chính: <strong>GenerateDataKey API</strong></li>
+        <li><em>Ghi nhớ cho exam:</em> Dữ liệu &gt;4KB cần mã hóa phải dùng Envelope Encryption = GenerateDataKey API</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0849.jpg" alt="Trang 849" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 849</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Envelope Encryption — Mã hóa</div>
+      <div class="diagram-note">
+        GenerateDataKey API → KMS gửi: Plaintext DEK + Encrypted DEK (mã hóa với CMK)<br>
+        → Client dùng Plaintext DEK để mã hóa Big File (VD: 10MB) → Encrypted File<br>
+        → Đóng gói: Encrypted DEK + Encrypted File = Final file (Envelope file)<br>
+        (Plaintext DEK bị loại bỏ sau khi mã hóa)
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0850.jpg" alt="Trang 850" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 850</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Envelope Encryption — Giải mã</div>
+      <div class="diagram-note">
+        Envelope file (Encrypted DEK + Encrypted File)<br>
+        → Decrypt API: Encrypted DEK + CMK (kiểm tra IAM) → KMS trả về Plaintext DEK<br>
+        → Client dùng Plaintext DEK giải mã → Decrypted Big File
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0851.jpg" alt="Trang 851" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 851</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Encryption SDK</div>
+      <ul>
+        <li>AWS Encryption SDK đã implement Envelope Encryption sẵn cho chúng ta</li>
+        <li>Cũng có sẵn dưới dạng CLI tool</li>
+        <li>Hỗ trợ: Java, Python, C, JavaScript</li>
+        <li><strong>Data Key Caching:</strong> tái sử dụng data keys thay vì tạo mới cho mỗi lần mã hóa. Giúp giảm số calls KMS (đánh đổi với bảo mật). Dùng <code>LocalCryptoMaterialsCache</code> (max age, max bytes, max messages)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0852.jpg" alt="Trang 852" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 852</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Encryption SDK — Sơ đồ</div>
+      <p>SDK mã hóa data encryption key và lưu trữ nó (dạng mã hóa) như một phần của ciphertext trả về.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0853.jpg" alt="Trang 853" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 853</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">KMS Symmetric — Tóm tắt API</div>
+      <ul>
+        <li><strong>Encrypt:</strong> mã hóa tối đa 4KB dữ liệu qua KMS</li>
+        <li><strong>GenerateDataKey:</strong> tạo symmetric data key (DEK) — trả về plaintext copy VÀ bản mã hóa dưới CMK</li>
+        <li><strong>GenerateDataKeyWithoutPlaintext:</strong> tạo DEK dùng sau này, trả về DEK đã mã hóa (phải dùng Decrypt sau)</li>
+        <li><strong>Decrypt:</strong> giải mã tối đa 4KB dữ liệu (bao gồm Data Encryption Keys)</li>
+        <li><strong>GenerateRandom:</strong> trả về chuỗi bytes ngẫu nhiên</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0854.jpg" alt="Trang 854" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 854</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">KMS Request Quotas</div>
+      <ul>
+        <li>Khi vượt request quota → nhận <strong>ThrottlingException</strong></li>
+        <li>Xử lý: dùng <strong>exponential backoff</strong></li>
+        <li>Các cryptographic operations dùng chung quota</li>
+        <li>Bao gồm cả requests AWS thực hiện thay mặt bạn (VD: SSE-KMS)</li>
+        <li>Với GenerateDataKey: dùng DEK caching từ Encryption SDK</li>
+        <li>Có thể request tăng quota qua API hoặc AWS support</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0855.jpg" alt="Trang 855" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 855</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">KMS Request Quotas — Bảng chi tiết</div>
+      <ul>
+        <li><strong>Symmetric CMK quota:</strong> 5.500 (shared) / 10.000 (một số regions) / 30.000 (us-east-1, us-west-2, eu-west-1)</li>
+        <li><strong>Asymmetric CMK quota:</strong> 500 (RSA CMKs) / 300 (ECC CMKs)</li>
+        <li>Các operations dùng chung quota: Decrypt, Encrypt, GenerateDataKey, GenerateDataKeyWithoutPlaintext, GenerateRandom, ReEncrypt, Sign, Verify</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0856.jpg" alt="Trang 856" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 856</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">S3 Bucket Key cho SSE-KMS</div>
+      <ul>
+        <li>Setting mới giúp giảm số API calls đến KMS từ S3 đến <strong>99%</strong></li>
+        <li>Giảm chi phí KMS encryption với S3 đến 99%</li>
+        <li>Tận dụng data keys: "S3 bucket key" được tạo ra để mã hóa các KMS objects với data keys mới</li>
+        <li>Sẽ thấy ít KMS CloudTrail events hơn</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0857.jpg" alt="Trang 857" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 857</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Key Policy — Ví dụ</div>
+      <p>Minh họa Default KMS Key Policy (cấp quyền toàn bộ cho root user) và Federated User Key Policy (cấp quyền cho federated users).</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0858.jpg" alt="Trang 858" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 858</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Tùy chọn Principal trong IAM Policies (1)</div>
+      <p>Các loại principal có thể được chỉ định trong IAM policies:</p>
+      <ul>
+        <li><strong>AWS Account và Root User</strong></li>
+        <li><strong>IAM Roles</strong></li>
+        <li><strong>IAM Role Sessions</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0859.jpg" alt="Trang 859" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 859</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Tùy chọn Principal trong IAM Policies (2)</div>
+      <ul>
+        <li><strong>IAM Users</strong></li>
+        <li><strong>Federated User Sessions</strong></li>
+        <li><strong>AWS Services</strong></li>
+        <li><strong>All Principals</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0860.jpg" alt="Trang 860" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 860</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudHSM</div>
+      <ul>
+        <li>KMS → AWS quản lý software cho encryption</li>
+        <li>CloudHSM → AWS cung cấp hardware mã hóa</li>
+        <li>Dedicated Hardware (HSM = Hardware Security Module)</li>
+        <li>Bạn quản lý encryption keys hoàn toàn (không phải AWS)</li>
+        <li>HSM device chống giả mạo, tuân thủ FIPS 140-2 Level 3</li>
+        <li>Hỗ trợ symmetric và asymmetric encryption (SSL/TLS keys)</li>
+        <li>Không có free tier</li>
+        <li>Phải dùng CloudHSM Client Software</li>
+        <li>Redshift hỗ trợ CloudHSM cho database encryption và key management</li>
+        <li>Lựa chọn tốt với SSE-C encryption</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0861.jpg" alt="Trang 861" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 861</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudHSM — Sơ đồ</div>
+      <div class="diagram-note">
+        AWS CloudHSM: AWS quản lý Hardware<br>
+        CloudHSM Client ↔ SSL Connection ↔ AWS CloudHSM<br>
+        IAM permissions: CRUD HSM Cluster<br>
+        CloudHSM Software: Manage Keys, Manage Users (người dùng quản lý)
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0862.jpg" alt="Trang 862" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 862</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudHSM — High Availability</div>
+      <ul>
+        <li>CloudHSM clusters được phân tán trên nhiều AZ (HA)</li>
+        <li>Đảm bảo availability và durability cao</li>
+      </ul>
+      <div class="diagram-note">CloudHSM Client → CloudHSM 1 (AZ 1) + CloudHSM 2 (AZ 2)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0863.jpg" alt="Trang 863" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 863</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudHSM — Tích hợp với AWS Services</div>
+      <ul>
+        <li>Tích hợp thông qua AWS KMS</li>
+        <li>Cấu hình KMS Custom Key Store với CloudHSM</li>
+        <li>Ví dụ: EBS, S3, RDS sử dụng KMS với CloudHSM backend</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0864.jpg" alt="Trang 864" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 864</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudHSM vs. KMS (1)</div>
+      <table>
+        <tr><th>Tính năng</th><th>AWS KMS</th><th>AWS CloudHSM</th></tr>
+        <tr><td>Tenancy</td><td>Multi-Tenant</td><td>Single-Tenant</td></tr>
+        <tr><td>Tiêu chuẩn</td><td>FIPS 140-2 Level 3</td><td>FIPS 140-2 Level 3</td></tr>
+        <tr><td>Master Keys</td><td>AWS Owned / AWS Managed / Customer Managed CMK</td><td>Customer Managed CMK</td></tr>
+        <tr><td>Key Types</td><td>Symmetric, Asymmetric, Digital Signing</td><td>Symmetric, Asymmetric, Digital Signing &amp; Hashing</td></tr>
+        <tr><td>Key Accessibility</td><td>Nhiều AWS regions (không thể truy cập ngoài region tạo)</td><td>Deployed trong VPC, có thể chia sẻ qua VPC Peering</td></tr>
+        <tr><td>Crypto Acceleration</td><td>Không</td><td>SSL/TLS, Oracle TDE</td></tr>
+        <tr><td>Access &amp; Auth</td><td>AWS IAM</td><td>Bạn tự tạo users và quản lý quyền</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0865.jpg" alt="Trang 865" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 865</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudHSM vs. KMS (2)</div>
+      <table>
+        <tr><th>Tính năng</th><th>AWS KMS</th><th>AWS CloudHSM</th></tr>
+        <tr><td>High Availability</td><td>AWS Managed Service</td><td>Thêm nhiều HSM trên các AZ khác nhau</td></tr>
+        <tr><td>Audit Capability</td><td>CloudTrail, CloudWatch</td><td>CloudTrail, CloudWatch, MFA support</td></tr>
+        <tr><td>Free Tier</td><td>Có</td><td>Không</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0866.jpg" alt="Trang 866" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 866</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SSM Parameter Store</div>
+      <ul>
+        <li>Lưu trữ bảo mật cho configuration và secrets</li>
+        <li>Mã hóa tùy chọn liền mạch bằng KMS</li>
+        <li>Serverless, scalable, durable, SDK dễ dùng</li>
+        <li>Version tracking cho configurations/secrets</li>
+        <li>Bảo mật thông qua IAM</li>
+        <li>Thông báo qua Amazon EventBridge</li>
+        <li>Tích hợp với CloudFormation</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0867.jpg" alt="Trang 867" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 867</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SSM Parameter Store — Phân cấp</div>
+      <div class="diagram-note">
+        /my-department/<br>
+        &nbsp;&nbsp;my-app/<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;dev/ → db-url, db-password<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;prod/ → db-url, db-password<br>
+        &nbsp;&nbsp;other-app/<br>
+        /other-department/<br>
+        /aws/reference/secretsmanager/secret_ID_in_Secrets_Manager<br>
+        /aws/service/ami-amazon-linux-latest/... (public)
+      </div>
+      <p>Lambda Function gọi <code>GetParameters</code> hoặc <code>GetParametersByPath</code> API để lấy parameters theo môi trường (dev/prod).</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0868.jpg" alt="Trang 868" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 868</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Standard vs Advanced Parameter Tiers</div>
+      <table>
+        <tr><th>Tiêu chí</th><th>Standard</th><th>Advanced</th></tr>
+        <tr><td>Số parameters tối đa</td><td>10.000</td><td>100.000</td></tr>
+        <tr><td>Kích thước tối đa</td><td>4 KB</td><td>8 KB</td></tr>
+        <tr><td>Parameter Policies</td><td>Không</td><td>Có</td></tr>
+        <tr><td>Chi phí</td><td>Miễn phí</td><td>Có tính phí</td></tr>
+        <tr><td>Storage Pricing</td><td>Miễn phí</td><td>$0.05/advanced parameter/tháng</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0869.jpg" alt="Trang 869" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 869</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Parameters Policies (cho Advanced Parameters)</div>
+      <ul>
+        <li>Gán TTL cho parameter (expiration date) để buộc cập nhật hoặc xóa dữ liệu nhạy cảm như passwords</li>
+        <li>Có thể gán nhiều policies cùng lúc</li>
+        <li>Các loại policy:
+          <ul>
+            <li><strong>Expiration:</strong> xóa parameter khi hết hạn</li>
+            <li><strong>ExpirationNotification:</strong> thông báo qua EventBridge trước khi hết hạn</li>
+            <li><strong>NoChangeNotification:</strong> thông báo qua EventBridge nếu parameter không thay đổi trong N ngày</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0870.jpg" alt="Trang 870" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 870</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Secrets Manager</div>
+      <ul>
+        <li>Service mới hơn, chuyên dùng để lưu trữ secrets</li>
+        <li>Có khả năng <strong>force rotation</strong> secrets mỗi X ngày</li>
+        <li>Tự động generate secrets khi rotation (dùng Lambda)</li>
+        <li>Tích hợp với Amazon RDS (MySQL, PostgreSQL, Aurora)</li>
+        <li>Secrets được mã hóa bằng KMS</li>
+        <li>Chủ yếu phù hợp cho RDS integration</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0871.jpg" alt="Trang 871" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 871</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Secrets Manager — Multi-Region Secrets</div>
+      <ul>
+        <li>Nhân bản Secrets trên nhiều AWS Regions</li>
+        <li>Secrets Manager giữ read replicas đồng bộ với primary Secret</li>
+        <li>Có thể promote replica thành standalone Secret</li>
+        <li>Use cases: multi-region apps, disaster recovery, multi-region DB</li>
+      </ul>
+      <div class="diagram-note">us-east-1 (Primary): MySecret-A → replicate → us-west-2 (Secondary): MySecret-A (replica)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0872.jpg" alt="Trang 872" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 872</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SSM Parameter Store vs Secrets Manager</div>
+      <ul>
+        <li><strong>Secrets Manager ($$$):</strong> Tự động rotation với Lambda (có sẵn cho RDS, Redshift, DocumentDB). KMS encryption bắt buộc. Tích hợp CloudFormation.</li>
+        <li><strong>SSM Parameter Store ($):</strong> API đơn giản. Không tự động rotation (có thể dùng Lambda + EventBridge). KMS encryption tùy chọn. Tích hợp CloudFormation. Có thể pull Secrets Manager secret qua SSM API.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0873.jpg" alt="Trang 873" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 873</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SSM Parameter Store vs Secrets Manager — Rotation</div>
+      <div class="diagram-note">
+        <strong>AWS Secrets Manager:</strong> mỗi 30 ngày → invoke Lambda Function → đổi password → Amazon RDS<br>
+        <strong>SSM Parameter Store:</strong> EventBridge (mỗi 30 ngày) → invoke Lambda Function → đổi giá trị SSM + đổi password RDS
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0874.jpg" alt="Trang 874" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 874</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation — Dynamic References</div>
+      <ul>
+        <li>Tham chiếu đến external values lưu trong SSM Parameter Store và Secrets Manager ngay trong CloudFormation templates</li>
+        <li>CloudFormation lấy giá trị tại thời điểm create/update/delete</li>
+        <li>Ví dụ: lấy RDS DB master password từ Secrets Manager</li>
+        <li>Hỗ trợ:
+          <ul>
+            <li><code>ssm</code>: plaintext trong SSM Parameter Store</li>
+            <li><code>ssm-secure</code>: secure strings trong SSM Parameter Store</li>
+            <li><code>secretsmanager</code>: secret values trong Secrets Manager</li>
+          </ul>
+        </li>
+        <li>Cú pháp: <code>{{resolve:service-name:reference-key}}</code></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0875.jpg" alt="Trang 875" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 875</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation — Dynamic References Syntax</div>
+      <ul>
+        <li>SSM: <code>{{resolve:ssm:parameter-name:version}}</code></li>
+        <li>SSM Secure: <code>{{resolve:ssm-secure:parameter-name:version}}</code></li>
+        <li>Secrets Manager: <code>{{resolve:secretsmanager:secret-id:secret-string:json-key:version-stage:version-id}}</code></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0876.jpg" alt="Trang 876" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 876</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation, Secrets Manager &amp; RDS — Option 1</div>
+      <p><strong>ManageMasterUserPassword:</strong> Tạo admin secret ngầm định. RDS/Aurora sẽ quản lý secret trong Secrets Manager và rotation của nó.</p>
+      <div class="diagram-note">User create Stack → CloudFormation → tạo Secret (Secrets Manager) + tạo DB và cấu hình Username/Password → RDS</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0877.jpg" alt="Trang 877" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 877</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFormation, Secrets Manager &amp; RDS — Option 2</div>
+      <p><strong>Dynamic Reference:</strong></p>
+      <ol>
+        <li>Secret được generate</li>
+        <li>Tham chiếu secret trong RDS DB instance</li>
+        <li>Link secret với RDS DB instance (để rotation)</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0878.jpg" alt="Trang 878" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 878</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudWatch Logs — Encryption</div>
+      <ul>
+        <li>Mã hóa CloudWatch logs với KMS keys</li>
+        <li>Mã hóa được bật ở cấp <strong>log group</strong>, bằng cách associate CMK với log group</li>
+        <li>Không thể associate CMK qua CloudWatch console — phải dùng CloudWatch Logs API:
+          <ul>
+            <li><code>associate-kms-key</code>: nếu log group đã tồn tại</li>
+            <li><code>create-log-group</code>: nếu log group chưa tồn tại</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0879.jpg" alt="Trang 879" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 879</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CodeBuild Security</div>
+      <ul>
+        <li>Để truy cập resources trong VPC, cấu hình VPC configuration cho CodeBuild</li>
+        <li>Secrets trong CodeBuild:
+          <ul>
+            <li><strong>Không</strong> lưu plaintext trong environment variables</li>
+            <li>Thay vào đó: environment variables tham chiếu đến SSM Parameter Store parameters hoặc Secrets Manager secrets</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0880.jpg" alt="Trang 880" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 880</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Nitro Enclaves</div>
+      <ul>
+        <li>Xử lý dữ liệu cực kỳ nhạy cảm trong môi trường compute cô lập</li>
+        <li>PII (Personally Identifiable Information), healthcare, tài chính...</li>
+        <li>Fully isolated virtual machines, hardened, highly constrained</li>
+        <li>Không phải container, không có persistent storage, không có interactive access, không có external networking</li>
+        <li>Giảm attack surface cho ứng dụng xử lý dữ liệu nhạy cảm</li>
+        <li><strong>Cryptographic Attestation:</strong> chỉ authorized code được chạy trong Enclave</li>
+        <li>Chỉ Enclaves mới truy cập được dữ liệu nhạy cảm (tích hợp với KMS)</li>
+        <li>Use cases: bảo vệ private keys, xử lý thẻ tín dụng, secure multi-party computation</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0881.jpg" alt="Trang 881" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 881</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Nitro Enclaves — Sơ đồ</div>
+      <ol>
+        <li>Launch EC2 instance tương thích Nitro với <code>EnclaveOptions=true</code></li>
+        <li>Dùng Nitro CLI để convert ứng dụng thành Enclave Image File (EIF)</li>
+        <li>Dùng file EIF để tạo Enclave bằng Nitro CLI</li>
+        <li>Enclave là virtual machine riêng với kernel, memory, CPU riêng</li>
+      </ol>
+      <div class="diagram-note">EC2 Host → Nitro Hypervisor → Instance A, Instance B, Enclave A (secure local channel, cô lập hoàn toàn)</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end slide-container -->

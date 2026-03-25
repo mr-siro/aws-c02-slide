@@ -1,0 +1,485 @@
+<!-- ===== SECTION: EC2 STORAGE ===== -->
+<div id="ec2-storage" class="section-header">
+  <h2>Amazon EC2 – Instance Storage (EBS, EFS, AMI)</h2>
+  <span class="badge">Trang 72 – 94</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0072.jpg" alt="Trang 72" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 72</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon EC2 – Instance Storage</div>
+      <p>Phần này đề cập đến các giải pháp lưu trữ cho EC2: <strong>EBS</strong> (Elastic Block Store), <strong>EC2 Instance Store</strong>, <strong>EFS</strong> (Elastic File System) và <strong>AMI</strong> (Amazon Machine Image).</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0073.jpg" alt="Trang 73" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 73</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EBS Volume là gì?</div>
+      <ul>
+        <li><strong>EBS</strong> (Elastic Block Store) là ổ đĩa <strong>mạng</strong> có thể gắn vào EC2 instance khi đang chạy</li>
+        <li>Cho phép dữ liệu <strong>tồn tại sau khi instance bị terminate</strong></li>
+        <li>Chỉ gắn được vào <strong>một instance tại một thời điểm</strong> (ở cấp CCP)</li>
+        <li>Gắn với một <strong>Availability Zone</strong> cụ thể</li>
+      </ul>
+      <div class="tip">Hãy nghĩ EBS như một <strong>"USB stick qua mạng"</strong> — cắm vào instance, tháo ra, cắm vào instance khác</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0074.jpg" alt="Trang 74" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 74</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EBS Volume – Chi tiết</div>
+      <ul>
+        <li>Là ổ đĩa <strong>mạng</strong> (không phải ổ vật lý) → có thể có một chút độ trễ</li>
+        <li>Có thể tháo khỏi instance này và gắn vào instance khác nhanh chóng</li>
+        <li>Bị khóa theo <strong>Availability Zone (AZ)</strong> — không thể gắn volume của us-east-1a vào instance ở us-east-1b</li>
+        <li>Để di chuyển volume sang AZ khác → cần <strong>snapshot</strong> trước</li>
+        <li>Capacity được cung cấp trước (size tính bằng GB, và IOPS)</li>
+        <li>Bạn trả tiền cho toàn bộ dung lượng đã cấp phát, kể cả phần chưa dùng</li>
+        <li>Có thể tăng dung lượng theo thời gian</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0075.jpg" alt="Trang 75" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 75</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EBS Volume – Ví dụ minh họa</div>
+      <div class="diagram-note">Sơ đồ: Trong AZ us-east-1a có các EBS volume (10GB, 100GB, 50GB) gắn vào các EC2 instance tương ứng · Trong AZ us-east-1b có EBS volume (50GB, 10GB) — một trong số đó chưa được gắn (unattached)</div>
+      <div class="note">EBS volume và EC2 instance phải cùng AZ mới gắn được</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0076.jpg" alt="Trang 76" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 76</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EBS – Thuộc tính Delete on Termination</div>
+      <ul>
+        <li>Kiểm soát hành vi của EBS khi EC2 instance bị terminate</li>
+        <li>Mặc định: <strong>root EBS volume bị xóa</strong> (attribute bật)</li>
+        <li>Mặc định: <strong>các EBS volume khác được giữ lại</strong> (attribute tắt)</li>
+        <li>Có thể thay đổi qua AWS Console hoặc AWS CLI</li>
+      </ul>
+      <div class="tip"><strong>Use case:</strong> Bật "giữ lại root volume" khi terminate để bảo toàn dữ liệu</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0077.jpg" alt="Trang 77" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 77</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EBS Snapshots</div>
+      <ul>
+        <li>Tạo bản <strong>backup (snapshot)</strong> của EBS volume tại một thời điểm</li>
+        <li>Không bắt buộc phải tháo volume trước khi snapshot, nhưng khuyến nghị nên làm</li>
+        <li>Có thể copy snapshot sang <strong>AZ khác hoặc Region khác</strong></li>
+      </ul>
+      <div class="diagram-note">Sơ đồ: EBS (50GB) tại us-east-1a → tạo Snapshot → restore sang EBS (50GB) mới tại us-east-1b</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0078.jpg" alt="Trang 78" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 78</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Các tính năng của EBS Snapshots</div>
+      <h3>EBS Snapshot Archive</h3>
+      <ul>
+        <li>Chuyển snapshot sang "archive tier" — <strong>rẻ hơn 75%</strong></li>
+        <li>Thời gian restore: 24 đến 72 giờ</li>
+      </ul>
+      <h3>Recycle Bin cho EBS Snapshots</h3>
+      <ul>
+        <li>Giữ lại snapshot đã xóa trong một khoảng thời gian để có thể khôi phục</li>
+        <li>Thời gian lưu giữ: từ 1 ngày đến 1 năm</li>
+      </ul>
+      <h3>Fast Snapshot Restore (FSR)</h3>
+      <ul>
+        <li>Khởi tạo đầy đủ snapshot để <strong>không có độ trễ</strong> khi sử dụng lần đầu</li>
+        <li>Chi phí cao ($$$)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0079.jpg" alt="Trang 79" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 79</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AMI – Tổng quan</div>
+      <ul>
+        <li><strong>AMI</strong> = Amazon Machine Image</li>
+        <li>AMI là bản <strong>tùy chỉnh</strong> của một EC2 instance — gồm phần mềm, cấu hình, OS, monitoring đã cài sẵn</li>
+        <li>Khởi động nhanh hơn vì phần mềm đã được đóng gói sẵn</li>
+        <li>AMI được tạo cho một <strong>Region</strong> cụ thể, có thể copy sang Region khác</li>
+      </ul>
+      <p>Có thể khởi chạy EC2 instance từ:</p>
+      <ul>
+        <li><span class="tag">Public AMI</span> Do AWS cung cấp</li>
+        <li><span class="tag green">Your own AMI</span> Tự tạo và duy trì</li>
+        <li><span class="tag orange">Marketplace AMI</span> Do bên thứ 3 tạo (có thể mất phí)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0080.jpg" alt="Trang 80" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 80</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Quy trình tạo AMI từ EC2 Instance</div>
+      <ol style="padding-left:18px">
+        <li style="margin-bottom:6px">Khởi chạy EC2 instance và tùy chỉnh theo nhu cầu</li>
+        <li style="margin-bottom:6px">Dừng instance (để đảm bảo tính toàn vẹn dữ liệu)</li>
+        <li style="margin-bottom:6px">Tạo AMI — quá trình này cũng tạo EBS snapshots</li>
+        <li style="margin-bottom:6px">Khởi chạy các instance mới từ AMI vừa tạo</li>
+      </ol>
+      <div class="diagram-note">EC2 tại us-east-1a → tạo Custom AMI → Launch instance mới tại us-east-1b từ AMI đó</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0081.jpg" alt="Trang 81" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 81</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EC2 Instance Store</div>
+      <ul>
+        <li>EBS là ổ đĩa mạng — hiệu suất tốt nhưng có giới hạn</li>
+        <li>Nếu cần <strong>hiệu suất I/O rất cao</strong>, dùng <strong>EC2 Instance Store</strong> (ổ đĩa vật lý gắn trực tiếp)</li>
+        <li>I/O performance vượt trội</li>
+        <li><strong>Dữ liệu bị mất</strong> khi instance bị dừng (<em>ephemeral storage</em>)</li>
+        <li>Phù hợp cho: buffer, cache, dữ liệu tạm thời (scratch data)</li>
+        <li>Rủi ro mất dữ liệu nếu phần cứng hỏng</li>
+      </ul>
+      <div class="warn">Backup và replication là <strong>trách nhiệm của bạn</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0082.jpg" alt="Trang 82" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 82</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EC2 Instance Store cục bộ – IOPS rất cao</div>
+      <div class="diagram-note">Bảng so sánh IOPS của các loại instance có Instance Store: i3.large (~100K IOPS), i3.xlarge (~206K IOPS), i3.16xlarge (~3.3M IOPS)... Minh họa sức mạnh I/O vượt trội của local storage so với EBS.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0083.jpg" alt="Trang 83" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 83</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Các loại EBS Volume</div>
+      <p>EBS có 6 loại:</p>
+      <ul>
+        <li><span class="tag green">gp2 / gp3 (SSD)</span> SSD đa năng — cân bằng giữa giá và hiệu suất</li>
+        <li><span class="tag orange">io1 / io2 Block Express (SSD)</span> SSD hiệu suất cao nhất — cho workload mission-critical</li>
+        <li><span class="tag">st1 (HDD)</span> HDD giá thấp — cho workload throughput cao, truy cập thường xuyên</li>
+        <li><span class="tag">sc1 (HDD)</span> HDD rẻ nhất — cho workload truy cập không thường xuyên</li>
+      </ul>
+      <div class="note">Chỉ <strong>gp2/gp3</strong> và <strong>io1/io2</strong> mới có thể dùng làm <strong>boot volume</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0084.jpg" alt="Trang 84" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 84</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EBS Volume Types – General Purpose SSD</div>
+      <ul>
+        <li>Lưu trữ tiết kiệm, độ trễ thấp</li>
+        <li>Dùng cho: boot volume, virtual desktop, môi trường dev/test</li>
+        <li>Dung lượng: 1 GiB – 16 TiB</li>
+      </ul>
+      <h3>gp3:</h3>
+      <ul>
+        <li>Baseline 3,000 IOPS, throughput 125 MiB/s</li>
+        <li>Có thể tăng độc lập lên 16,000 IOPS và 1,000 MiB/s</li>
+      </ul>
+      <h3>gp2:</h3>
+      <ul>
+        <li>Burst lên 3,000 IOPS</li>
+        <li>IOPS gắn liền với dung lượng (3 IOPS/GiB), tối đa 16,000 IOPS tại ~5,334 GiB</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0085.jpg" alt="Trang 85" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 85</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EBS Volume Types – Provisioned IOPS (PIOPS) SSD</div>
+      <ul>
+        <li>Cho ứng dụng doanh nghiệp quan trọng cần IOPS ổn định</li>
+        <li>Hoặc ứng dụng cần hơn 16,000 IOPS</li>
+        <li>Lý tưởng cho cơ sở dữ liệu nhạy cảm với hiệu suất storage</li>
+      </ul>
+      <h3>io1 (4 GiB – 16 TiB):</h3>
+      <ul>
+        <li>Max PIOPS: 64,000 (với Nitro EC2), 32,000 (các loại khác)</li>
+        <li>PIOPS có thể tăng độc lập với dung lượng</li>
+      </ul>
+      <h3>io2 Block Express (4 GiB – 64 TiB):</h3>
+      <ul>
+        <li>Độ trễ dưới 1 millisecond</li>
+        <li>Max PIOPS: 256,000 (tỷ lệ IOPS:GiB = 1,000:1)</li>
+        <li>Hỗ trợ <strong>EBS Multi-attach</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0086.jpg" alt="Trang 86" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 86</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EBS Volume Types – Hard Disk Drives (HDD)</div>
+      <ul>
+        <li>Không thể dùng làm boot volume</li>
+        <li>Dung lượng: 125 GiB – 16 TiB</li>
+      </ul>
+      <h3>Throughput Optimized HDD (st1):</h3>
+      <ul>
+        <li>Dùng cho: Big Data, Data Warehouses, xử lý log</li>
+        <li>Max throughput: 500 MiB/s, max IOPS: 500</li>
+      </ul>
+      <h3>Cold HDD (sc1):</h3>
+      <ul>
+        <li>Cho dữ liệu truy cập không thường xuyên</li>
+        <li>Ưu tiên chi phí thấp nhất</li>
+        <li>Max throughput: 250 MiB/s, max IOPS: 250</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0087.jpg" alt="Trang 87" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 87</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Bảng tóm tắt các loại EBS Volume</div>
+      <div class="diagram-note">Xem bảng chi tiết trong slide gốc hoặc tham khảo tài liệu AWS chính thức để có thông tin cập nhật nhất.</div>
+      <div class="tip">Tài liệu AWS: <code>docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volume-types.html</code></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0088.jpg" alt="Trang 88" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 88</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EBS Multi-Attach – Dòng io1/io2</div>
+      <ul>
+        <li>Gắn <strong>cùng một EBS volume vào nhiều EC2 instances</strong> trong cùng AZ</li>
+        <li>Mỗi instance có quyền đọc/ghi đầy đủ trên volume hiệu suất cao này</li>
+        <li>Use case: tăng tính sẵn sàng trong ứng dụng Linux cluster (ví dụ: Teradata)</li>
+        <li>Ứng dụng phải tự xử lý concurrent write operations</li>
+        <li>Tối đa <strong>16 EC2 instances</strong> cùng lúc</li>
+        <li>Phải dùng file system cluster-aware (không dùng được XFS, EXT4...)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0089.jpg" alt="Trang 89" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 89</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon EFS – Elastic File System (1/2)</div>
+      <ul>
+        <li>Managed <strong>NFS</strong> (Network File System) — có thể gắn vào nhiều EC2 instances cùng lúc</li>
+        <li>EFS hoạt động với EC2 instances trên <strong>nhiều AZ</strong></li>
+        <li>Tính sẵn sàng cao, có khả năng mở rộng tự động, chi phí cao hơn (~3x gp2), <strong>trả theo dung lượng sử dụng thực tế</strong></li>
+      </ul>
+      <div class="diagram-note">EFS FileSystem được mount trên EC2 instances tại us-east-1a, us-east-1b, us-east-1c đồng thời</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0090.jpg" alt="Trang 90" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 90</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon EFS – Elastic File System (2/2)</div>
+      <ul>
+        <li>Use case: quản lý content, web serving, chia sẻ dữ liệu, WordPress</li>
+        <li>Dùng giao thức <strong>NFSv4.1</strong></li>
+        <li>Kiểm soát truy cập bằng Security Group</li>
+        <li>Chỉ tương thích với <strong>Linux AMI</strong> (không hỗ trợ Windows)</li>
+        <li>Mã hóa at-rest bằng <strong>KMS</strong></li>
+        <li>File system kiểu <strong>POSIX</strong> (~Linux) với API file chuẩn</li>
+        <li>File system tự động mở rộng, trả theo dung lượng dùng, không cần lập kế hoạch capacity</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0091.jpg" alt="Trang 91" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 91</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EFS – Hiệu suất &amp; Storage Classes</div>
+      <h3>Khả năng mở rộng</h3>
+      <ul>
+        <li>Hàng nghìn NFS clients đồng thời, throughput 10 GB+/s, quy mô Petabyte tự động</li>
+      </ul>
+      <h3>Performance Mode (đặt lúc tạo EFS)</h3>
+      <ul>
+        <li><span class="tag green">General Purpose</span> Mặc định — latency thấp (web server, CMS)</li>
+        <li><span class="tag orange">Max I/O</span> Throughput cao, song song hóa tốt (big data, media processing)</li>
+      </ul>
+      <h3>Throughput Mode</h3>
+      <ul>
+        <li><span class="tag">Bursting</span> 1 TB = 50 MiB/s + burst tới 100 MiB/s</li>
+        <li><span class="tag">Provisioned</span> Đặt trước throughput cố định bất kể dung lượng</li>
+        <li><span class="tag green">Elastic</span> Tự động scale up/down — cho workload khó dự đoán (tới 3 GiB/s đọc, 1 GiB/s ghi)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0092.jpg" alt="Trang 92" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 92</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EFS – Storage Classes</div>
+      <h3>Storage Tiers (quản lý lifecycle)</h3>
+      <ul>
+        <li><span class="tag green">Standard</span> File truy cập thường xuyên</li>
+        <li><span class="tag">EFS-IA</span> (Infrequent Access) Lưu trữ rẻ hơn, tốn phí khi truy xuất</li>
+        <li><span class="tag">Archive</span> Dữ liệu rất ít truy cập (vài lần/năm) — rẻ hơn 50%</li>
+      </ul>
+      <p>Cấu hình lifecycle policy để tự động chuyển file giữa các tier.</p>
+      <h3>Tính sẵn sàng</h3>
+      <ul>
+        <li><span class="tag green">Standard</span> Multi-AZ — dùng cho production</li>
+        <li><span class="tag">One Zone</span> Một AZ — dùng cho dev, backup mặc định bật, có thể kết hợp IA → tiết kiệm hơn 90%</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0093.jpg" alt="Trang 93" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 93</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">So sánh EBS vs EFS – EBS (Elastic Block Storage)</div>
+      <h3>EBS:</h3>
+      <ul>
+        <li>Gắn vào <strong>một instance</strong> (trừ Multi-attach io1/io2)</li>
+        <li>Bị khóa theo <strong>AZ</strong></li>
+        <li>gp2: IOPS tăng theo dung lượng · gp3/io1: IOPS tăng độc lập</li>
+        <li>Để migrate sang AZ khác: snapshot → restore sang AZ mới</li>
+        <li>EBS backup sử dụng I/O — không nên chạy lúc traffic cao</li>
+        <li>Root EBS mặc định bị xóa khi EC2 terminate (có thể tắt tính năng này)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0094.jpg" alt="Trang 94" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 94</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">So sánh EBS vs EFS – EFS (Elastic File System)</div>
+      <h3>EFS:</h3>
+      <ul>
+        <li>Mount được vào <strong>hàng trăm instances trên nhiều AZ</strong></li>
+        <li>Dùng để chia sẻ file website (ví dụ: WordPress)</li>
+        <li>Chỉ cho <strong>Linux Instances</strong> (POSIX)</li>
+        <li>Giá cao hơn EBS</li>
+        <li>Tiết kiệm chi phí bằng Storage Tiers</li>
+      </ul>
+      <div class="note"><strong>Nhớ phân biệt:</strong> EFS (network file, nhiều AZ) vs EBS (block storage, 1 AZ) vs Instance Store (ephemeral, gắn vật lý)</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end EC2 Storage slide-container -->

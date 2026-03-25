@@ -1,0 +1,639 @@
+<!-- ===== SECTION: CloudFront ===== -->
+<div id="cloudfront" class="section-header">
+  <h2>Amazon CloudFront</h2>
+  <span class="badge">Trang 286 – 316</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0286.jpg" alt="Trang 286" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 286</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon CloudFront</div>
+      <p>Phần này giới thiệu <strong>Amazon CloudFront</strong> — dịch vụ CDN (Content Delivery Network) của AWS, giúp phân phối nội dung với hiệu năng cao trên toàn cầu.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0287.jpg" alt="Trang 287" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 287</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon CloudFront – Tổng quan</div>
+      <ul>
+        <li><strong>Content Delivery Network (CDN)</strong></li>
+        <li>Cải thiện hiệu năng đọc — nội dung được cache tại các Edge Location</li>
+        <li>Cải thiện trải nghiệm người dùng</li>
+        <li>Hàng trăm <strong>Points of Presence</strong> trên toàn cầu (edge locations, regional caches)</li>
+        <li>Bảo vệ <strong>DDoS</strong> (nhờ phân tán toàn cầu), tích hợp với <strong>AWS Shield</strong> và <strong>AWS WAF (Web Application Firewall)</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0288.jpg" alt="Trang 288" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 288</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront – Origins (Nguồn gốc)</div>
+      <h3>S3 Bucket:</h3>
+      <ul>
+        <li>Phân phối file và cache tại edge</li>
+        <li>Dùng để upload file lên S3 qua CloudFront</li>
+        <li>Bảo mật bằng <strong>Origin Access Control (OAC)</strong></li>
+      </ul>
+      <h3>VPC Origin:</h3>
+      <ul>
+        <li>Dành cho ứng dụng chạy trong <strong>private subnets của VPC</strong></li>
+        <li>Private ALB / NLB / EC2 Instances</li>
+      </ul>
+      <h3>Custom Origin (HTTP):</h3>
+      <ul>
+        <li>S3 website (phải bật static website hosting trước)</li>
+        <li>Bất kỳ HTTP backend công khai nào (ví dụ: Public ALB)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0289.jpg" alt="Trang 289" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 289</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront – Hoạt động ở cấp cao</div>
+      <div class="diagram-note">
+        Client gửi request → CloudFront Edge Location kiểm tra Local Cache:<br>
+        • Cache Hit → trả về trực tiếp từ edge (nhanh)<br>
+        • Cache Miss → forward request lên Origin (S3 / HTTP backend) → cache kết quả → trả về client
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0290.jpg" alt="Trang 290" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 290</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront – S3 làm Origin</div>
+      <ul>
+        <li>Các Edge Location (Los Angeles, Mumbai, Melbourne, São Paulo...) kết nối đến S3 bucket qua <strong>mạng nội bộ AWS</strong></li>
+        <li><strong>OAC (Origin Access Control)</strong> + S3 Bucket Policy đảm bảo chỉ CloudFront mới được truy cập bucket — không cần public bucket</li>
+        <li>Client truy cập qua internet → Edge Location gần nhất</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0291.jpg" alt="Trang 291" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 291</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront vs S3 Cross Region Replication</div>
+      <h3>CloudFront:</h3>
+      <ul>
+        <li>Mạng Edge toàn cầu</li>
+        <li>File được cache theo TTL (thường một ngày)</li>
+        <li>Phù hợp với <strong>nội dung tĩnh</strong> cần phục vụ trên toàn thế giới</li>
+      </ul>
+      <h3>S3 Cross Region Replication:</h3>
+      <ul>
+        <li>Phải thiết lập cho từng region cần replication</li>
+        <li>File được cập nhật gần như theo thời gian thực</li>
+        <li>Chỉ đọc (Read only)</li>
+        <li>Phù hợp với <strong>nội dung động</strong> cần độ trễ thấp ở một số region nhất định</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0292.jpg" alt="Trang 292" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 292</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront Caching</div>
+      <ul>
+        <li>Cache tồn tại tại mỗi <strong>CloudFront Edge Location</strong></li>
+        <li>CloudFront xác định từng object trong cache bằng <strong>Cache Key</strong></li>
+        <li>Mục tiêu: tối đa hóa <strong>Cache Hit ratio</strong> để giảm thiểu request đến origin</li>
+        <li>Có thể xóa một phần cache bằng API <strong>CreateInvalidation</strong></li>
+      </ul>
+      <div class="diagram-note">Client → Edge Location (kiểm tra cache) → Cache Hit: trả về ngay / Cache Miss: forward đến Origin → cache kết quả → hết TTL thì xóa cache</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0293.jpg" alt="Trang 293" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 293</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront Cache Key là gì?</div>
+      <ul>
+        <li>Mã định danh duy nhất cho mỗi object trong cache</li>
+        <li>Mặc định: <strong>hostname + phần resource của URL</strong></li>
+        <li>Nếu ứng dụng phục vụ nội dung khác nhau theo user, thiết bị, ngôn ngữ, vị trí... → có thể thêm các yếu tố khác vào Cache Key bằng <strong>CloudFront Cache Policies</strong></li>
+        <li>Các yếu tố có thể thêm: HTTP headers, cookies, query strings</li>
+      </ul>
+      <div class="diagram-note">Ví dụ Cache Key: <code>mywebsite.com</code> + <code>/content/stories/example-story.html</code> + <code>Header: Authorization</code></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0294.jpg" alt="Trang 294" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 294</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront – Cache Policy</div>
+      <p>Cache dựa trên:</p>
+      <ul>
+        <li><strong>HTTP Headers:</strong> None / Whitelist</li>
+        <li><strong>Cookies:</strong> None / Whitelist / Include All-Except / All</li>
+        <li><strong>Query Strings:</strong> None / Whitelist / Include All-Except / All</li>
+      </ul>
+      <ul>
+        <li>Kiểm soát TTL (0 giây đến 1 năm), có thể đặt từ origin qua header <code>Cache-Control</code>, <code>Expires</code>...</li>
+        <li>Tự tạo policy hoặc dùng <strong>Predefined Managed Policies</strong></li>
+        <li>Tất cả headers/cookies/query strings có trong Cache Key sẽ tự động được forward đến origin</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0295.jpg" alt="Trang 295" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 295</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cache Policy – HTTP Headers</div>
+      <h3>None:</h3>
+      <ul>
+        <li>Không đưa headers vào Cache Key (ngoài mặc định)</li>
+        <li>Headers không được forward (ngoài mặc định)</li>
+        <li>Hiệu năng cache tốt nhất</li>
+      </ul>
+      <h3>Whitelist:</h3>
+      <ul>
+        <li>Chỉ headers được chỉ định mới đưa vào Cache Key</li>
+        <li>Các headers đó cũng được forward đến Origin</li>
+      </ul>
+      <div class="note">Ví dụ: chỉ whitelist header <code>Language: fr-fr</code> → cache riêng theo ngôn ngữ</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0296.jpg" alt="Trang 296" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 296</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cache Policy – Query Strings</div>
+      <ul>
+        <li><strong>None:</strong> không đưa query strings vào Cache Key, không forward</li>
+        <li><strong>Whitelist:</strong> chỉ query strings được chỉ định vào Cache Key và được forward</li>
+        <li><strong>Include All-Except:</strong> tất cả query strings vào Cache Key và được forward, trừ danh sách loại trừ</li>
+        <li><strong>All:</strong> tất cả query strings vào Cache Key và được forward — <em>hiệu năng cache kém nhất</em></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0297.jpg" alt="Trang 297" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 297</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront – Origin Request Policy</div>
+      <ul>
+        <li>Chỉ định các giá trị muốn gửi đến origin nhưng <strong>không đưa vào Cache Key</strong> (tránh duplicate cache)</li>
+        <li>Có thể include: HTTP headers, Cookies, Query Strings (với các tùy chọn None/Whitelist/All)</li>
+        <li>Khả năng thêm <strong>CloudFront HTTP headers</strong> và <strong>Custom Headers</strong> vào origin request (dù viewer không gửi)</li>
+        <li>Tự tạo policy hoặc dùng Predefined Managed Policies</li>
+      </ul>
+      <div class="note">Khác với Cache Policy: Origin Request Policy không ảnh hưởng đến cách cache — chỉ kiểm soát những gì được forward đến origin</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0298.jpg" alt="Trang 298" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 298</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cache Policy vs. Origin Request Policy</div>
+      <div class="diagram-note">
+        <strong>Cache Policy</strong> (quyết định cache key): <code>mywebsite.com</code> + URL path + <code>Authorization</code> header<br>
+        <strong>Origin Request Policy</strong> (những gì forward đến origin):<br>
+        • HTTP Headers: User-Agent, Authorization<br>
+        • Cookies: session_id<br>
+        • Query Strings: ref<br><br>
+        → Request forward đến origin chứa các headers/cookies/query strings được chỉ định, không phải tất cả
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0299.jpg" alt="Trang 299" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 299</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront – Cache Invalidations</div>
+      <ul>
+        <li>Khi cập nhật origin, CloudFront không biết và vẫn dùng nội dung cũ cho đến khi TTL hết hạn</li>
+        <li>Có thể <strong>buộc refresh</strong> toàn bộ hoặc một phần cache (bỏ qua TTL) bằng <strong>CloudFront Invalidation</strong></li>
+        <li>Invalidate tất cả files: <code>*</code></li>
+        <li>Invalidate theo path cụ thể: <code>/images/*</code></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0300.jpg" alt="Trang 300" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 300</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront – Cache Behaviors</div>
+      <ul>
+        <li>Cấu hình các thiết lập khác nhau theo <strong>URL path pattern</strong></li>
+        <li>Ví dụ: Cache Behavior riêng cho <code>images/*.jpg</code></li>
+        <li>Route đến các origin/origin group khác nhau theo loại nội dung hoặc path pattern:
+          <ul>
+            <li><code>/images/*</code></li>
+            <li><code>/api/*</code></li>
+            <li><code>/*</code> (default cache behavior)</li>
+          </ul>
+        </li>
+        <li>Khi thêm Cache Behaviors, Default Cache Behavior (<code>/*</code>) luôn được xử lý <strong>cuối cùng</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0301.jpg" alt="Trang 301" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 301</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cache Behaviors – Trang đăng nhập</div>
+      <div class="diagram-note">
+        Cache Behavior <code>/login</code> → route đến EC2 Instance (xử lý xác thực)<br>
+        Cache Behavior <code>/*</code> (default) → route đến S3 Bucket (nội dung tĩnh)<br>
+        Sau khi đăng nhập, EC2 phát hành <strong>Signed Cookies</strong> → người dùng dùng cookies đó để truy cập nội dung được bảo vệ
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0302.jpg" alt="Trang 302" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 302</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Tối ưu cache: Tách Static và Dynamic</div>
+      <ul>
+        <li><strong>Nội dung tĩnh</strong>: dùng CloudFront với cấu hình <em>không cache theo headers/cookies</em> → cache hit cao nhất</li>
+        <li><strong>Nội dung động</strong> (REST, HTTP server qua ALB + EC2): cache dựa trên headers và cookies đúng → phù hợp cho session-based content</li>
+      </ul>
+      <div class="tip">Tách static và dynamic thành 2 CloudFront distributions là cách tốt nhất để tối đa hóa cache hit</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0303.jpg" alt="Trang 303" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 303</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront – ALB/EC2 làm Origin (VPC Origins)</div>
+      <ul>
+        <li><strong>VPC Origins</strong>: phân phối nội dung từ ứng dụng trong <strong>private subnets của VPC</strong> — không cần expose ra internet</li>
+        <li>Hỗ trợ:
+          <ul>
+            <li>Private Application Load Balancer</li>
+            <li>Private Network Load Balancer</li>
+            <li>EC2 Instances (private)</li>
+          </ul>
+        </li>
+        <li>CloudFront Edge Location kết nối đến VPC qua mạng nội bộ AWS</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0304.jpg" alt="Trang 304" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 304</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront – ALB/EC2 làm Origin (Public Network)</div>
+      <h3>Kiến trúc dùng mạng công cộng:</h3>
+      <ul>
+        <li><strong>EC2 Instances</strong>: phải là Public, Security Group phải cho phép Public IP của Edge Locations</li>
+        <li><strong>Application Load Balancer</strong>: phải là Public; EC2 phía sau ALB có thể là Private; Security Group của ALB phải cho phép Public IP của Edge Locations; EC2 Security Group cho phép Security Group của ALB</li>
+      </ul>
+      <div class="note">Danh sách Public IP của CloudFront Edge Locations: <code>d7uri8nf7uskq.cloudfront.net/tools/list-cloudfront-ips</code></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0305.jpg" alt="Trang 305" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 305</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront – Geo Restriction (Hạn chế địa lý)</div>
+      <ul>
+        <li>Kiểm soát ai được phép truy cập distribution của bạn</li>
+        <li><strong>Allowlist:</strong> chỉ cho phép truy cập nếu user ở trong danh sách quốc gia được phép</li>
+        <li><strong>Blocklist:</strong> chặn truy cập nếu user ở trong danh sách quốc gia bị cấm</li>
+        <li>Xác định "quốc gia" dựa trên <strong>cơ sở dữ liệu Geo-IP</strong> của bên thứ ba</li>
+        <li>Use case: tuân thủ luật bản quyền (Copyright Laws) để kiểm soát phân phối nội dung</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0306.jpg" alt="Trang 306" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 306</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront Signed URL / Signed Cookies</div>
+      <p>Dùng để phân phối nội dung trả phí cho premium users trên toàn cầu. Policy đính kèm bao gồm:</p>
+      <ul>
+        <li>Thời gian hết hạn URL</li>
+        <li>Dải IP được phép truy cập</li>
+        <li>Trusted signers (AWS accounts có thể tạo signed URLs)</li>
+      </ul>
+      <h3>Thời hạn hiệu lực:</h3>
+      <ul>
+        <li>Nội dung chia sẻ (phim, nhạc): ngắn (vài phút)</li>
+        <li>Nội dung riêng tư: có thể nhiều năm</li>
+      </ul>
+      <ul>
+        <li><strong>Signed URL</strong>: truy cập <em>từng file riêng lẻ</em> (1 URL per file)</li>
+        <li><strong>Signed Cookies</strong>: truy cập <em>nhiều files</em> (1 cookie cho nhiều files)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0307.jpg" alt="Trang 307" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 307</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront Signed URL – Sơ đồ hoạt động</div>
+      <div class="diagram-note">
+        1. Client xác thực với Application (Authentication + Authorization)<br>
+        2. Application dùng AWS SDK tạo <strong>Signed URL</strong><br>
+        3. Trả Signed URL về cho Client<br>
+        4. Client dùng Signed URL truy cập trực tiếp Edge Location → CloudFront → S3 (qua OAC)
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0308.jpg" alt="Trang 308" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 308</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront Signed URL vs S3 Pre-Signed URL</div>
+      <h3>CloudFront Signed URL:</h3>
+      <ul>
+        <li>Cho phép truy cập theo path, bất kể origin là gì</li>
+        <li>Account-wide key-pair, chỉ root mới quản lý được</li>
+        <li>Có thể lọc theo IP, path, ngày, hết hạn</li>
+        <li>Tận dụng được tính năng caching của CloudFront</li>
+      </ul>
+      <h3>S3 Pre-Signed URL:</h3>
+      <ul>
+        <li>Thực hiện request với danh nghĩa người ký URL</li>
+        <li>Dùng IAM key của IAM principal ký</li>
+        <li>Thời hạn có giới hạn</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0309.jpg" alt="Trang 309" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 309</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront Signed URL – Quy trình tạo</div>
+      <h3>Hai loại signer:</h3>
+      <ul>
+        <li><strong>Trusted Key Group</strong> (khuyến nghị): dùng API để tạo và xoay vòng keys; IAM bảo mật API</li>
+        <li><strong>AWS Account chứa CloudFront Key Pair</strong>: quản lý key qua root account và console — không khuyến nghị vì không nên dùng root account</li>
+      </ul>
+      <h3>Quy trình:</h3>
+      <ul>
+        <li>Tạo trusted key groups trong CloudFront distribution</li>
+        <li>Tạo cặp public/private key</li>
+        <li><strong>Private key</strong>: ứng dụng (EC2...) dùng để ký URLs</li>
+        <li><strong>Public key</strong>: upload lên CloudFront để xác minh URLs</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0310.jpg" alt="Trang 310" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 310</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront – Giá cả (Pricing)</div>
+      <ul>
+        <li>CloudFront Edge Location phân bố trên toàn thế giới</li>
+        <li>Chi phí data out (data truyền ra) khác nhau theo từng edge location</li>
+        <li>Khu vực đắt hơn: Ấn Độ, Nam Mỹ, Úc...</li>
+        <li>Khu vực rẻ hơn: Bắc Mỹ, châu Âu...</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0311.jpg" alt="Trang 311" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 311</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront – Price Classes</div>
+      <p>Có thể giảm số lượng edge locations để tiết kiệm chi phí. Ba Price Classes:</p>
+      <ul>
+        <li><span class="tag green">Price Class All</span>: tất cả regions — hiệu năng tốt nhất</li>
+        <li><span class="tag">Price Class 200</span>: hầu hết regions, loại trừ các region đắt nhất</li>
+        <li><span class="tag">Price Class 100</span>: chỉ các region rẻ nhất (Bắc Mỹ, châu Âu)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0312.jpg" alt="Trang 312" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 312</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront – Bản đồ Price Classes</div>
+      <div class="diagram-note">Xem bản đồ trong slide gốc: Price Class 100 bao phủ Bắc Mỹ + châu Âu · Price Class 200 thêm châu Á, Trung Đông · Price Class All bao phủ toàn cầu bao gồm Nam Mỹ, Úc, Ấn Độ</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0313.jpg" alt="Trang 313" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 313</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront – Multiple Origins</div>
+      <ul>
+        <li>Route đến các origin khác nhau dựa trên loại nội dung</li>
+        <li>Dựa trên path pattern:
+          <ul>
+            <li><code>/images/*</code> → S3 Bucket</li>
+            <li><code>/api/*</code> → Application Load Balancer</li>
+            <li><code>/*</code> (default) → origin mặc định</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0314.jpg" alt="Trang 314" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 314</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront – Origin Groups (Failover)</div>
+      <ul>
+        <li>Tăng <strong>high availability</strong> và hỗ trợ failover</li>
+        <li>Mỗi Origin Group có 1 <strong>primary</strong> và 1 <strong>secondary</strong> origin</li>
+        <li>Nếu primary trả về lỗi → CloudFront tự động thử secondary</li>
+      </ul>
+      <h3>Use case: S3 + CloudFront – Region-level HA:</h3>
+      <div class="diagram-note">Primary S3 (Region A) + Secondary S3 (Region B, replication) → Nếu Region A lỗi, CloudFront tự failover sang Region B</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0315.jpg" alt="Trang 315" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 315</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront – Field Level Encryption</div>
+      <ul>
+        <li>Bảo vệ thông tin nhạy cảm xuyên suốt application stack</li>
+        <li>Thêm lớp bảo mật bên trên HTTPS</li>
+        <li>Thông tin nhạy cảm được mã hóa tại <strong>Edge Location</strong> (gần user nhất)</li>
+        <li>Dùng <strong>mã hóa bất đối xứng</strong> (asymmetric encryption)</li>
+      </ul>
+      <h3>Cách dùng:</h3>
+      <ul>
+        <li>Chỉ định tối đa <strong>10 fields</strong> trong POST request cần mã hóa</li>
+        <li>Chỉ định <strong>public key</strong> để mã hóa — chỉ web server với private key mới giải mã được</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0316.jpg" alt="Trang 316" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 316</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudFront – Real Time Logs</div>
+      <ul>
+        <li>Gửi requests nhận được bởi CloudFront theo <strong>thời gian thực</strong> đến <strong>Kinesis Data Streams</strong></li>
+        <li>Monitor, phân tích và hành động dựa trên hiệu năng phân phối nội dung</li>
+        <li>Tùy chọn:
+          <ul>
+            <li><strong>Sampling Rate</strong>: phần trăm requests muốn nhận log</li>
+            <li>Chọn <strong>fields cụ thể</strong> và <strong>Cache Behaviors</strong> (path patterns) cụ thể</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="diagram-note">
+        Real-time: CloudFront → Kinesis Data Streams → Lambda (xử lý ngay)<br>
+        Near real-time: CloudFront → Kinesis Data Streams → Kinesis Data Firehose (batch xử lý)
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end CloudFront slide-container -->

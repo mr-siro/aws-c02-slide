@@ -1,0 +1,308 @@
+<!-- ===== SECTION: VPC ===== -->
+<div id="vpc" class="section-header">
+  <h2>Amazon VPC – Basics</h2>
+  <span class="badge">Trang 197 – 213</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0197.jpg" alt="Trang 197" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 197</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon VPC – Basics</div>
+      <p>Phần này giới thiệu tổng quan nhanh về <strong>Amazon VPC (Virtual Private Cloud)</strong> — nền tảng mạng của AWS.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0198.jpg" alt="Trang 198" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 198</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">VPC – Crash Course</div>
+      <p>Ở cấp độ <strong>AWS Certified Developer</strong>, cần biết về:</p>
+      <ul>
+        <li>VPC, Subnets, Internet Gateways &amp; NAT Gateways</li>
+        <li>Security Groups, Network ACL (NACL), VPC Flow Logs</li>
+        <li>VPC Peering, VPC Endpoints</li>
+        <li>Site-to-Site VPN &amp; Direct Connect</li>
+      </ul>
+      <div class="note">Phần này chỉ cho tổng quan — trong kỳ thi Developer ít hơn 1-2 câu hỏi về VPC</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0199.jpg" alt="Trang 199" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 199</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">VPC &amp; Subnets</div>
+      <ul>
+        <li><strong>VPC</strong>: mạng riêng để deploy tài nguyên (resource theo Region)</li>
+        <li><strong>Subnets</strong>: phân vùng mạng bên trong VPC (resource theo AZ)</li>
+        <li><strong>Public Subnet</strong>: có thể truy cập từ internet</li>
+        <li><strong>Private Subnet</strong>: không thể truy cập từ internet</li>
+        <li><strong>Route Tables</strong>: định nghĩa quyền truy cập internet và giữa các subnets</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0200.jpg" alt="Trang 200" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 200</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Sơ đồ VPC</div>
+      <div class="diagram-note">VPC với CIDR Range 10.0.0.0/16 trải dài trên 2 AZ · Mỗi AZ có Public Subnet và Private Subnet · VPC là resource theo Region, Subnet là resource theo AZ</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0201.jpg" alt="Trang 201" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 201</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Internet Gateway &amp; NAT Gateways</div>
+      <ul>
+        <li><strong>Internet Gateway (IGW)</strong>: cho phép instances trong VPC kết nối internet. Public Subnets có route đến IGW.</li>
+        <li><strong>NAT Gateway</strong> (managed bởi AWS) / <strong>NAT Instance</strong> (tự quản): cho phép instances trong <strong>Private Subnet</strong> truy cập internet trong khi vẫn giữ private</li>
+      </ul>
+      <div class="diagram-note">Internet → IGW → Public Subnet · Private Subnet → NAT → IGW → Internet (một chiều)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0202.jpg" alt="Trang 202" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 202</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Network ACL &amp; Security Groups</div>
+      <h3>NACL (Network Access Control List):</h3>
+      <ul>
+        <li>Firewall kiểm soát traffic vào/ra của <strong>Subnet</strong></li>
+        <li>Có rules ALLOW và DENY</li>
+        <li>Gắn ở cấp <strong>Subnet</strong></li>
+        <li>Rules chỉ dựa trên IP addresses</li>
+      </ul>
+      <h3>Security Groups:</h3>
+      <ul>
+        <li>Firewall kiểm soát traffic đến/từ <strong>ENI / EC2 Instance</strong></li>
+        <li>Chỉ có rules ALLOW</li>
+        <li>Rules dựa trên IP addresses và Security Groups khác</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0203.jpg" alt="Trang 203" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 203</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">So sánh Network ACL vs Security Groups</div>
+      <div class="diagram-note">Xem bảng so sánh chi tiết trong slide gốc. Tham khảo thêm: docs.aws.amazon.com/vpc/latest/userguide/VPC_Security.html</div>
+      <div class="note">NACL là <strong>stateless</strong> (cần rules cả inbound và outbound) · Security Group là <strong>stateful</strong> (tự động cho phép response traffic)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0204.jpg" alt="Trang 204" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 204</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">VPC Flow Logs</div>
+      <ul>
+        <li>Ghi lại thông tin về IP traffic trên các interfaces</li>
+        <li>Các loại: VPC Flow Logs, Subnet Flow Logs, ENI Flow Logs</li>
+        <li>Giúp monitor &amp; troubleshoot vấn đề kết nối: subnet → internet, subnet → subnet...</li>
+        <li>Bắt cả traffic từ AWS managed interfaces: ELB, ElastiCache, RDS, Aurora...</li>
+        <li>Dữ liệu có thể gửi đến: <span class="tag">S3</span> <span class="tag">CloudWatch Logs</span> <span class="tag">Kinesis Data Firehose</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0205.jpg" alt="Trang 205" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 205</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">VPC Peering</div>
+      <ul>
+        <li>Kết nối hai VPC bằng mạng riêng của AWS</li>
+        <li>Chúng hoạt động như thể cùng một mạng</li>
+        <li>CIDR <strong>không được trùng lặp</strong></li>
+        <li>VPC Peering <strong>không transitive</strong> — nếu A↔B và B↔C thì A không tự động kết nối được C, phải tạo riêng A↔C</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0206.jpg" alt="Trang 206" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 206</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">VPC Endpoints</div>
+      <ul>
+        <li>Cho phép kết nối đến dịch vụ AWS qua <strong>mạng riêng</strong> thay vì qua internet công cộng</li>
+        <li>Tăng bảo mật và giảm latency</li>
+        <li><span class="tag green">VPC Endpoint Gateway</span> cho S3 &amp; DynamoDB</li>
+        <li><span class="tag green">VPC Endpoint Interface (ENI)</span> cho hầu hết dịch vụ khác</li>
+        <li>Chỉ dùng trong VPC</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0207.jpg" alt="Trang 207" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 207</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Site-to-Site VPN &amp; Direct Connect</div>
+      <h3>Site-to-Site VPN:</h3>
+      <ul>
+        <li>Kết nối on-premises VPN với AWS</li>
+        <li>Tự động mã hóa kết nối</li>
+        <li>Đi qua <strong>internet công cộng</strong></li>
+      </ul>
+      <h3>Direct Connect (DX):</h3>
+      <ul>
+        <li>Kết nối <strong>vật lý</strong> giữa on-premises và AWS</li>
+        <li>Riêng tư, bảo mật và nhanh</li>
+        <li>Đi qua <strong>mạng riêng</strong></li>
+        <li>Cần ít nhất 1 tháng để thiết lập</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0208.jpg" alt="Trang 208" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 208</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Tóm tắt VPC</div>
+      <ul>
+        <li><strong>VPC:</strong> Virtual Private Cloud — mạng riêng</li>
+        <li><strong>Subnets:</strong> Gắn với AZ — phân vùng mạng trong VPC</li>
+        <li><strong>Internet Gateway:</strong> Cấp truy cập internet tại cấp VPC</li>
+        <li><strong>NAT Gateway/Instance:</strong> Cho private subnet truy cập internet</li>
+        <li><strong>NACL:</strong> Stateless, rules cho inbound/outbound tại Subnet</li>
+        <li><strong>Security Groups:</strong> Stateful, tại cấp EC2/ENI</li>
+        <li><strong>VPC Peering:</strong> Kết nối 2 VPC, không transitive</li>
+        <li><strong>VPC Endpoints:</strong> Truy cập private đến dịch vụ AWS</li>
+        <li><strong>VPC Flow Logs:</strong> Log network traffic</li>
+        <li><strong>Site-to-Site VPN:</strong> VPN qua internet</li>
+        <li><strong>Direct Connect:</strong> Kết nối vật lý riêng với AWS</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0209.jpg" alt="Trang 209" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 209</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lưu ý VPC cho AWS Certified Developer</div>
+      <div class="tip">Đừng lo nếu chưa hiểu hết phần này. Trong khóa học sẽ được nhắc lại khi cần. Có thể quay lại sau khi học xong toàn bộ khóa học.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0210.jpg" alt="Trang 210" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 210</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Kiến trúc 3-tier điển hình</div>
+      <div class="diagram-note">Route 53 → ELB (public subnets, Multi-AZ) → Auto Scaling Group EC2 (private subnets) → Amazon RDS (data subnets) + ElastiCache (lưu session data và cached data)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0211.jpg" alt="Trang 211" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 211</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">LAMP Stack trên EC2</div>
+      <ul>
+        <li><strong>L</strong>inux: Hệ điều hành cho EC2 instances</li>
+        <li><strong>A</strong>pache: Web Server chạy trên Linux (EC2)</li>
+        <li><strong>M</strong>ySQL: Database trên RDS</li>
+        <li><strong>P</strong>HP: Application logic (chạy trên EC2)</li>
+        <li>Có thể thêm <strong>Redis / Memcached</strong> (ElastiCache) làm caching</li>
+        <li>Lưu dữ liệu ứng dụng cục bộ: EBS drive (root)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0212.jpg" alt="Trang 212" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 212</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">WordPress trên AWS (Cơ bản)</div>
+      <div class="diagram-note">Multi-AZ: 2 EC2 instances kết nối qua EFS (Elastic File System) thông qua ENI để chia sẻ media/images</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0213.jpg" alt="Trang 213" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 213</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">WordPress trên AWS (Nâng cao)</div>
+      <div class="diagram-note">Xem kiến trúc chi tiết trong slide gốc hoặc tham khảo AWS Blog: aws.amazon.com/blogs/architecture/wordpress-best-practices-on-aws/</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end VPC slide-container -->

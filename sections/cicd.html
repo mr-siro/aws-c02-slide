@@ -1,0 +1,775 @@
+<!-- ===== SECTION: AWS CI/CD ===== -->
+<div id="cicd" class="section-header">
+  <h2>AWS CI/CD — CodeCommit, CodePipeline, CodeBuild, CodeDeploy</h2>
+  <span class="badge">Trang 706 – 742</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0706.jpg" alt="Trang 706" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 706</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS CI/CD — CodeCommit, CodePipeline, CodeBuild, CodeDeploy...</div>
+      <p>Bộ công cụ CI/CD toàn diện của AWS để tự động hóa quy trình phát triển và triển khai phần mềm.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0707.jpg" alt="Trang 707" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 707</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CI/CD – Giới thiệu</div>
+      <ul>
+        <li>Cho đến nay chúng ta đã học: tạo AWS resources thủ công, tương tác qua CLI, deploy bằng Beanstalk</li>
+        <li>Các bước thủ công dễ gây lỗi!</li>
+        <li>Chúng ta muốn code trong repository và được deploy lên AWS:
+          <ul>
+            <li>Tự động</li>
+            <li>Đúng cách</li>
+            <li>Được test trước khi deploy</li>
+            <li>Qua nhiều stage (dev, test, staging, prod)</li>
+            <li>Có thể yêu cầu manual approval khi cần</li>
+          </ul>
+        </li>
+        <li>Để là AWS developer thực thụ → cần học AWS CI/CD</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0708.jpg" alt="Trang 708" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 708</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CI/CD – Các dịch vụ sẽ học</div>
+      <ul>
+        <li><strong>AWS CodeCommit:</strong> lưu trữ code</li>
+        <li><strong>AWS CodePipeline:</strong> tự động hóa pipeline từ code đến Elastic Beanstalk</li>
+        <li><strong>AWS CodeBuild:</strong> build và test code</li>
+        <li><strong>AWS CodeDeploy:</strong> deploy code lên EC2 instances</li>
+        <li><strong>AWS CodeStar:</strong> quản lý hoạt động phát triển phần mềm tập trung</li>
+        <li><strong>AWS CodeArtifact:</strong> lưu trữ, publish, và chia sẻ software packages</li>
+        <li><strong>AWS CodeGuru:</strong> tự động code review bằng Machine Learning</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0709.jpg" alt="Trang 709" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 709</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Continuous Integration (CI)</div>
+      <ul>
+        <li>Developer push code lên repository thường xuyên (GitHub, CodeCommit, Bitbucket...)</li>
+        <li>Build/test server kiểm tra code ngay khi được push (CodeBuild, Jenkins CI...)</li>
+        <li>Developer nhận phản hồi về kết quả test</li>
+        <li>Lợi ích:
+          <ul>
+            <li>Phát hiện bug sớm và fix ngay</li>
+            <li>Deliver nhanh hơn vì code được test liên tục</li>
+            <li>Deploy thường xuyên hơn</li>
+            <li>Developer không bị block</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0710.jpg" alt="Trang 710" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 710</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Continuous Delivery (CD)</div>
+      <ul>
+        <li>Đảm bảo phần mềm luôn sẵn sàng release khi cần</li>
+        <li>Deploy thường xuyên và nhanh chóng</li>
+        <li>Chuyển từ "1 release mỗi 3 tháng" sang "5 releases mỗi ngày"</li>
+        <li>Thường có nghĩa là automated deployment (CodeDeploy, Jenkins CD, Spinnaker...)</li>
+      </ul>
+      <div class="diagram-note">Developer → push code → Code Repository → Build Server (build &amp; test) → Deployment Server → deploy mỗi build thành công → Application Server v1/v2</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0711.jpg" alt="Trang 711" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 711</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Technology Stack cho CI/CD</div>
+      <table>
+        <tr><th>Giai đoạn</th><th>AWS Service</th><th>Lựa chọn khác</th></tr>
+        <tr><td>Code</td><td>AWS CodeCommit</td><td>GitHub, bất kỳ code repository</td></tr>
+        <tr><td>Build</td><td>AWS CodeBuild</td><td>Jenkins CI, bất kỳ CI server</td></tr>
+        <tr><td>Test</td><td>AWS CodeBuild</td><td>Jenkins CI</td></tr>
+        <tr><td>Deploy</td><td>AWS CodeDeploy, Elastic Beanstalk</td><td>EC2, On-premises, Lambda, ECS</td></tr>
+        <tr><td>Orchestrate</td><td colspan="2">AWS CodePipeline</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0712.jpg" alt="Trang 712" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 712</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS CodeCommit</div>
+      <ul>
+        <li>Version control: hiểu lịch sử thay đổi code theo thời gian (và rollback)</li>
+        <li>Dùng hệ thống version control như Git</li>
+        <li>Git repository thường được upload lên central online repository</li>
+        <li>Lợi ích:
+          <ul>
+            <li>Cộng tác với developer khác</li>
+            <li>Đảm bảo code được backup</li>
+            <li>Code hoàn toàn có thể xem và audit</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0713.jpg" alt="Trang 713" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 713</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS CodeCommit — Đặc điểm</div>
+      <ul>
+        <li>Git repositories tư nhân (private)</li>
+        <li>Không giới hạn kích thước repository (scale liền mạch)</li>
+        <li>Fully managed, highly available</li>
+        <li>Code chỉ nằm trong AWS Cloud account → tăng bảo mật và compliance</li>
+        <li>Bảo mật (mã hóa, kiểm soát truy cập...)</li>
+        <li>Tích hợp với Jenkins, AWS CodeBuild và các CI tools khác</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0714.jpg" alt="Trang 714" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 714</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CodeCommit – Bảo mật</div>
+      <ul>
+        <li><strong>Authentication:</strong>
+          <ul>
+            <li>SSH Keys: AWS Users cấu hình SSH keys trong IAM Console</li>
+            <li>HTTPS: AWS CLI Credential helper hoặc Git Credentials cho IAM user</li>
+          </ul>
+        </li>
+        <li><strong>Authorization:</strong> IAM policies quản lý quyền user/role đối với repository</li>
+        <li><strong>Encryption:</strong>
+          <ul>
+            <li>Repository tự động mã hóa at rest bằng AWS KMS</li>
+            <li>Mã hóa in transit (chỉ dùng HTTPS hoặc SSH)</li>
+          </ul>
+        </li>
+        <li><strong>Cross-account Access:</strong> KHÔNG chia sẻ SSH keys hay AWS credentials. Dùng IAM Role + AWS STS (AssumeRole API)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0715.jpg" alt="Trang 715" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 715</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CodeCommit vs. GitHub</div>
+      <table>
+        <tr><th></th><th>CodeCommit</th><th>GitHub</th></tr>
+        <tr><td>Code Review (Pull Requests)</td><td>Có</td><td>Có</td></tr>
+        <tr><td>Tích hợp CodeBuild</td><td>Có</td><td>Có</td></tr>
+        <tr><td>Authentication</td><td>SSH &amp; HTTPS</td><td>SSH &amp; HTTPS</td></tr>
+        <tr><td>Bảo mật</td><td>IAM Users &amp; Roles</td><td>GitHub Users</td></tr>
+        <tr><td>Hosting</td><td>Managed &amp; hosted by AWS</td><td>Hosted by GitHub (hoặc GitHub Enterprise self-hosted)</td></tr>
+        <tr><td>UI</td><td>Tối giản</td><td>Đầy đủ tính năng</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0716.jpg" alt="Trang 716" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 716</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS CodePipeline</div>
+      <ul>
+        <li>Visual Workflow để orchestrate CI/CD</li>
+        <li><strong>Source:</strong> CodeCommit, ECR, S3, Bitbucket, GitHub</li>
+        <li><strong>Build:</strong> CodeBuild, Jenkins, CloudBees, TeamCity</li>
+        <li><strong>Test:</strong> CodeBuild, AWS Device Farm, 3rd party tools</li>
+        <li><strong>Deploy:</strong> CodeDeploy, Elastic Beanstalk, CloudFormation, ECS, S3</li>
+        <li><strong>Invoke:</strong> Lambda, Step Functions</li>
+        <li>Gồm các stages: mỗi stage có sequential và/hoặc parallel actions</li>
+        <li>Ví dụ: Build → Test → Deploy → Load Testing → ...</li>
+        <li>Có thể yêu cầu manual approval ở bất kỳ stage nào</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0717.jpg" alt="Trang 717" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 717</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Technology Stack cho CI/CD (tổng quan)</div>
+      <p>CodePipeline orchestrate toàn bộ pipeline: từ Code (CodeCommit/GitHub) → Build (CodeBuild/Jenkins) → Test → Deploy (CodeDeploy/Beanstalk) → Provision (EC2/Lambda/ECS).</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0718.jpg" alt="Trang 718" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 718</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CodePipeline – Artifacts</div>
+      <ul>
+        <li>Mỗi pipeline stage có thể tạo ra artifacts</li>
+        <li>Artifacts được lưu trong S3 bucket và truyền đến stage tiếp theo</li>
+      </ul>
+      <div class="diagram-note">Developer → push code → CodeCommit (Source) → output artifacts → S3 Bucket → input artifacts → CodeBuild (Build) → output artifacts → S3 → input artifacts → CodeDeploy (Deploy)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0719.jpg" alt="Trang 719" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 719</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CodePipeline – Troubleshooting</div>
+      <ul>
+        <li>Với Pipeline/Action/Stage Execution State Changes: dùng <strong>CloudWatch Events (EventBridge)</strong>
+          <ul>
+            <li>Tạo events cho pipeline thất bại</li>
+            <li>Tạo events cho stage bị cancel</li>
+          </ul>
+        </li>
+        <li>Nếu CodePipeline fail một stage → pipeline dừng, xem thông tin trong console</li>
+        <li>Pipeline không thực hiện được action → kiểm tra IAM Service Role có đủ permissions</li>
+        <li>AWS CloudTrail dùng để audit AWS API calls</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0720.jpg" alt="Trang 720" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 720</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS CodeBuild</div>
+      <ul>
+        <li>Dịch vụ Continuous Integration (CI) fully managed</li>
+        <li>Continuous scaling (không cần quản lý hay provision server — không có build queue)</li>
+        <li>Compile source code, chạy tests, tạo software packages</li>
+        <li>Thay thế cho Jenkins và các build tools khác</li>
+        <li>Tính phí theo phút cho compute resources (thời gian build)</li>
+        <li>Dùng Docker bên dưới để đảm bảo build reproducible</li>
+        <li>Dùng prepackaged Docker images hoặc custom Docker image</li>
+        <li>Bảo mật: KMS (mã hóa build artifacts), IAM, VPC, CloudTrail</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0721.jpg" alt="Trang 721" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 721</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS CodeBuild — Tính năng</div>
+      <ul>
+        <li>Source: CodeCommit, S3, Bitbucket, GitHub</li>
+        <li>Build instructions: file <strong>buildspec.yml</strong> hoặc nhập trực tiếp trong Console</li>
+        <li>Output logs lưu vào S3 &amp; CloudWatch Logs</li>
+        <li>CloudWatch Metrics: theo dõi build statistics</li>
+        <li>EventBridge: phát hiện build thất bại và trigger notifications</li>
+        <li>CloudWatch Alarms: cảnh báo khi vượt ngưỡng failures</li>
+        <li>Build Projects có thể định nghĩa trong CodePipeline hoặc CodeBuild</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0722.jpg" alt="Trang 722" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 722</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CodeBuild – Môi trường hỗ trợ</div>
+      <ul>
+        <li>Java, Ruby, Python, Go</li>
+        <li>Node.js, Android, .NET Core, PHP</li>
+        <li>Docker — extend bất kỳ môi trường nào</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0723.jpg" alt="Trang 723" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 723</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CodeBuild – Cách hoạt động</div>
+      <div class="diagram-note">
+        CodeCommit (source code + buildspec.yml) → CodeBuild → CodeBuild Container (chạy instructions từ buildspec.yml, dùng Docker Image: prepackaged hoặc custom)<br>
+        → S3 Bucket (artifacts) + S3 Bucket Cache (optional, lưu reusable pieces) + CloudWatch Logs (store logs)
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0724.jpg" alt="Trang 724" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 724</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CodeBuild – buildspec.yml</div>
+      <ul>
+        <li>File <code>buildspec.yml</code> phải ở <strong>root</strong> của code</li>
+        <li><strong>env:</strong> định nghĩa environment variables (plaintext, SSM Parameter Store, Secrets Manager)</li>
+        <li><strong>phases:</strong> các commands cần chạy:
+          <ul>
+            <li><code>install</code>: install dependencies</li>
+            <li><code>pre_build</code>: commands cuối trước khi build</li>
+            <li><code>build</code>: các lệnh build thực sự</li>
+            <li><code>post_build</code>: hoàn thiện (ví dụ: zip output)</li>
+          </ul>
+        </li>
+        <li><strong>artifacts:</strong> upload lên S3 (mã hóa bằng KMS)</li>
+        <li><strong>cache:</strong> files cache lên S3 để tăng tốc build lần sau</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0725.jpg" alt="Trang 725" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 725</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS CodeDeploy</div>
+      <ul>
+        <li>Dịch vụ tự động hóa triển khai ứng dụng</li>
+        <li>Deploy lên: EC2 Instances, On-premises servers, Lambda functions, ECS Services</li>
+        <li>Tự động Rollback khi deploy thất bại hoặc CloudWatch Alarm được trigger</li>
+        <li>Kiểm soát deployment tăng dần (gradual deployment)</li>
+        <li>File <strong>appspec.yml</strong> định nghĩa cách deployment diễn ra</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0726.jpg" alt="Trang 726" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 726</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CodeDeploy – EC2/On-premises Platform</div>
+      <ul>
+        <li>Deploy lên EC2 Instances &amp; on-premises servers</li>
+        <li>In-place deployments hoặc blue/green deployments</li>
+        <li>Phải chạy <strong>CodeDeploy Agent</strong> trên target instances</li>
+        <li>Định nghĩa deployment speed:
+          <ul>
+            <li><strong>AllAtOnce:</strong> downtime nhiều nhất</li>
+            <li><strong>HalfAtATime:</strong> giảm capacity 50%</li>
+            <li><strong>OneAtATime:</strong> chậm nhất, ảnh hưởng availability ít nhất</li>
+            <li><strong>Custom:</strong> định nghĩa % tùy ý</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0727.jpg" alt="Trang 727" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 727</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CodeDeploy – In-Place Deployment</div>
+      <div class="diagram-note">
+        Half At A Time:<br>
+        1. Cập nhật nửa đầu instances từ v1 → v2<br>
+        2. Cập nhật nửa còn lại từ v1 → v2<br>
+        → Tất cả instances chạy v2
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0728.jpg" alt="Trang 728" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 728</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CodeDeploy – Blue/Green Deployment</div>
+      <div class="diagram-note">
+        1. ALB → Auto Scaling Group v1 (Blue)<br>
+        2. Tạo Auto Scaling Group v2 (Green) song song<br>
+        3. ALB chuyển traffic sang Green (v2)<br>
+        → Blue group (v1) có thể giữ lại hoặc terminate
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0729.jpg" alt="Trang 729" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 729</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CodeDeploy Agent</div>
+      <ul>
+        <li>CodeDeploy Agent phải chạy trên EC2 instances (điều kiện tiên quyết)</li>
+        <li>Có thể cài đặt và cập nhật tự động qua Systems Manager</li>
+        <li>EC2 Instances cần đủ quyền truy cập S3 để download deployment bundles</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0730.jpg" alt="Trang 730" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 730</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CodeDeploy – Lambda Platform</div>
+      <ul>
+        <li>Tự động hóa chuyển đổi traffic cho Lambda aliases</li>
+        <li>Tích hợp trong SAM framework</li>
+        <li><strong>Linear:</strong> tăng traffic mỗi N phút đến 100%
+          <ul>
+            <li>LambdaLinear10PercentEvery3Minutes</li>
+            <li>LambdaLinear10PercentEvery10Minutes</li>
+          </ul>
+        </li>
+        <li><strong>Canary:</strong> thử X% rồi 100%
+          <ul>
+            <li>LambdaCanary10Percent5Minutes</li>
+            <li>LambdaCanary10Percent30Minutes</li>
+          </ul>
+        </li>
+        <li><strong>AllAtOnce:</strong> chuyển ngay lập tức</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0731.jpg" alt="Trang 731" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 731</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CodeDeploy – ECS Platform</div>
+      <ul>
+        <li>Tự động hóa deploy ECS Task Definition mới</li>
+        <li>Chỉ hỗ trợ <strong>Blue/Green Deployments</strong></li>
+        <li><strong>Linear:</strong> ECSLinear10PercentEvery3Minutes, ECSLinear10PercentEvery10Minutes</li>
+        <li><strong>Canary:</strong> ECSCanary10Percent5Minutes, ECSCanary10Percent30Minutes</li>
+        <li><strong>AllAtOnce:</strong> chuyển ngay</li>
+        <li>Yêu cầu Application Load Balancer</li>
+      </ul>
+      <div class="diagram-note">ECS Cluster → Target Group Blue (v1, 100%-X%) + Target Group Green (v2, X%) → CodeDeploy điều chỉnh traffic</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0732.jpg" alt="Trang 732" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 732</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CodeDeploy – Deploy lên EC2</div>
+      <ul>
+        <li>Định nghĩa cách deploy bằng <strong>appspec.yml</strong> + Deployment Strategy</li>
+        <li>In-place update trên fleet EC2 instances</li>
+        <li>Dùng hooks để verify deployment sau mỗi deployment phase</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0733.jpg" alt="Trang 733" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 733</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CodeDeploy – Deploy lên ASG</div>
+      <ul>
+        <li><strong>In-place Deployment:</strong>
+          <ul>
+            <li>Cập nhật EC2 instances hiện có</li>
+            <li>EC2 instances mới từ ASG cũng được tự động deploy</li>
+          </ul>
+        </li>
+        <li><strong>Blue/Green Deployment:</strong>
+          <ul>
+            <li>Tạo Auto Scaling Group mới (copy settings)</li>
+            <li>Chọn thời gian giữ old EC2 instances</li>
+            <li>Phải dùng ELB</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0734.jpg" alt="Trang 734" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 734</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CodeDeploy – Redeploy &amp; Rollbacks</div>
+      <ul>
+        <li>Rollback = redeploy một revision đã deploy trước đó</li>
+        <li>Rollback có thể thực hiện:
+          <ul>
+            <li><strong>Tự động:</strong> khi deployment thất bại hoặc CloudWatch Alarm threshold được đáp ứng</li>
+            <li><strong>Thủ công</strong></li>
+            <li><strong>Vô hiệu hóa rollback:</strong> không thực hiện rollback cho deployment này</li>
+          </ul>
+        </li>
+        <li>Khi rollback: CodeDeploy redeploy last known good revision như một deployment mới (không khôi phục lại bản cũ trực tiếp)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0735.jpg" alt="Trang 735" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 735</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS CodeArtifact</div>
+      <ul>
+        <li>Software packages phụ thuộc vào nhau khi build (code dependencies)</li>
+        <li>Quản lý dependencies gọi là <strong>artifact management</strong></li>
+        <li>CodeArtifact: artifact management bảo mật, scalable, cost-effective</li>
+        <li>Hỗ trợ: Maven, Gradle, npm, yarn, twine, pip, NuGet</li>
+        <li>Developers và CodeBuild có thể lấy dependencies trực tiếp từ CodeArtifact</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0736.jpg" alt="Trang 736" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 736</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS CodeArtifact — Kiến trúc</div>
+      <div class="diagram-note">
+        Public Artifact Repositories (NuGet, npm, pip, Maven) → proxy → AWS CodeArtifact (Domain: Repository A + Repository B) → AWS CodeBuild / IT Leader (publish/approve packages)<br>
+        Hỗ trợ: Java, .NET, Python, JavaScript
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0737.jpg" alt="Trang 737" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 737</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CodeArtifact – EventBridge Integration</div>
+      <div class="diagram-note">
+        Event được tạo khi Package version được create, modify, hoặc delete<br>
+        CodeArtifact → EventBridge → Lambda Function / Step Functions / SNS / SQS / CodePipeline / CodeBuild / CodeCommit / CodeDeploy<br>
+        → Rebuild &amp; Redeploy ứng dụng với security fixes mới nhất
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0738.jpg" alt="Trang 738" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 738</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CodeArtifact – Resource Policy</div>
+      <ul>
+        <li>Dùng để cấp quyền cho tài khoản khác truy cập CodeArtifact</li>
+        <li>Một principal có thể đọc tất cả packages trong repository hoặc không package nào</li>
+      </ul>
+      <div class="diagram-note">Account A (CodeArtifact Repository) ← Repository Resource Policy → Account B IAM User (bob) có quyền đọc packages</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0739.jpg" alt="Trang 739" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 739</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon CodeGuru</div>
+      <ul>
+        <li>Dịch vụ ML-powered để review code tự động và đề xuất cải thiện hiệu suất</li>
+        <li>Hai chức năng:
+          <ul>
+            <li><strong>CodeGuru Reviewer:</strong> automated code reviews, static code analysis (trong development)</li>
+            <li><strong>CodeGuru Profiler:</strong> visibility/recommendations về application performance trong runtime (production)</li>
+          </ul>
+        </li>
+        <li>Quy trình: Coding → CodeGuru Reviewer (built-in code reviews, actionable recommendations) → Build &amp; Test → Deploy → Measure → CodeGuru Profiler (identify performance &amp; cost improvements, detect expensive lines of code)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0740.jpg" alt="Trang 740" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 740</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon CodeGuru Reviewer</div>
+      <ul>
+        <li>Phát hiện critical issues, security vulnerabilities, hard-to-find bugs</li>
+        <li>Ví dụ: coding best practices, resource leaks, security detection, input validation</li>
+        <li>Dùng Machine Learning và automated reasoning</li>
+        <li>Học từ hàng triệu code reviews trên hàng nghìn open-source &amp; Amazon repositories</li>
+        <li>Hỗ trợ Java và Python</li>
+        <li>Tích hợp với GitHub, Bitbucket, và AWS CodeCommit</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0741.jpg" alt="Trang 741" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 741</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon CodeGuru Profiler</div>
+      <ul>
+        <li>Hiểu runtime behavior của ứng dụng</li>
+        <li>Ví dụ: xác định ứng dụng đang tiêu thụ quá nhiều CPU cho một logging routine</li>
+        <li>Tính năng:
+          <ul>
+            <li>Xác định và loại bỏ code inefficiencies</li>
+            <li>Cải thiện performance ứng dụng (giảm CPU utilization)</li>
+            <li>Giảm compute costs</li>
+            <li>Heap summary (xác định objects nào đang dùng nhiều memory)</li>
+            <li>Anomaly Detection</li>
+          </ul>
+        </li>
+        <li>Hỗ trợ ứng dụng chạy trên AWS hoặc on-premises</li>
+        <li>Overhead tối thiểu trên ứng dụng</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0742.jpg" alt="Trang 742" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 742</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon CodeGuru – Agent Configuration</div>
+      <ul>
+        <li><strong>MaxStackDepth:</strong> độ sâu tối đa của stack trong profiler (ví dụ: A→B→C→D = depth 4; MaxStackDepth=2 → chỉ đánh giá A và B)</li>
+        <li><strong>MemoryUsageLimitPercent:</strong> % memory dùng bởi profiler</li>
+        <li><strong>MinimumTimeForReportingInMilliseconds:</strong> thời gian tối thiểu giữa các lần gửi report</li>
+        <li><strong>ReportingIntervalInMilliseconds:</strong> interval gửi profiles</li>
+        <li><strong>SamplingIntervalInMilliseconds:</strong> interval sampling — giảm để tăng sampling rate</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div><!-- end slide-container -->

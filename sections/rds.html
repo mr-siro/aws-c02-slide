@@ -1,0 +1,550 @@
+<!-- ===== SECTION: RDS, AURORA, ELASTICACHE ===== -->
+<div id="rds" class="section-header">
+  <h2>RDS, Aurora &amp; ElastiCache</h2>
+  <span class="badge">Trang 138 – 164</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0138.jpg" alt="Trang 138" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 138</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">RDS, Aurora &amp; ElastiCache</div>
+      <p>Phần này giới thiệu các dịch vụ cơ sở dữ liệu quan hệ có quản lý của AWS: <strong>Amazon RDS</strong>, <strong>Amazon Aurora</strong> và dịch vụ cache trong bộ nhớ <strong>Amazon ElastiCache</strong>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0139.jpg" alt="Trang 139" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 139</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon RDS – Tổng quan</div>
+      <ul>
+        <li><strong>RDS</strong> = Relational Database Service — dịch vụ cơ sở dữ liệu có quản lý, dùng SQL</li>
+        <li>Hỗ trợ các database engine: Postgres, MySQL, MariaDB, Oracle, Microsoft SQL Server, IBM DB2</li>
+        <li><strong>Aurora</strong> — database độc quyền của AWS, cũng nằm trong RDS</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0140.jpg" alt="Trang 140" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 140</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lợi ích của RDS so với tự triển khai DB trên EC2</div>
+      <p>RDS là <strong>managed service</strong>:</p>
+      <ul>
+        <li>Tự động provision, vá OS</li>
+        <li>Backup liên tục + khôi phục theo thời điểm bất kỳ (<strong>Point in Time Restore</strong>)</li>
+        <li>Dashboard monitoring</li>
+        <li><strong>Read Replicas</strong> để cải thiện hiệu suất đọc</li>
+        <li><strong>Multi-AZ</strong> cho Disaster Recovery</li>
+        <li>Maintenance window cho upgrades</li>
+        <li>Scaling dọc và ngang</li>
+        <li>Storage backed bởi EBS</li>
+      </ul>
+      <div class="warn">Không thể SSH vào RDS instance</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0141.jpg" alt="Trang 141" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 141</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">RDS – Storage Auto Scaling</div>
+      <ul>
+        <li>Tự động tăng storage của RDS DB instance theo nhu cầu</li>
+        <li>Khi RDS phát hiện sắp hết dung lượng → tự động scale</li>
+        <li>Bạn cần đặt <strong>Maximum Storage Threshold</strong> (giới hạn tối đa)</li>
+        <li>Tự động mở rộng khi:
+          <ul>
+            <li>Free storage &lt; 10% dung lượng đã cấp phát</li>
+            <li>Tình trạng storage thấp kéo dài ít nhất 5 phút</li>
+            <li>Đã qua 6 giờ kể từ lần sửa đổi trước</li>
+          </ul>
+        </li>
+        <li>Phù hợp cho ứng dụng có workload khó dự đoán</li>
+        <li>Hỗ trợ tất cả RDS engine</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0142.jpg" alt="Trang 142" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 142</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">RDS Read Replicas – Mở rộng khả năng đọc</div>
+      <ul>
+        <li>Tối đa <strong>15 Read Replicas</strong></li>
+        <li>Có thể trong cùng AZ, Cross-AZ hoặc Cross-Region</li>
+        <li>Replication là <strong>ASYNC</strong> → dữ liệu đọc là <em>eventually consistent</em></li>
+        <li>Replica có thể được <strong>promote</strong> thành DB độc lập</li>
+        <li>Ứng dụng phải cập nhật <strong>connection string</strong> để dùng Read Replica</li>
+      </ul>
+      <div class="diagram-note">Application viết vào Master DB → ASYNC replication → 2 Read Replicas chuyên phục vụ đọc</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0143.jpg" alt="Trang 143" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 143</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">RDS Read Replicas – Use Case</div>
+      <ul>
+        <li>DB production đang xử lý tải bình thường</li>
+        <li>Muốn chạy thêm ứng dụng reporting/analytics mà không ảnh hưởng production</li>
+        <li>Tạo Read Replica để chạy workload mới trên đó</li>
+        <li>Read Replicas chỉ dùng cho lệnh <strong>SELECT</strong> (đọc), không dùng cho INSERT, UPDATE, DELETE</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0144.jpg" alt="Trang 144" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 144</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">RDS Read Replicas – Chi phí Network</div>
+      <ul>
+        <li>Trong AWS, data chuyển qua AZ khác nhau thường tốn phí</li>
+        <li><strong>Read Replica trong cùng Region</strong> (khác AZ): <span class="tag green">Miễn phí</span></li>
+        <li><strong>Read Replica Cross-Region</strong>: <span class="tag red">Tốn phí ($$$)</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0145.jpg" alt="Trang 145" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 145</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">RDS Multi-AZ (Disaster Recovery)</div>
+      <ul>
+        <li>Replication <strong>SYNC</strong> sang một Standby DB ở AZ khác</li>
+        <li>Một DNS name duy nhất — tự động failover sang standby</li>
+        <li>Tăng tính sẵn sàng</li>
+        <li>Failover khi: mất AZ, mất mạng, lỗi instance hoặc storage</li>
+        <li>Không cần can thiệp thủ công vào ứng dụng</li>
+        <li>Multi-AZ <strong>không dùng để scale</strong> (Standby không phục vụ đọc)</li>
+      </ul>
+      <div class="note">Read Replicas cũng có thể được cấu hình Multi-AZ cho mục đích DR</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0146.jpg" alt="Trang 146" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 146</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">RDS – Từ Single-AZ sang Multi-AZ</div>
+      <ul>
+        <li>Thao tác <strong>không downtime</strong> (không cần dừng DB)</li>
+        <li>Chỉ cần click "Modify" cho database</li>
+        <li>Quy trình bên trong:
+          <ol style="padding-left:16px">
+            <li>Tạo snapshot của DB hiện tại</li>
+            <li>Restore snapshot thành DB mới tại AZ khác</li>
+            <li>Thiết lập SYNC replication giữa hai DB</li>
+          </ol>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0147.jpg" alt="Trang 147" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 147</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon Aurora</div>
+      <ul>
+        <li>Công nghệ độc quyền của AWS (không open source)</li>
+        <li>Tương thích với PostgreSQL và MySQL — driver hiện có dùng được ngay</li>
+        <li>"AWS cloud optimized": nhanh hơn MySQL trên RDS <strong>5 lần</strong>, Postgres <strong>3 lần</strong></li>
+        <li>Storage tự động tăng theo bội số 10GB, tối đa <strong>256TB</strong></li>
+        <li>Tối đa <strong>15 Replicas</strong>, replication nhanh hơn MySQL (độ trễ &lt;10ms)</li>
+        <li>Failover tức thì — HA native</li>
+        <li>Chi phí cao hơn RDS 20% nhưng hiệu quả hơn</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0148.jpg" alt="Trang 148" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 148</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Aurora – High Availability &amp; Read Scaling</div>
+      <ul>
+        <li><strong>6 bản sao</strong> dữ liệu trên 3 AZ — 4/6 cần cho ghi, 3/6 cần cho đọc</li>
+        <li>Self-healing qua peer-to-peer replication</li>
+        <li>Storage được phân tán trên hàng trăm volume</li>
+        <li>Một Aurora Instance làm <strong>master</strong> (ghi)</li>
+        <li>Automated failover cho master trong vòng &lt;30 giây</li>
+        <li>Master + tối đa 15 Aurora Read Replicas phục vụ đọc</li>
+        <li>Hỗ trợ Cross-Region Replication</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0149.jpg" alt="Trang 149" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 149</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Aurora DB Cluster</div>
+      <ul>
+        <li><strong>Writer Endpoint:</strong> trỏ đến master — luôn ổn định kể cả khi failover</li>
+        <li><strong>Reader Endpoint:</strong> load balancing tự động cho tất cả Read Replicas</li>
+        <li>Shared Storage Volume tự động mở rộng từ 10GB đến 128TB</li>
+      </ul>
+      <div class="diagram-note">Client → Writer Endpoint → Master (W) · Client → Reader Endpoint (load balanced) → Read Replicas (R)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0150.jpg" alt="Trang 150" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 150</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Các tính năng của Aurora</div>
+      <ul>
+        <li>Automatic fail-over</li>
+        <li>Backup và Recovery</li>
+        <li>Isolation và Security</li>
+        <li>Tuân thủ tiêu chuẩn ngành (Industry compliance)</li>
+        <li>Push-button scaling</li>
+        <li>Automated Patching không downtime</li>
+        <li>Advanced Monitoring</li>
+        <li>Routine Maintenance</li>
+        <li><strong>Backtrack:</strong> khôi phục dữ liệu về bất kỳ thời điểm nào mà <strong>không cần dùng backup</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0151.jpg" alt="Trang 151" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 151</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">RDS &amp; Aurora – Bảo mật</div>
+      <ul>
+        <li><strong>At-rest encryption:</strong> dùng AWS KMS — phải cấu hình lúc khởi tạo. Nếu master không mã hóa thì Read Replica cũng không thể mã hóa. Để mã hóa DB chưa mã hóa: snapshot → restore as encrypted.</li>
+        <li><strong>In-flight encryption:</strong> TLS sẵn sàng mặc định, dùng AWS TLS root certificates phía client</li>
+        <li><strong>IAM Authentication:</strong> dùng IAM roles thay vì username/password</li>
+        <li><strong>Security Groups:</strong> kiểm soát network access</li>
+        <li>Không SSH ngoại trừ RDS Custom</li>
+        <li>Audit Logs có thể gửi đến CloudWatch Logs để lưu trữ lâu dài</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0152.jpg" alt="Trang 152" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 152</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon RDS Proxy</div>
+      <ul>
+        <li>Database proxy fully managed cho RDS</li>
+        <li>Cho phép ứng dụng <strong>pool và chia sẻ kết nối DB</strong></li>
+        <li>Giảm stress cho DB (CPU, RAM), giảm số kết nối mở và timeout</li>
+        <li>Serverless, autoscaling, highly available (Multi-AZ)</li>
+        <li>Giảm thời gian failover RDS &amp; Aurora <strong>lên đến 66%</strong></li>
+        <li>Hỗ trợ RDS (MySQL, PostgreSQL, MariaDB, MS SQL) và Aurora (MySQL, PostgreSQL)</li>
+        <li>Hầu hết ứng dụng không cần thay đổi code</li>
+        <li>Bắt buộc IAM Authentication, credentials lưu trong <strong>AWS Secrets Manager</strong></li>
+        <li>RDS Proxy <strong>không public</strong> — chỉ truy cập từ VPC</li>
+      </ul>
+      <div class="tip">Đặc biệt hữu ích với Lambda Functions — tránh connection exhaustion</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0153.jpg" alt="Trang 153" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 153</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon ElastiCache – Tổng quan</div>
+      <ul>
+        <li>Giống như RDS là managed DB quan hệ, ElastiCache là <strong>managed Redis hoặc Memcached</strong></li>
+        <li>Cache là <strong>in-memory database</strong> với hiệu suất rất cao, độ trễ thấp</li>
+        <li>Giảm tải cho DB với read-intensive workload</li>
+        <li>Giúp ứng dụng <strong>stateless</strong></li>
+        <li>AWS lo toàn bộ: OS patching, optimization, setup, monitoring, backup...</li>
+      </ul>
+      <div class="warn">Dùng ElastiCache đòi hỏi <strong>thay đổi code ứng dụng</strong> đáng kể</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0154.jpg" alt="Trang 154" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 154</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ElastiCache – DB Cache Architecture</div>
+      <ul>
+        <li>App query ElastiCache trước → nếu có (<strong>cache hit</strong>) thì trả về ngay</li>
+        <li>Nếu không có (<strong>cache miss</strong>) → đọc từ RDS → lưu vào ElastiCache</li>
+        <li>Giảm tải cho RDS</li>
+        <li>Cache phải có <strong>invalidation strategy</strong> để đảm bảo dữ liệu cập nhật</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0155.jpg" alt="Trang 155" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 155</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ElastiCache – User Session Store</div>
+      <ol style="padding-left:18px">
+        <li style="margin-bottom:6px">User đăng nhập vào ứng dụng</li>
+        <li style="margin-bottom:6px">App ghi session data vào ElastiCache</li>
+        <li style="margin-bottom:6px">User gửi request đến instance khác của ứng dụng</li>
+        <li style="margin-bottom:6px">Instance mới lấy session từ ElastiCache → user vẫn đang đăng nhập</li>
+      </ol>
+      <div class="tip">Giúp ứng dụng <strong>stateless</strong> — mọi instance đều có thể phục vụ user</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0156.jpg" alt="Trang 156" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 156</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ElastiCache – Redis vs Memcached</div>
+      <h3>Redis</h3>
+      <ul>
+        <li>Multi-AZ với Auto-Failover</li>
+        <li>Read Replicas để scale đọc và HA</li>
+        <li>Bền vững dữ liệu (AOF persistence)</li>
+        <li>Backup và restore</li>
+        <li>Hỗ trợ Sets và Sorted Sets</li>
+      </ul>
+      <h3>Memcached</h3>
+      <ul>
+        <li>Multi-node cho data partitioning (sharding)</li>
+        <li>Không có HA (không replication)</li>
+        <li>Không persistent</li>
+        <li>Kiến trúc multi-threaded</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0157.jpg" alt="Trang 157" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 157</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cân nhắc khi triển khai Cache</div>
+      <ul>
+        <li><strong>Cache data có an toàn không?</strong> Dữ liệu có thể lỗi thời, eventual consistency</li>
+        <li><strong>Cache có hiệu quả cho dữ liệu này không?</strong>
+          <ul>
+            <li>Tốt: dữ liệu thay đổi chậm, ít key được truy cập thường xuyên</li>
+            <li>Không tốt: dữ liệu thay đổi nhanh, toàn bộ key space đều cần</li>
+          </ul>
+        </li>
+        <li><strong>Cấu trúc dữ liệu có phù hợp để cache không?</strong> key-value, kết quả aggregation</li>
+        <li>Chọn <strong>design pattern</strong> phù hợp nhất</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0158.jpg" alt="Trang 158" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 158</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lazy Loading / Cache-Aside / Lazy Population</div>
+      <h3>Ưu điểm:</h3>
+      <ul>
+        <li>Chỉ cache dữ liệu được request (cache không bị đầy bởi dữ liệu không dùng)</li>
+        <li>Lỗi node không nghiêm trọng (chỉ tăng latency để warm cache lại)</li>
+      </ul>
+      <h3>Nhược điểm:</h3>
+      <ul>
+        <li>Cache miss gây ra 3 round trip → delay đáng chú ý</li>
+        <li><strong>Stale data:</strong> DB được cập nhật nhưng cache vẫn chứa dữ liệu cũ</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0159.jpg" alt="Trang 159" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 159</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lazy Loading – Python Pseudocode</div>
+      <div class="diagram-note">Xem hình ảnh slide gốc để thấy ví dụ code minh họa pattern Lazy Loading trong Python</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0160.jpg" alt="Trang 160" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 160</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Write-Through – Ghi vào Cache khi DB được cập nhật</div>
+      <h3>Ưu điểm:</h3>
+      <ul>
+        <li>Dữ liệu trong cache không bao giờ lỗi thời, đọc nhanh</li>
+        <li>Write penalty (mỗi lần ghi cần 2 lần gọi) thay vì Read penalty</li>
+      </ul>
+      <h3>Nhược điểm:</h3>
+      <ul>
+        <li>Dữ liệu bị thiếu cho đến khi được thêm/cập nhật vào DB → kết hợp Lazy Loading</li>
+        <li>Cache churn — nhiều dữ liệu không bao giờ được đọc</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0161.jpg" alt="Trang 161" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 161</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Write-Through – Python Pseudocode</div>
+      <div class="diagram-note">Xem hình ảnh slide gốc để thấy ví dụ code minh họa pattern Write-Through trong Python</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0162.jpg" alt="Trang 162" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 162</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cache Evictions và Time-to-Live (TTL)</div>
+      <p>Cache eviction xảy ra theo 3 cách:</p>
+      <ul>
+        <li>Xóa item trực tiếp</li>
+        <li>Item bị evict khi memory đầy và không được dùng gần đây (<strong>LRU</strong> – Least Recently Used)</li>
+        <li>Item hết <strong>TTL</strong> (Time-to-Live)</li>
+      </ul>
+      <div class="note">TTL hữu ích cho: leaderboard, comments, activity streams. Phạm vi từ vài giây đến vài ngày. Nếu quá nhiều eviction do memory → scale up hoặc scale out.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0163.jpg" alt="Trang 163" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 163</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Lời khuyên cuối cùng về Cache</div>
+      <ul>
+        <li><strong>Lazy Loading</strong> dễ triển khai, phù hợp cho nhiều tình huống (đặc biệt phía đọc)</li>
+        <li><strong>Write-Through</strong> thường kết hợp với Lazy Loading cho các query/workload cụ thể</li>
+        <li>Đặt <strong>TTL</strong> thường là ý hay (trừ khi dùng Write-Through)</li>
+        <li>Chỉ cache dữ liệu có ý nghĩa (user profiles, blogs...)</li>
+      </ul>
+      <div class="tip"><em>"Chỉ có hai vấn đề khó trong khoa học máy tính: cache invalidation và đặt tên."</em></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0164.jpg" alt="Trang 164" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 164</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon MemoryDB for Redis</div>
+      <ul>
+        <li>Dịch vụ <strong>in-memory database</strong> tương thích Redis, bền vững</li>
+        <li>Hiệu suất cực cao: hơn <strong>160 triệu request/giây</strong></li>
+        <li>Lưu trữ dữ liệu in-memory với <strong>Multi-AZ Transactional Log</strong> (bền vững)</li>
+        <li>Scale từ hàng chục GB đến hàng trăm TB</li>
+        <li>Use case: web/mobile apps, gaming online, media streaming...</li>
+      </ul>
+      <div class="note"><strong>Khác ElastiCache Redis:</strong> MemoryDB là database hoàn chỉnh với tính bền vững, còn ElastiCache Redis chủ yếu là cache</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end RDS slide-container -->

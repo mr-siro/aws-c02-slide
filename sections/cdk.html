@@ -1,0 +1,268 @@
+<!-- ===== SECTION: AWS CDK ===== -->
+<div id="cdk" class="section-header">
+  <h2>AWS Cloud Development Kit (CDK)</h2>
+  <span class="badge">Trang 755 – 767</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0755.jpg" alt="Trang 755" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 755</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Cloud Development Kit (CDK)</div>
+      <p>Định nghĩa cloud infrastructure bằng ngôn ngữ lập trình quen thuộc.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0756.jpg" alt="Trang 756" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 756</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS CDK — Tổng quan</div>
+      <ul>
+        <li>Định nghĩa cloud infrastructure bằng ngôn ngữ quen thuộc: <strong>JavaScript/TypeScript, Python, Java, .NET</strong></li>
+        <li>Chứa các high-level components gọi là <strong>Constructs</strong></li>
+        <li>Code được "biên dịch" thành CloudFormation template (JSON/YAML)</li>
+        <li>Có thể deploy cả infrastructure lẫn application runtime code cùng lúc</li>
+        <li>Phù hợp cho: Lambda functions, Docker containers trong ECS/EKS</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0757.jpg" alt="Trang 757" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 757</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CDK — Sơ đồ hoạt động</div>
+      <div class="diagram-note">
+        CDK Application Constructs (viết bằng Programming Languages: TypeScript/Python/Java/.NET)<br>
+        → <code>cdk synth</code> (CDK CLI)<br>
+        → CloudFormation Template<br>
+        → CloudFormation deploy infrastructure
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0758.jpg" alt="Trang 758" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 758</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CDK vs SAM</div>
+      <table>
+        <tr><th></th><th>SAM</th><th>CDK</th></tr>
+        <tr><td>Tập trung vào</td><td>Serverless</td><td>Tất cả AWS services</td></tr>
+        <tr><td>Cách viết</td><td>Declarative (JSON/YAML)</td><td>Programming language (JS/TS/Python/Java/.NET)</td></tr>
+        <tr><td>Bắt đầu nhanh với Lambda</td><td>Có</td><td>Có</td></tr>
+        <tr><td>Nền tảng</td><td>CloudFormation</td><td>CloudFormation</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0759.jpg" alt="Trang 759" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 759</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CDK + SAM</div>
+      <ul>
+        <li>Dùng SAM CLI để test CDK apps locally</li>
+        <li>Phải chạy <code>cdk synth</code> trước</li>
+      </ul>
+      <div class="diagram-note">
+        CDK Application (MyCDKApp) → Lambda function (myFunction)<br>
+        → <code>cdk synth</code> → CloudFormation Template (MyCDKStack.template.json)<br>
+        → SAM CLI: <code>sam local invoke –t MyCDKStack.template.json myFunction</code>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0760.jpg" alt="Trang 760" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 760</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CDK Hands-On — Ví dụ</div>
+      <div class="diagram-note">
+        Client → upload image → S3 Bucket → trigger → AWS Lambda → Amazon Rekognition (analyze image) → save results → Amazon DynamoDB → results → Client
+      </div>
+      <p>Minh họa CDK xây dựng pipeline xử lý ảnh serverless với S3, Lambda, Rekognition và DynamoDB.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0761.jpg" alt="Trang 761" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 761</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CDK Constructs</div>
+      <ul>
+        <li>CDK Construct là component đóng gói mọi thứ CDK cần để tạo CloudFormation stack cuối</li>
+        <li>Có thể đại diện cho một AWS resource (ví dụ: S3 bucket) hoặc nhiều resources liên quan</li>
+        <li><strong>AWS Construct Library:</strong> bộ sưu tập Constructs có sẵn trong CDK cho mọi AWS resource</li>
+        <li>Có 3 cấp độ: <strong>L1, L2, L3</strong></li>
+        <li><strong>Construct Hub:</strong> Constructs từ AWS, 3rd parties, và cộng đồng CDK open-source</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0762.jpg" alt="Trang 762" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 762</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CDK Constructs – Layer 1 (L1)</div>
+      <ul>
+        <li>Còn gọi là <strong>CFN Resources</strong> — đại diện trực tiếp cho tất cả resources trong CloudFormation</li>
+        <li>Constructs được generate định kỳ từ CloudFormation Resource Specification</li>
+        <li>Tên Construct bắt đầu bằng <strong>Cfn</strong> (ví dụ: <code>CfnBucket</code>)</li>
+        <li>Phải cấu hình tường minh tất cả resource properties</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0763.jpg" alt="Trang 763" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 763</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CDK Constructs – Layer 2 (L2)</div>
+      <ul>
+        <li>Đại diện cho AWS resources ở mức cao hơn (intent-based API)</li>
+        <li>Chức năng tương tự L1 nhưng có convenient defaults và boilerplate</li>
+        <li>Không cần biết chi tiết về tất cả resource properties</li>
+        <li>Cung cấp methods giúp làm việc với resource dễ hơn (ví dụ: <code>bucket.addLifeCycleRule()</code>)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0764.jpg" alt="Trang 764" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 764</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CDK Constructs – Layer 3 (L3)</div>
+      <ul>
+        <li>Còn gọi là <strong>Patterns</strong> — đại diện cho nhiều resources liên quan</li>
+        <li>Giúp hoàn thành các tác vụ phổ biến trên AWS</li>
+        <li>Ví dụ:
+          <ul>
+            <li><code>aws-apigateway.LambdaRestApi</code>: API Gateway backed by Lambda</li>
+            <li><code>aws-ecs-patterns.ApplicationLoadBalancerFargateService</code>: Fargate cluster + ALB</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0765.jpg" alt="Trang 765" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 765</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CDK – Các lệnh quan trọng</div>
+      <table>
+        <tr><th>Lệnh</th><th>Mô tả</th></tr>
+        <tr><td><code>npm install -g aws-cdk-lib</code></td><td>Cài đặt CDK CLI và libraries</td></tr>
+        <tr><td><code>cdk init app</code></td><td>Tạo CDK project mới từ template</td></tr>
+        <tr><td><code>cdk synth</code></td><td>Synthesize và in ra CloudFormation template</td></tr>
+        <tr><td><code>cdk bootstrap</code></td><td>Deploy CDK Toolkit staging Stack</td></tr>
+        <tr><td><code>cdk deploy</code></td><td>Deploy Stack(s)</td></tr>
+        <tr><td><code>cdk diff</code></td><td>Xem sự khác biệt giữa local CDK và deployed Stack</td></tr>
+        <tr><td><code>cdk destroy</code></td><td>Xóa Stack(s)</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0766.jpg" alt="Trang 766" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 766</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CDK – Bootstrapping</div>
+      <ul>
+        <li>Quá trình provision resources cho CDK trước khi deploy CDK apps vào AWS environment</li>
+        <li>AWS Environment = account &amp; region</li>
+        <li>CloudFormation Stack <code>CDKToolkit</code> được tạo ra, chứa:
+          <ul>
+            <li>S3 Bucket: lưu trữ files</li>
+            <li>IAM Roles: cấp quyền thực hiện deployments</li>
+          </ul>
+        </li>
+        <li>Chạy lệnh sau cho mỗi environment mới:
+          <code>cdk bootstrap aws://&lt;aws_account&gt;/&lt;aws_region&gt;</code>
+        </li>
+        <li>Nếu không bootstrap → lỗi "Policy contains a statement with one or more invalid principal"</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0767.jpg" alt="Trang 767" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 767</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CDK – Testing</div>
+      <ul>
+        <li>Dùng CDK Assertions Module kết hợp với Jest (JavaScript) hoặc Pytest (Python)</li>
+        <li>Verify: specific resources, rules, conditions, parameters...</li>
+        <li>Hai loại test:
+          <ul>
+            <li><strong>Fine-grained Assertions (phổ biến):</strong> test các khía cạnh cụ thể của CloudFormation template (ví dụ: resource có property này với giá trị này)</li>
+            <li><strong>Snapshot Tests:</strong> so sánh CloudFormation template được synthesize với baseline template đã lưu</li>
+          </ul>
+        </li>
+        <li>Import template:
+          <ul>
+            <li><code>Template.fromStack(MyStack)</code>: stack được build trong CDK</li>
+            <li><code>Template.fromString(mystring)</code>: stack được build ngoài CDK</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div><!-- end slide-container -->

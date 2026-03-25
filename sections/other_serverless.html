@@ -1,0 +1,416 @@
+<!-- ===== SECTION: Other Serverless ===== -->
+<div id="other_serverless" class="section-header">
+  <h2>Other Serverless — Step Functions, AppSync, Amplify</h2>
+  <span class="badge">Trang 792 – 814</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0792.jpg" alt="Trang 792" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 792</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Other Serverless</div>
+      <p>Tổng quan các dịch vụ serverless khác trong AWS.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0793.jpg" alt="Trang 793" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 793</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Step Functions</div>
+      <ul>
+        <li>Mô hình hóa workflow dưới dạng <strong>state machines</strong> (mỗi workflow một state machine)</li>
+        <li>Ứng dụng: xử lý đơn hàng, xử lý dữ liệu, ứng dụng web, bất kỳ workflow nào</li>
+        <li>Viết bằng <strong>JSON</strong></li>
+        <li>Có thể trực quan hóa workflow và theo dõi lịch sử thực thi</li>
+        <li>Khởi động workflow bằng: SDK call, API Gateway, EventBridge (CloudWatch Event)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0794.jpg" alt="Trang 794" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 794</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Step Functions — Task States</div>
+      <ul>
+        <li>Thực thi công việc trong state machine</li>
+        <li>Gọi một AWS service:
+          <ul>
+            <li>Lambda function, AWS Batch job, ECS task (chờ hoàn thành)</li>
+            <li>Insert vào DynamoDB, publish lên SNS/SQS</li>
+            <li>Khởi động Step Function workflow khác</li>
+          </ul>
+        </li>
+        <li>Chạy một Activity:
+          <ul>
+            <li>EC2, Amazon ECS, on-premises</li>
+            <li>Activity Worker <em>poll</em> Step Functions để nhận việc</li>
+            <li>Activity Worker gửi kết quả trở lại Step Functions</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0795.jpg" alt="Trang 795" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 795</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Ví dụ — Invoke Lambda Function</div>
+      <p>Minh họa cấu hình Task State để gọi Lambda function trong Step Functions state machine.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0796.jpg" alt="Trang 796" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 796</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Step Functions — Các loại State</div>
+      <ul>
+        <li><strong>Choice State:</strong> kiểm tra điều kiện để chuyển sang nhánh tương ứng (hoặc nhánh mặc định)</li>
+        <li><strong>Fail / Succeed State:</strong> dừng thực thi với trạng thái thất bại hoặc thành công</li>
+        <li><strong>Pass State:</strong> chuyển input sang output hoặc inject dữ liệu cố định, không thực hiện công việc</li>
+        <li><strong>Wait State:</strong> tạm dừng trong một khoảng thời gian hoặc đến ngày/giờ cụ thể</li>
+        <li><strong>Map State:</strong> lặp các bước một cách động</li>
+        <li><strong>Parallel State:</strong> chạy song song nhiều nhánh thực thi</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0797.jpg" alt="Trang 797" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 797</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Visual Workflow trong Step Functions</div>
+      <p>Giao diện trực quan hóa workflow của Step Functions cho phép theo dõi từng bước thực thi và lịch sử chạy.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0798.jpg" alt="Trang 798" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 798</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Xử lý lỗi trong Step Functions</div>
+      <ul>
+        <li>Mọi state đều có thể gặp lỗi runtime: lỗi định nghĩa state machine, lỗi task, lỗi transient (mạng)</li>
+        <li>Dùng <strong>Retry</strong> (thử lại state bị lỗi) và <strong>Catch</strong> (chuyển sang nhánh xử lý lỗi) trong State Machine thay vì trong Application Code</li>
+        <li>Các mã lỗi định sẵn:
+          <ul>
+            <li><code>States.ALL</code>: khớp mọi tên lỗi</li>
+            <li><code>States.Timeout</code>: task chạy quá TimeoutSeconds hoặc không nhận heartbeat</li>
+            <li><code>States.TaskFailed</code>: lỗi thực thi</li>
+            <li><code>States.Permissions</code>: không đủ quyền thực thi</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0799.jpg" alt="Trang 799" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 799</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Step Functions — Retry (Task hoặc Parallel State)</div>
+      <ul>
+        <li>Đánh giá từ trên xuống dưới</li>
+        <li><strong>ErrorEquals:</strong> khớp loại lỗi cụ thể</li>
+        <li><strong>IntervalSeconds:</strong> delay ban đầu trước khi retry</li>
+        <li><strong>BackoffRate:</strong> nhân delay sau mỗi lần retry</li>
+        <li><strong>MaxAttempts:</strong> mặc định là 3, đặt 0 để không retry</li>
+        <li>Khi đạt MaxAttempts → Catch được kích hoạt</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0800.jpg" alt="Trang 800" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 800</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Step Functions — Catch (Task hoặc Parallel State)</div>
+      <ul>
+        <li>Đánh giá từ trên xuống dưới</li>
+        <li><strong>ErrorEquals:</strong> khớp loại lỗi cụ thể</li>
+        <li><strong>Next:</strong> State sẽ chuyển đến</li>
+        <li><strong>ResultPath:</strong> đường dẫn xác định input nào được gửi đến state trong trường Next</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0801.jpg" alt="Trang 801" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 801</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Step Functions — ResultPath</div>
+      <p>ResultPath cho phép đưa thông tin lỗi vào trong input, giúp state tiếp theo có đầy đủ context để xử lý. Minh họa sự khác biệt giữa input gốc, output có lỗi, và cách dùng ResultPath.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0802.jpg" alt="Trang 802" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 802</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Step Functions — Wait for Task Token</div>
+      <ul>
+        <li>Cho phép tạm dừng Step Functions trong một Task cho đến khi Task Token được trả về</li>
+        <li>Task có thể chờ: AWS services khác, phê duyệt từ người dùng, tích hợp bên thứ ba, hệ thống legacy</li>
+        <li>Thêm <code>.waitForTaskToken</code> vào trường Resource để báo Step Functions chờ Task Token</li>
+        <li>Task sẽ tạm dừng cho đến khi nhận được Task Token qua API <code>SendTaskSuccess</code> hoặc <code>SendTaskFailure</code></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0803.jpg" alt="Trang 803" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 803</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Step Functions — Wait for Task Token (Sơ đồ)</div>
+      <div class="diagram-note">
+        Step Functions Workflow → gọi SQS với Task Token → SQS Queue → Lambda/ECS/3rd Party poll messages → xử lý → SendTaskSuccess API → Step Functions tiếp tục
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0804.jpg" alt="Trang 804" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 804</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Step Functions — Activity Tasks</div>
+      <ul>
+        <li>Cho phép Task được thực hiện bởi <strong>Activity Worker</strong></li>
+        <li>Activity Worker có thể chạy trên EC2, Lambda, mobile device...</li>
+        <li>Activity Worker poll Task bằng <strong>GetActivityTask API</strong></li>
+        <li>Sau khi hoàn thành, gửi kết quả qua <code>SendTaskSuccess</code> hoặc <code>SendTaskFailure</code></li>
+        <li>Để giữ Task active: cấu hình <strong>TimeoutSeconds</strong> và định kỳ gửi heartbeat bằng <code>SendTaskHeartBeat</code></li>
+        <li>Với TimeoutSeconds dài và heartbeat tích cực, Activity Task có thể chờ đến <strong>1 năm</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0805.jpg" alt="Trang 805" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 805</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Step Functions — Standard vs. Express</div>
+      <table>
+        <tr><th>Tiêu chí</th><th>Standard (mặc định)</th><th>Express</th></tr>
+        <tr><td>Thời gian tối đa</td><td>Đến 1 năm</td><td>Đến 5 phút</td></tr>
+        <tr><td>Execution Model</td><td>Exactly-once</td><td>Async: At-least-once / Sync: At-most-once</td></tr>
+        <tr><td>Tốc độ thực thi</td><td>Hơn 2.000/giây</td><td>Hơn 100.000/giây</td></tr>
+        <tr><td>Lịch sử thực thi</td><td>Đến 90 ngày hoặc dùng CloudWatch</td><td>CloudWatch Logs</td></tr>
+        <tr><td>Tính phí</td><td>Số state transitions</td><td>Số executions, thời gian, bộ nhớ</td></tr>
+        <tr><td>Use case</td><td>Hành động non-idempotent (VD: xử lý thanh toán)</td><td>IoT, streaming data, mobile backends</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0806.jpg" alt="Trang 806" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 806</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS AppSync — Tổng quan</div>
+      <ul>
+        <li>AppSync là managed service sử dụng <strong>GraphQL</strong></li>
+        <li>GraphQL giúp ứng dụng lấy chính xác dữ liệu cần thiết</li>
+        <li>Kết hợp dữ liệu từ nhiều nguồn: NoSQL data stores, Relational databases, HTTP APIs</li>
+        <li>Tích hợp với DynamoDB, Aurora, OpenSearch và các dịch vụ khác</li>
+        <li>Custom sources thông qua AWS Lambda</li>
+        <li>Truy xuất dữ liệu real-time bằng WebSocket hoặc MQTT trên WebSocket</li>
+        <li>Mobile apps: local data access &amp; data synchronization</li>
+        <li>Bắt đầu bằng cách upload một <strong>GraphQL schema</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0807.jpg" alt="Trang 807" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 807</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Ví dụ GraphQL</div>
+      <div class="diagram-note">
+        Client → gửi GraphQL query → AppSync (upload Schema, DynamoDB Resolver) → DynamoDB → trả về GraphQL Response (JSON) → Client
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0808.jpg" alt="Trang 808" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 808</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AppSync — Sơ đồ tổng thể</div>
+      <div class="diagram-note">
+        AppSync (GraphQL Schema + Resolvers) ← tích hợp với: DynamoDB, Aurora, OpenSearch, Lambda, HTTP Anything<br>
+        → phục vụ: Web apps, Mobile apps, Real-time dashboards, Offline Sync, Public HTTP APIs<br>
+        → ghi log vào CloudWatch Metrics &amp; Logs
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0809.jpg" alt="Trang 809" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 809</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AppSync — Bảo mật</div>
+      <p>4 cách ủy quyền ứng dụng tương tác với AppSync GraphQL API:</p>
+      <ul>
+        <li><strong>API_KEY</strong></li>
+        <li><strong>AWS_IAM:</strong> IAM users / roles / cross-account access</li>
+        <li><strong>OPENID_CONNECT:</strong> OpenID Connect provider / JSON Web Token</li>
+        <li><strong>AMAZON_COGNITO_USER_POOLS</strong></li>
+      </ul>
+      <p>Để dùng custom domain &amp; HTTPS, đặt CloudFront trước AppSync.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0810.jpg" alt="Trang 810" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 810</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Amplify</div>
+      <p>Bộ công cụ để xây dựng ứng dụng mobile và web:</p>
+      <ul>
+        <li><strong>Amplify Studio:</strong> xây dựng toàn bộ ứng dụng full-stack (front-end UI và backend) bằng giao diện trực quan</li>
+        <li><strong>Amplify Libraries:</strong> kết nối ứng dụng với các AWS Services hiện có (Cognito, S3 và nhiều hơn)</li>
+        <li><strong>Amplify CLI:</strong> cấu hình Amplify backend qua CLI có hướng dẫn</li>
+        <li><strong>Amplify Hosting:</strong> host ứng dụng web an toàn, đáng tin cậy, tốc độ cao qua AWS CDN</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0811.jpg" alt="Trang 811" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 811</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Amplify — Tổng quan</div>
+      <ul>
+        <li>Bộ công cụ để bắt đầu tạo mobile và web applications</li>
+        <li>"Elastic Beanstalk cho mobile và web applications"</li>
+        <li>Các tính năng thiết yếu: data storage, authentication, storage, và machine-learning — tất cả được cung cấp bởi AWS services</li>
+        <li>Front-end libraries với ready-to-use components cho React.js, Vue, JavaScript, iOS, Android, Flutter...</li>
+        <li>Tích hợp AWS best practices cho reliability, security, scalability</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0812.jpg" alt="Trang 812" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 812</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Amplify — Các tính năng quan trọng</div>
+      <p>Amplify cung cấp đầy đủ các tính năng để xây dựng ứng dụng hiện đại: authentication (Cognito), storage (S3), API (REST/GraphQL), DataStore (offline sync), Hosting và CI/CD pipeline.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0813.jpg" alt="Trang 813" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 813</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amplify — Hosting</div>
+      <p>Amplify Hosting cung cấp CI/CD pipeline tích hợp, deploy tự động từ git repository (GitHub, GitLab, Bitbucket), hỗ trợ custom domains, HTTPS, và phân phối nội dung qua CloudFront CDN.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0814.jpg" alt="Trang 814" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 814</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amplify — End-to-End (E2E) Testing</div>
+      <p>Amplify hỗ trợ chạy end-to-end tests trong pipeline CI/CD. Dùng <strong>test</strong> phase trong amplify.yml để chạy các test framework như Cypress. Có thể cấu hình để reject deployment nếu test thất bại.</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- end slide-container -->

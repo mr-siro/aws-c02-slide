@@ -1,0 +1,813 @@
+<!-- ===== SECTION: Containers on AWS ===== -->
+<div id="containers" class="section-header">
+  <h2>Containers on AWS (ECS, ECR, EKS)</h2>
+  <span class="badge">Trang 317 – 358</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0317.jpg" alt="Trang 317" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 317</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Containers on AWS</div>
+      <p>Phần này giới thiệu Docker và các dịch vụ container của AWS: Amazon ECS, AWS Fargate, Amazon ECR, AWS Copilot và Amazon EKS.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0318.jpg" alt="Trang 318" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 318</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Docker là gì?</div>
+      <ul>
+        <li>Docker là nền tảng phát triển phần mềm để deploy ứng dụng</li>
+        <li>Ứng dụng được đóng gói trong <strong>containers</strong> có thể chạy trên mọi OS</li>
+        <li>Ứng dụng chạy <strong>nhất quán</strong> ở mọi nơi — không lo vấn đề tương thích</li>
+        <li>Dễ bảo trì và deploy hơn; hỗ trợ mọi ngôn ngữ, OS, công nghệ</li>
+        <li>Use cases: kiến trúc microservices, lift-and-shift ứng dụng on-premises lên AWS Cloud</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0319.jpg" alt="Trang 319" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 319</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Docker trên OS</div>
+      <div class="diagram-note">Nhiều containers (Java app, Node.js app, MySQL...) chạy song song trên cùng một Server (EC2 instance), mỗi container có môi trường độc lập nhưng dùng chung kernel của Host OS</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0320.jpg" alt="Trang 320" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 320</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Docker images được lưu ở đâu?</div>
+      <ul>
+        <li>Docker images được lưu trong <strong>Docker Repositories</strong></li>
+        <li><strong>Docker Hub</strong> (hub.docker.com): repository công khai, có sẵn images cho Ubuntu, MySQL...</li>
+        <li><strong>Amazon ECR</strong> (Elastic Container Registry):
+          <ul>
+            <li>Private repository</li>
+            <li>Public repository (Amazon ECR Public Gallery: gallery.ecr.aws)</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0321.jpg" alt="Trang 321" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 321</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Docker vs. Virtual Machines</div>
+      <ul>
+        <li>Docker là công nghệ ảo hóa theo nghĩa nào đó, nhưng không hoàn toàn giống VM</li>
+        <li>Resources được <strong>chia sẻ với host</strong> → có thể chạy nhiều containers trên một server</li>
+      </ul>
+      <div class="diagram-note">
+        <strong>VM:</strong> Infrastructure → Host OS → Hypervisor → Guest OS (VM) + Apps (mỗi VM có Guest OS riêng — nặng)<br>
+        <strong>Docker:</strong> Infrastructure → Host OS (EC2) → Docker Daemon → Containers (dùng chung Host OS — nhẹ hơn nhiều)
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0322.jpg" alt="Trang 322" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 322</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Bắt đầu với Docker</div>
+      <div class="diagram-note">
+        1. Viết <strong>Dockerfile</strong><br>
+        2. <strong>Build</strong> → Docker Image<br>
+        3. <strong>Push</strong> Image lên Docker Repository (Amazon ECR...)<br>
+        4. <strong>Pull</strong> Image xuống<br>
+        5. <strong>Run</strong> → Container
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0323.jpg" alt="Trang 323" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 323</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Quản lý Docker Containers trên AWS</div>
+      <ul>
+        <li><span class="tag green">Amazon ECS</span> (Elastic Container Service): nền tảng container của AWS</li>
+        <li><span class="tag green">Amazon EKS</span> (Elastic Kubernetes Service): Kubernetes được AWS quản lý (open source)</li>
+        <li><span class="tag green">AWS Fargate</span>: nền tảng container <strong>Serverless</strong> của AWS — làm việc với cả ECS và EKS</li>
+        <li><span class="tag green">Amazon ECR</span>: lưu trữ container images</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0324.jpg" alt="Trang 324" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 324</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon ECS – EC2 Launch Type</div>
+      <ul>
+        <li>ECS = Elastic Container Service</li>
+        <li>Chạy Docker containers trên AWS = chạy <strong>ECS Tasks</strong> trên <strong>ECS Clusters</strong></li>
+        <li><strong>EC2 Launch Type</strong>: bạn phải <strong>tự provision &amp; quản lý</strong> EC2 instances (infrastructure)</li>
+        <li>Mỗi EC2 Instance phải chạy <strong>ECS Agent</strong> để đăng ký vào ECS Cluster</li>
+        <li>AWS chỉ lo việc start/stop containers</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0325.jpg" alt="Trang 325" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 325</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon ECS – Fargate Launch Type</div>
+      <ul>
+        <li>Chạy Docker containers trên AWS</li>
+        <li><strong>Không cần provision infrastructure</strong> — không có EC2 instances để quản lý</li>
+        <li>Hoàn toàn <strong>Serverless</strong>!</li>
+        <li>Chỉ cần tạo <strong>task definitions</strong></li>
+        <li>AWS chạy ECS Tasks dựa trên CPU/RAM bạn yêu cầu</li>
+        <li>Để scale: chỉ cần tăng số lượng tasks — đơn giản, không cần thêm EC2 instances</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0326.jpg" alt="Trang 326" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 326</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon ECS – IAM Roles cho ECS</div>
+      <h3>EC2 Instance Profile (chỉ EC2 Launch Type):</h3>
+      <ul>
+        <li>Dùng bởi ECS Agent</li>
+        <li>Gọi API đến ECS service, gửi container logs đến CloudWatch Logs</li>
+        <li>Pull Docker image từ ECR</li>
+        <li>Truy cập dữ liệu nhạy cảm trong Secrets Manager hoặc SSM Parameter Store</li>
+      </ul>
+      <h3>ECS Task Role:</h3>
+      <ul>
+        <li>Cho phép mỗi task có một role riêng</li>
+        <li>Dùng roles khác nhau cho các ECS Services khác nhau (Task A → S3, Task B → DynamoDB...)</li>
+        <li>Task Role được định nghĩa trong <strong>task definition</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0327.jpg" alt="Trang 327" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 327</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon ECS – Load Balancer Integration</div>
+      <ul>
+        <li><strong>ALB (Application Load Balancer)</strong>: được hỗ trợ đầy đủ, phù hợp hầu hết use cases</li>
+        <li><strong>NLB (Network Load Balancer)</strong>: chỉ khuyến nghị cho high throughput / high performance, hoặc kết hợp AWS Private Link</li>
+        <li><strong>Classic Load Balancer</strong>: được hỗ trợ nhưng không khuyến nghị (không có advanced features, không hỗ trợ Fargate)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0328.jpg" alt="Trang 328" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 328</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon ECS – Data Volumes (EFS)</div>
+      <ul>
+        <li>Mount <strong>EFS file systems</strong> vào ECS tasks</li>
+        <li>Hoạt động với cả EC2 và Fargate launch type</li>
+        <li>Tasks chạy ở bất kỳ AZ nào đều chia sẻ cùng dữ liệu trong EFS</li>
+        <li><strong>Fargate + EFS = Serverless</strong> hoàn toàn</li>
+        <li>Use case: lưu trữ persistent, chia sẻ giữa nhiều AZ cho containers</li>
+      </ul>
+      <div class="note">Amazon S3 <strong>không thể</strong> mount như file system</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0329.jpg" alt="Trang 329" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 329</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ECS Service Auto Scaling</div>
+      <ul>
+        <li>Tự động tăng/giảm số lượng ECS tasks mong muốn</li>
+        <li>Dùng <strong>AWS Application Auto Scaling</strong>, dựa trên:
+          <ul>
+            <li>ECS Service Average CPU Utilization</li>
+            <li>ECS Service Average Memory Utilization (RAM)</li>
+            <li>ALB Request Count Per Target</li>
+          </ul>
+        </li>
+        <li>Các kiểu scaling:
+          <ul>
+            <li><strong>Target Tracking</strong>: scale theo giá trị target của CloudWatch metric</li>
+            <li><strong>Step Scaling</strong>: scale theo CloudWatch Alarm</li>
+            <li><strong>Scheduled Scaling</strong>: scale theo thời điểm đã định (biết trước pattern)</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="note">ECS Service Auto Scaling (task level) <strong>≠</strong> EC2 Auto Scaling (EC2 instance level) · Fargate Auto Scaling dễ cấu hình hơn vì Serverless</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0330.jpg" alt="Trang 330" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 330</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EC2 Launch Type – Auto Scaling EC2 Instances</div>
+      <p>Đáp ứng ECS Service Scaling bằng cách thêm EC2 Instances:</p>
+      <h3>Auto Scaling Group Scaling:</h3>
+      <ul>
+        <li>Scale ASG dựa trên CPU Utilization</li>
+        <li>Thêm EC2 instances theo thời gian</li>
+      </ul>
+      <h3>ECS Cluster Capacity Provider:</h3>
+      <ul>
+        <li>Tự động provision và scale infrastructure cho ECS Tasks</li>
+        <li>Capacity Provider gắn với Auto Scaling Group</li>
+        <li>Thêm EC2 Instances khi thiếu capacity (CPU, RAM...)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0331.jpg" alt="Trang 331" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 331</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ECS Scaling – Ví dụ CPU Usage</div>
+      <div class="diagram-note">
+        CloudWatch metric (ECS Service CPU Usage) tăng cao → CloudWatch Alarm kích hoạt → ECS Service Auto Scaling thêm Task 3 (mới) → ECS Capacity Provider (tùy chọn) scale Auto Scaling Group thêm EC2 instance
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0332.jpg" alt="Trang 332" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 332</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ECS Rolling Updates</div>
+      <ul>
+        <li>Khi update từ v1 → v2, có thể kiểm soát số tasks được start/stop và thứ tự</li>
+        <li><strong>Minimum Healthy Percent</strong>: % tasks tối thiểu phải hoạt động (0–100%)</li>
+        <li><strong>Maximum Percent</strong>: % tasks tối đa được phép chạy (100–200%)</li>
+      </ul>
+      <div class="note">Điều chỉnh hai tham số này để kiểm soát tốc độ và rủi ro của quá trình update</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0333.jpg" alt="Trang 333" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 333</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Rolling Update – Min 50%, Max 100%</div>
+      <div class="diagram-note">
+        Bắt đầu: 4 tasks v1<br>
+        1. Stop 2 tasks v1 (xuống 50% = 2 tasks) → Start 2 tasks v2 (lên 100% = 4 tasks)<br>
+        2. Stop 2 tasks v1 còn lại → Start 2 tasks v2 mới<br>
+        Kết quả: 4 tasks v2
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0334.jpg" alt="Trang 334" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 334</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Rolling Update – Min 100%, Max 150%</div>
+      <div class="diagram-note">
+        Bắt đầu: 4 tasks v1<br>
+        1. Start 2 tasks v2 (lên 150% = 6 tasks) → Stop 2 tasks v1 (về 100% = 4 tasks)<br>
+        2. Start 2 tasks v2 → Stop 2 tasks v1 còn lại<br>
+        Kết quả: 4 tasks v2 (không downtime vì luôn giữ 100% healthy)
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0335.jpg" alt="Trang 335" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 335</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ECS Tasks kích hoạt bởi EventBridge</div>
+      <div class="diagram-note">
+        Client upload object lên S3 → S3 gửi event đến EventBridge → Rule "Run ECS Task" kích hoạt → Fargate Task mới được tạo → Task xử lý object (qua ECS Task Role) → Lưu kết quả vào DynamoDB
+      </div>
+      <div class="tip">Pattern hay dùng: xử lý bất đồng bộ theo event, không cần server chạy thường xuyên</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0336.jpg" alt="Trang 336" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 336</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ECS Tasks kích hoạt theo lịch (EventBridge Schedule)</div>
+      <div class="diagram-note">
+        EventBridge Rule "Every 1 hour" → chạy ECS Fargate Task → Task xử lý batch trên S3<br>
+        Use case: batch processing định kỳ (không cần server chạy liên tục)
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0337.jpg" alt="Trang 337" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 337</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ECS – Ví dụ SQS Queue</div>
+      <div class="diagram-note">
+        Messages vào SQS Queue → ECS Tasks poll messages → ECS Service Auto Scaling tự động tăng số tasks khi queue có nhiều messages tồn đọng
+      </div>
+      <div class="tip">Pattern hay dùng: worker pattern — scale tasks theo số lượng messages trong queue</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0338.jpg" alt="Trang 338" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 338</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ECS – Bắt sự kiện Task Stopped qua EventBridge</div>
+      <div class="diagram-note">
+        ECS Task containers thoát (exited) → EventBridge nhận event → Event Pattern khớp → trigger SNS → Administrator nhận email thông báo
+      </div>
+      <div class="note">Dùng để monitoring và alerting khi ECS task bị crash hoặc dừng bất thường</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0339.jpg" alt="Trang 339" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 339</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon ECS – Task Definitions</div>
+      <ul>
+        <li>Task definitions là metadata dạng JSON để chỉ dẫn ECS cách chạy Docker container</li>
+        <li>Chứa các thông tin quan trọng:
+          <ul>
+            <li>Tên Image</li>
+            <li>Port Binding (Container Port và Host Port)</li>
+            <li>Memory và CPU cần thiết</li>
+            <li>Environment variables</li>
+            <li>Thông tin network</li>
+            <li>IAM Role</li>
+            <li>Cấu hình logging (CloudWatch...)</li>
+          </ul>
+        </li>
+        <li>Có thể định nghĩa tối đa <strong>10 containers</strong> trong một Task Definition</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0340.jpg" alt="Trang 340" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 340</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ECS – Load Balancing với EC2 Launch Type</div>
+      <ul>
+        <li>Nếu chỉ định nghĩa container port (không chỉ định host port) → <strong>Dynamic Host Port Mapping</strong></li>
+        <li>ALB tự tìm đúng port trên mỗi EC2 Instance</li>
+        <li>Cần cho phép <strong>mọi port</strong> từ ALB Security Group vào EC2 Instance Security Group</li>
+      </ul>
+      <div class="note">Dynamic Host Port Mapping cho phép chạy nhiều tasks của cùng service trên một EC2 instance mà không bị conflict port</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0341.jpg" alt="Trang 341" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 341</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ECS – Load Balancing với Fargate</div>
+      <ul>
+        <li>Mỗi task có một <strong>IP private riêng</strong> (qua ENI)</li>
+        <li>Chỉ cần định nghĩa <strong>container port</strong> (không có host port)</li>
+        <li>ECS ENI Security Group: cho phép port 80 từ ALB</li>
+        <li>ALB Security Group: cho phép port 80/443 từ web</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0342.jpg" alt="Trang 342" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 342</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ECS – Một IAM Role cho mỗi Task Definition</div>
+      <div class="diagram-note">
+        Task Definition A → ECS Task A Role → quyền truy cập S3<br>
+        Task Definition B → ECS Task B Role → quyền truy cập DynamoDB<br>
+        Mỗi service có IAM Role riêng, tuân theo nguyên tắc least privilege
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0343.jpg" alt="Trang 343" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 343</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon ECS – Environment Variables</div>
+      <ul>
+        <li><strong>Hardcoded</strong>: URL, tên endpoint không nhạy cảm — định nghĩa trực tiếp trong Task Definition</li>
+        <li><strong>SSM Parameter Store</strong>: biến nhạy cảm (API keys, shared configs)</li>
+        <li><strong>Secrets Manager</strong>: biến nhạy cảm (DB passwords)</li>
+        <li><strong>Environment Files (bulk)</strong>: file .env lưu trên S3, load cả file</li>
+      </ul>
+      <div class="note">SSM Parameter Store và Secrets Manager được ECS tự động fetch khi task start — không cần code thêm logic</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0344.jpg" alt="Trang 344" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 344</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon ECS – Data Volumes (Bind Mounts)</div>
+      <ul>
+        <li>Chia sẻ dữ liệu giữa nhiều containers trong cùng Task Definition</li>
+        <li>Hoạt động với cả EC2 và Fargate tasks</li>
+        <li><strong>EC2 Tasks</strong>: dùng EC2 instance storage (gắn với vòng đời EC2 instance)</li>
+        <li><strong>Fargate Tasks</strong>: dùng ephemeral storage (gắn với containers dùng nó, 20–200 GiB)</li>
+      </ul>
+      <h3>Use cases:</h3>
+      <ul>
+        <li>Chia sẻ dữ liệu tạm thời giữa nhiều containers</li>
+        <li>Pattern <strong>Sidecar container</strong>: container phụ đọc logs/metrics từ shared storage và gửi đến destinations khác</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0345.jpg" alt="Trang 345" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 345</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon ECS – Task Placement</div>
+      <ul>
+        <li>Khi khởi chạy ECS task với EC2 Launch Type, ECS phải quyết định đặt task ở EC2 nào (dựa trên CPU, RAM)</li>
+        <li>Khi scale in, ECS cũng phải quyết định task nào cần terminate</li>
+        <li>Có thể định nghĩa:
+          <ul>
+            <li><strong>Task Placement Strategy</strong></li>
+            <li><strong>Task Placement Constraints</strong></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="note">Chỉ áp dụng cho EC2 Launch Type — Fargate không hỗ trợ</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0346.jpg" alt="Trang 346" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 346</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ECS – Quy trình Task Placement</div>
+      <p>Khi ECS đặt một task, quy trình lựa chọn EC2 instance theo thứ tự:</p>
+      <ol>
+        <li>Xác định instances đáp ứng yêu cầu CPU, memory, và port</li>
+        <li>Xác định instances đáp ứng <strong>Task Placement Constraints</strong></li>
+        <li>Xác định instances đáp ứng <strong>Task Placement Strategies</strong></li>
+        <li>Chọn instance</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0347.jpg" alt="Trang 347" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 347</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Task Placement Strategies – Binpack</div>
+      <ul>
+        <li>Tasks được đặt vào instance có ít CPU/Memory trống nhất</li>
+        <li>Tối thiểu hóa số EC2 instances đang dùng → <strong>tiết kiệm chi phí</strong></li>
+      </ul>
+      <div class="diagram-note">Ưu tiên lấp đầy một instance trước khi dùng instance khác</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0348.jpg" alt="Trang 348" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 348</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Task Placement Strategies – Random</div>
+      <ul>
+        <li>Tasks được đặt ngẫu nhiên trên các instances</li>
+        <li>Đơn giản, không có logic đặc biệt</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0349.jpg" alt="Trang 349" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 349</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Task Placement Strategies – Spread</div>
+      <ul>
+        <li>Tasks được phân bổ đều dựa trên giá trị chỉ định</li>
+        <li>Ví dụ: <code>instanceId</code>, <code>attribute:ecs.availability-zone</code>...</li>
+        <li>Phân bổ đều trên các AZ → tăng tính sẵn sàng (high availability)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0350.jpg" alt="Trang 350" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 350</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Task Placement Strategies – Kết hợp</div>
+      <div class="note">Có thể kết hợp nhiều strategies, ví dụ: Spread theo AZ kết hợp Binpack theo memory — phân bổ đều giữa các AZ nhưng pack chặt trong mỗi AZ</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0351.jpg" alt="Trang 351" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 351</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon ECS – Task Placement Constraints</div>
+      <ul>
+        <li><strong>distinctInstance</strong>: mỗi task được đặt trên một EC2 instance khác nhau</li>
+        <li><strong>memberOf</strong>: tasks được đặt trên EC2 instances thỏa điều kiện chỉ định (dùng <strong>Cluster Query Language</strong>)</li>
+      </ul>
+      <div class="note">Ví dụ memberOf: chỉ đặt tasks trên instances loại <code>t2.large</code>, hoặc chỉ instances trong AZ cụ thể</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0352.jpg" alt="Trang 352" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 352</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon ECR (Elastic Container Registry)</div>
+      <ul>
+        <li>Lưu trữ và quản lý Docker images trên AWS</li>
+        <li>Hỗ trợ cả <strong>private</strong> và <strong>public repository</strong> (ECR Public Gallery: gallery.ecr.aws)</li>
+        <li>Tích hợp đầy đủ với ECS, được backed bởi Amazon S3</li>
+        <li>Truy cập được kiểm soát qua <strong>IAM</strong> (lỗi permission → kiểm tra IAM policy)</li>
+        <li>Hỗ trợ: image vulnerability scanning, versioning, image tags, image lifecycle</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0353.jpg" alt="Trang 353" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 353</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon ECR – Sử dụng AWS CLI</div>
+      <h3>Lệnh Login:</h3>
+      <div class="code-block">aws ecr get-login-password --region region | docker login --username AWS \
+  --password-stdin aws_account_id.dkr.ecr.region.amazonaws.com</div>
+      <h3>Push image:</h3>
+      <div class="code-block">docker push aws_account_id.dkr.ecr.region.amazonaws.com/demo:latest</div>
+      <h3>Pull image:</h3>
+      <div class="code-block">docker pull aws_account_id.dkr.ecr.region.amazonaws.com/demo:latest</div>
+      <div class="note">Nếu EC2 không pull được Docker image → kiểm tra <strong>IAM permissions</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0354.jpg" alt="Trang 354" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 354</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Copilot</div>
+      <ul>
+        <li>CLI tool để build, release và vận hành ứng dụng container sẵn sàng production</li>
+        <li>Chạy ứng dụng trên <strong>App Runner, ECS và Fargate</strong></li>
+        <li>Tự động provision toàn bộ infrastructure (ECS, VPC, ELB, ECR...)</li>
+        <li>Automated deployments bằng một lệnh duy nhất qua <strong>CodePipeline</strong></li>
+        <li>Deploy đến nhiều environments; hỗ trợ troubleshooting, logs, health status</li>
+      </ul>
+      <div class="note">Dùng CLI hoặc YAML để mô tả kiến trúc → Copilot xây dựng well-architected infrastructure và deployment pipeline</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0355.jpg" alt="Trang 355" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 355</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon EKS – Tổng quan</div>
+      <ul>
+        <li>EKS = <strong>Elastic Kubernetes Service</strong> — chạy managed Kubernetes clusters trên AWS</li>
+        <li>Kubernetes: hệ thống open-source tự động deploy, scale và quản lý containerized apps</li>
+        <li>Là alternative của ECS, mục tiêu tương tự nhưng API khác</li>
+        <li>EKS hỗ trợ <strong>EC2</strong> (worker nodes) hoặc <strong>Fargate</strong> (serverless containers)</li>
+        <li>Use case: công ty đang dùng Kubernetes on-premises hoặc cloud khác và muốn migrate sang AWS</li>
+        <li>Kubernetes là <strong>cloud-agnostic</strong> (dùng được trên mọi cloud: Azure, GCP...)</li>
+        <li>Multi-region: deploy một EKS cluster per region</li>
+        <li>Thu thập logs và metrics qua <strong>CloudWatch Container Insights</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0356.jpg" alt="Trang 356" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 356</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon EKS – Sơ đồ kiến trúc</div>
+      <div class="diagram-note">
+        VPC với 3 AZ · Mỗi AZ có Public Subnet + Private Subnet · NAT Gateway ở public subnet · EKS Worker Nodes nằm trong private subnets (Auto Scaling Group) · ELB ở public/private subnet phục vụ EKS Services · EKS Pods chạy bên trong Worker Nodes
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0357.jpg" alt="Trang 357" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 357</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon EKS – Các loại Node</div>
+      <h3>Managed Node Groups:</h3>
+      <ul>
+        <li>AWS tạo và quản lý Nodes (EC2 instances) cho bạn</li>
+        <li>Nodes thuộc ASG được EKS quản lý</li>
+        <li>Hỗ trợ On-Demand và Spot Instances</li>
+      </ul>
+      <h3>Self-Managed Nodes:</h3>
+      <ul>
+        <li>Bạn tự tạo và đăng ký vào EKS cluster, quản lý bằng ASG</li>
+        <li>Có thể dùng prebuilt AMI (Amazon EKS Optimized AMI)</li>
+        <li>Hỗ trợ On-Demand và Spot Instances</li>
+      </ul>
+      <h3>AWS Fargate:</h3>
+      <ul>
+        <li>Không cần bảo trì, không quản lý nodes</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0358.jpg" alt="Trang 358" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 358</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon EKS – Data Volumes</div>
+      <ul>
+        <li>Cần khai báo <strong>StorageClass manifest</strong> trên EKS cluster</li>
+        <li>Sử dụng <strong>Container Storage Interface (CSI)</strong> compliant driver</li>
+        <li>Hỗ trợ các storage backends:
+          <ul>
+            <li><span class="tag">Amazon EBS</span></li>
+            <li><span class="tag">Amazon EFS</span> (hoạt động với Fargate)</li>
+            <li><span class="tag">Amazon FSx for Lustre</span></li>
+            <li><span class="tag">Amazon FSx for NetApp ONTAP</span></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div><!-- end Containers slide-container -->

@@ -1,0 +1,1099 @@
+<!-- ===== SECTION: CloudWatch / X-Ray / CloudTrail ===== -->
+<div id="monitoring" class="section-header">
+  <h2>AWS Monitoring: CloudWatch, X-Ray &amp; CloudTrail</h2>
+  <span class="badge">Trang 474 – 531</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0474.jpg" alt="Trang 474" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 474</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Monitoring, Troubleshooting &amp; Audit</div>
+      <p>Phần này giới thiệu ba dịch vụ quan trọng: <strong>CloudWatch</strong> (metrics, logs, alarms), <strong>X-Ray</strong> (distributed tracing) và <strong>CloudTrail</strong> (audit API calls).</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0475.jpg" alt="Trang 475" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 475</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Tại sao Monitoring quan trọng?</div>
+      <ul>
+        <li>Users không quan tâm đến cách bạn deploy — họ chỉ quan tâm ứng dụng <strong>hoạt động tốt</strong></li>
+        <li>Cần giám sát: latency, outages, user experience</li>
+        <li>Nội bộ: phát hiện vấn đề trước khi xảy ra, hiệu năng, chi phí, xu hướng scaling, học hỏi và cải thiện</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0476.jpg" alt="Trang 476" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 476</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Monitoring trong AWS</div>
+      <h3>AWS CloudWatch:</h3>
+      <ul>
+        <li><strong>Metrics</strong>: thu thập và theo dõi key metrics</li>
+        <li><strong>Logs</strong>: thu thập, monitor, phân tích và lưu trữ log files</li>
+        <li><strong>Events</strong>: gửi notification khi có events xảy ra</li>
+        <li><strong>Alarms</strong>: phản ứng real-time với metrics/events</li>
+      </ul>
+      <h3>AWS X-Ray:</h3>
+      <ul>
+        <li>Troubleshoot hiệu năng ứng dụng và errors</li>
+        <li>Distributed tracing cho microservices</li>
+      </ul>
+      <h3>AWS CloudTrail:</h3>
+      <ul>
+        <li>Monitor nội bộ các API calls</li>
+        <li>Audit thay đổi AWS Resources bởi users</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0477.jpg" alt="Trang 477" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 477</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS CloudWatch Metrics</div>
+      <ul>
+        <li>CloudWatch cung cấp metrics cho mọi dịch vụ AWS</li>
+        <li><strong>Metric</strong>: biến cần theo dõi (CPUUtilization, NetworkIn...)</li>
+        <li>Metrics thuộc về <strong>namespaces</strong></li>
+        <li><strong>Dimension</strong>: attribute của metric (instance id, environment...) — tối đa 30 dimensions/metric</li>
+        <li>Metrics có timestamps</li>
+        <li>Có thể tạo <strong>CloudWatch Dashboards</strong> từ metrics</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0478.jpg" alt="Trang 478" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 478</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EC2 Detailed Monitoring</div>
+      <ul>
+        <li>Mặc định: EC2 metrics mỗi <strong>5 phút</strong></li>
+        <li>Với Detailed Monitoring (tốn thêm phí): dữ liệu mỗi <strong>1 phút</strong></li>
+        <li>Dùng Detailed Monitoring để scale ASG nhanh hơn</li>
+        <li>AWS Free Tier: 10 detailed monitoring metrics</li>
+      </ul>
+      <div class="note">EC2 Memory usage mặc định <strong>không</strong> được push — phải push từ bên trong instance như custom metric</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0479.jpg" alt="Trang 479" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 479</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudWatch Custom Metrics</div>
+      <ul>
+        <li>Định nghĩa và gửi metrics tùy chỉnh lên CloudWatch (RAM usage, disk space, số users đăng nhập...)</li>
+        <li>Dùng API <code>PutMetricData</code></li>
+        <li>Metric resolution (StorageResolution):
+          <ul>
+            <li><strong>Standard</strong>: 1 phút</li>
+            <li><strong>High Resolution</strong>: 1/5/10/30 giây — chi phí cao hơn</li>
+          </ul>
+        </li>
+        <li>Chấp nhận metric data points 2 tuần trong quá khứ và 2 giờ trong tương lai</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0480.jpg" alt="Trang 480" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 480</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudWatch Logs</div>
+      <ul>
+        <li><strong>Log groups</strong>: tên tùy chọn, thường đại diện cho một ứng dụng</li>
+        <li><strong>Log streams</strong>: instances của app / log files / containers</li>
+        <li>Có thể định nghĩa chính sách hết hạn logs (không bao giờ / 1 ngày → 10 năm)</li>
+        <li>CloudWatch Logs có thể gửi logs đến: S3, Kinesis Data Streams, Kinesis Data Firehose, Lambda, OpenSearch</li>
+        <li>Logs được mã hóa mặc định; có thể dùng KMS key riêng</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0481.jpg" alt="Trang 481" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 481</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudWatch Logs – Sources</div>
+      <ul>
+        <li>SDK, CloudWatch Logs Agent, CloudWatch Unified Agent</li>
+        <li>Elastic Beanstalk: logs từ application</li>
+        <li>ECS: logs từ containers</li>
+        <li>AWS Lambda: logs từ functions</li>
+        <li>VPC Flow Logs</li>
+        <li>API Gateway</li>
+        <li>CloudTrail (theo filter)</li>
+        <li>Route 53: DNS query logs</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0482.jpg" alt="Trang 482" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 482</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudWatch Logs Insights</div>
+      <div class="diagram-note">Xem demo CloudWatch Logs Insights trong slide gốc.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0483.jpg" alt="Trang 483" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 483</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudWatch Logs Insights – Tính năng</div>
+      <ul>
+        <li>Tìm kiếm và phân tích log data trong CloudWatch Logs</li>
+        <li>Ví dụ: tìm IP cụ thể, đếm số lần xuất hiện "ERROR"</li>
+        <li>Ngôn ngữ truy vấn chuyên dụng (purpose-built query language)</li>
+        <li>Tự động discover fields từ AWS services và JSON log events</li>
+        <li>Lấy fields mong muốn, filter, aggregate statistics, sort, limit</li>
+        <li>Lưu queries và thêm vào CloudWatch Dashboards</li>
+        <li>Query nhiều Log Groups ở nhiều accounts khác nhau</li>
+        <li>Là <strong>query engine</strong>, không phải real-time engine</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0484.jpg" alt="Trang 484" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 484</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudWatch Logs – S3 Export</div>
+      <ul>
+        <li>Log data có thể mất đến <strong>12 giờ</strong> để sẵn sàng export</li>
+        <li>API: <code>CreateExportTask</code></li>
+        <li>Không phải near-real-time hay real-time</li>
+      </ul>
+      <div class="tip">Dùng <strong>Logs Subscriptions</strong> nếu cần near real-time hoặc real-time thay vì S3 Export</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0485.jpg" alt="Trang 485" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 485</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudWatch Logs Subscriptions</div>
+      <ul>
+        <li>Nhận log events real-time từ CloudWatch Logs để xử lý và phân tích</li>
+        <li>Gửi đến: Kinesis Data Streams, Kinesis Data Firehose, Lambda</li>
+        <li><strong>Subscription Filter</strong>: lọc logs nào được gửi đến destination</li>
+      </ul>
+      <div class="diagram-note">
+        CloudWatch Logs → Subscription Filter → Lambda (real-time) / KDF → OpenSearch (near real-time) / KDF → S3 / KDS → KDA → Lambda → EC2...
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0486.jpg" alt="Trang 486" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 486</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudWatch Logs Aggregation (Multi-Account &amp; Multi-Region)</div>
+      <div class="diagram-note">
+        Account A Region 1, Account B Region 2, Account B Region 3 → mỗi nơi có CloudWatch Logs với Subscription Filter → tất cả gửi vào Kinesis Data Streams → Kinesis Data Firehose → Amazon S3 (Near Real Time)
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0487.jpg" alt="Trang 487" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 487</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudWatch Logs Subscriptions – Cross-Account</div>
+      <div class="diagram-note">
+        Account Sender (111) → CloudWatch Logs → Subscription Filter → Kinesis Data Streams (RecipientStream) ở Account Recipient (999)<br>
+        Cần: Destination Access Policy (cho phép PutRecord) + IAM Role (Cross-Account) mà Sender có thể assume
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0488.jpg" alt="Trang 488" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 488</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudWatch Logs cho EC2</div>
+      <ul>
+        <li>Mặc định, <strong>không có logs</strong> từ EC2 đi vào CloudWatch</li>
+        <li>Cần chạy <strong>CloudWatch Agent</strong> trên EC2 để push log files</li>
+        <li>Đảm bảo IAM permissions đúng</li>
+        <li>CloudWatch Log Agent cũng có thể cài trên on-premises servers</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0489.jpg" alt="Trang 489" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 489</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudWatch Logs Agent &amp; Unified Agent</div>
+      <h3>CloudWatch Logs Agent (cũ):</h3>
+      <ul>
+        <li>Chỉ gửi logs đến CloudWatch Logs</li>
+      </ul>
+      <h3>CloudWatch Unified Agent (mới, khuyến nghị):</h3>
+      <ul>
+        <li>Thu thập thêm system-level metrics: RAM, processes...</li>
+        <li>Thu thập logs gửi đến CloudWatch Logs</li>
+        <li>Cấu hình tập trung qua <strong>SSM Parameter Store</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0490.jpg" alt="Trang 490" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 490</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudWatch Unified Agent – Metrics</div>
+      <p>Thu thập trực tiếp trên Linux server/EC2 instance:</p>
+      <ul>
+        <li><strong>CPU</strong>: active, guest, idle, system, user, steal</li>
+        <li><strong>Disk</strong>: free, used, total; Disk IO: writes, reads, bytes, iops</li>
+        <li><strong>RAM</strong>: free, inactive, used, total, cached</li>
+        <li><strong>Netstat</strong>: TCP/UDP connections, net packets, bytes</li>
+        <li><strong>Processes</strong>: total, dead, blocked, idle, running, sleep</li>
+        <li><strong>Swap Space</strong>: free, used, used%</li>
+      </ul>
+      <div class="note">Out-of-the-box metrics cho EC2 chỉ có: disk (high level), CPU, network — Unified Agent thêm granularity</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0491.jpg" alt="Trang 491" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 491</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudWatch Logs Metric Filter</div>
+      <ul>
+        <li>Dùng filter expressions trên CloudWatch Logs (ví dụ: đếm "ERROR" trong logs)</li>
+        <li>Metric filters có thể trigger <strong>CloudWatch Alarms</strong></li>
+        <li>Filters <strong>không áp dụng ngược</strong> — chỉ publish metric data points sau khi filter được tạo</li>
+        <li>Có thể chỉ định tối đa 3 Dimensions cho Metric Filter</li>
+      </ul>
+      <div class="diagram-note">EC2 → CloudWatch Agent → CW Logs stream → Metric Filter → CW Alarm → SNS</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0492.jpg" alt="Trang 492" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 492</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudWatch Alarms</div>
+      <ul>
+        <li>Dùng để trigger notifications cho bất kỳ metric nào</li>
+        <li>Các tùy chọn: sampling, %, max, min...</li>
+        <li>Alarm States: <code>OK</code>, <code>INSUFFICIENT_DATA</code>, <code>ALARM</code></li>
+        <li>Period: khoảng thời gian (giây) để evaluate metric</li>
+        <li>High resolution custom metrics: 10s, 30s hoặc bội số của 60s</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0493.jpg" alt="Trang 493" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 493</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudWatch Alarm Targets</div>
+      <ul>
+        <li><strong>EC2 Instance</strong>: Stop, Terminate, Reboot, hoặc Recover</li>
+        <li><strong>EC2 Auto Scaling</strong>: kích hoạt scaling action</li>
+        <li><strong>SNS</strong>: gửi notification (từ đó có thể làm hầu hết mọi thứ)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0494.jpg" alt="Trang 494" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 494</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudWatch Alarms – Composite Alarms</div>
+      <ul>
+        <li>CloudWatch Alarms thông thường chỉ theo dõi một metric</li>
+        <li><strong>Composite Alarms</strong>: monitor trạng thái của nhiều alarms khác nhau</li>
+        <li>Hỗ trợ điều kiện <strong>AND</strong> và <strong>OR</strong></li>
+        <li>Giúp giảm "alarm noise" bằng cách tạo alarms phức tạp hơn</li>
+      </ul>
+      <div class="diagram-note">Alarm A (CPU) + Alarm B (IOPS) → Composite Alarm (chỉ ALARM khi cả hai đều ALARM) → SNS</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0495.jpg" alt="Trang 495" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 495</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EC2 Instance Recovery</div>
+      <ul>
+        <li>CloudWatch Alarm theo dõi <code>StatusCheckFailed_System</code></li>
+        <li>Status checks: Instance status (EC2 VM), System status (underlying hardware), Attached EBS status</li>
+        <li>Recovery: giữ nguyên Private IP, Public IP, Elastic IP, metadata, placement group</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0496.jpg" alt="Trang 496" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 496</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudWatch Alarm – Lưu ý</div>
+      <ul>
+        <li>Alarms có thể được tạo từ CloudWatch Logs Metrics Filters</li>
+        <li>Để test alarms và notifications: đặt alarm state sang ALARM bằng CLI</li>
+      </ul>
+      <div class="code-block">aws cloudwatch set-alarm-state \
+  --alarm-name "myalarm" \
+  --state-value ALARM \
+  --state-reason "testing purposes"</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0497.jpg" alt="Trang 497" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 497</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudWatch Synthetics Canary</div>
+      <ul>
+        <li>Script có thể cấu hình để monitor APIs, URLs, Websites...</li>
+        <li>Giả lập hành vi của người dùng để phát hiện lỗi trước khi ảnh hưởng đến customers</li>
+        <li>Kiểm tra availability và latency, lưu load time data và screenshots</li>
+        <li>Tích hợp với CloudWatch Alarms</li>
+        <li>Scripts viết bằng Node.js hoặc Python, chạy headless Chrome</li>
+        <li>Chạy một lần hoặc định kỳ</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0498.jpg" alt="Trang 498" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 498</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudWatch Synthetics Canary Blueprints</div>
+      <ul>
+        <li><strong>Heartbeat Monitor</strong>: load URL, lưu screenshot và HTTP archive</li>
+        <li><strong>API Canary</strong>: test read/write functions của REST APIs</li>
+        <li><strong>Broken Link Checker</strong>: kiểm tra tất cả links trong URL</li>
+        <li><strong>Visual Monitoring</strong>: so sánh screenshot với baseline</li>
+        <li><strong>Canary Recorder</strong>: ghi lại hành động trên website và tự tạo script</li>
+        <li><strong>GUI Workflow Builder</strong>: kiểm tra các actions trên webpage (ví dụ: login form)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0499.jpg" alt="Trang 499" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 499</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon EventBridge (trước đây là CloudWatch Events)</div>
+      <ul>
+        <li><strong>Schedule</strong>: Cron jobs (chạy scripts định kỳ)</li>
+        <li><strong>Event Pattern</strong>: phản ứng khi service làm điều gì đó</li>
+        <li>Trigger Lambda functions, gửi SQS/SNS messages...</li>
+      </ul>
+      <div class="diagram-note">IAM Root User Sign in → SNS Email · Cron mỗi giờ → trigger Lambda script</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0500.jpg" alt="Trang 500" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 500</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon EventBridge Rules</div>
+      <h3>Event Sources:</h3>
+      <ul>
+        <li>EC2 Instance (Start), CodeBuild (failed build), S3 Event (upload), Trusted Advisor (new Finding), CloudTrail (any API call), Schedule/Cron</li>
+      </ul>
+      <h3>Destinations:</h3>
+      <ul>
+        <li><strong>Compute:</strong> Lambda, AWS Batch, ECS Task</li>
+        <li><strong>Integration:</strong> SQS, SNS, Kinesis Data Streams</li>
+        <li><strong>Orchestration:</strong> Step Functions, CodePipeline, CodeBuild</li>
+        <li><strong>Maintenance:</strong> SSM, EC2 Actions</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0501.jpg" alt="Trang 501" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 501</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon EventBridge – Event Buses</div>
+      <ul>
+        <li>Event buses có thể truy cập từ accounts khác qua Resource-based Policies</li>
+        <li>Có thể <strong>archive events</strong> (tất cả hoặc theo filter) vô thời hạn hoặc theo khoảng thời gian</li>
+        <li>Khả năng <strong>replay archived events</strong></li>
+        <li>Các loại Event Bus: Default (AWS services), Partner (SaaS Partners), Custom (Custom Apps)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0502.jpg" alt="Trang 502" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 502</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon EventBridge – Schema Registry</div>
+      <ul>
+        <li>EventBridge phân tích events và tự suy ra schema</li>
+        <li>Schema Registry cho phép <strong>generate code</strong> cho ứng dụng — biết trước cấu trúc data trong event bus</li>
+        <li>Schema có thể versioned</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0503.jpg" alt="Trang 503" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 503</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon EventBridge – Resource-based Policy</div>
+      <ul>
+        <li>Quản lý permissions cho một Event Bus cụ thể</li>
+        <li>Cho phép/từ chối events từ account hoặc region khác</li>
+        <li>Use case: tổng hợp tất cả events từ AWS Organization vào một account hoặc region trung tâm</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0504.jpg" alt="Trang 504" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 504</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EventBridge – Multi-Account Aggregation</div>
+      <div class="diagram-note">
+        Account A, B, C, D: EC2 Instance state changes → Event Rule → gửi events đến Central Account Event Bus → Event Rule → SNS trigger
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0505.jpg" alt="Trang 505" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 505</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS X-Ray – Vấn đề cần giải quyết</div>
+      <ul>
+        <li>Debug truyền thống: test local → thêm log statements → re-deploy → phức tạp</li>
+        <li>Log formats khác nhau giữa các ứng dụng → CloudWatch analytics khó</li>
+        <li>Monolith: debug dễ; Distributed services: debug rất khó</li>
+        <li>Không có cái nhìn tổng thể về toàn bộ kiến trúc</li>
+      </ul>
+      <div class="tip">Giải pháp: AWS X-Ray</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0506.jpg" alt="Trang 506" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 506</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS X-Ray – Phân tích trực quan</div>
+      <div class="diagram-note">X-Ray cung cấp service map trực quan, cho thấy mọi service và kết nối, hiệu năng, lỗi và độ trễ xuyên suốt hệ thống phân tán.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0507.jpg" alt="Trang 507" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 507</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS X-Ray – Lợi ích</div>
+      <ul>
+        <li>Troubleshoot hiệu năng (bottlenecks)</li>
+        <li>Hiểu dependencies trong kiến trúc microservice</li>
+        <li>Xác định service nào đang có vấn đề</li>
+        <li>Review request behavior</li>
+        <li>Tìm errors và exceptions</li>
+        <li>Kiểm tra có đáp ứng SLA không</li>
+        <li>Tìm điểm bị throttle</li>
+        <li>Xác định users bị ảnh hưởng</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0508.jpg" alt="Trang 508" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 508</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">X-Ray – Tương thích</div>
+      <ul>
+        <li>AWS Lambda</li>
+        <li>Elastic Beanstalk</li>
+        <li>ECS</li>
+        <li>ELB</li>
+        <li>API Gateway</li>
+        <li>EC2 Instances hoặc bất kỳ application server nào (kể cả on-premises)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0509.jpg" alt="Trang 509" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 509</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS X-Ray – Distributed Tracing</div>
+      <ul>
+        <li>Tracing: theo dõi một request từ đầu đến cuối</li>
+        <li>Mỗi component xử lý request thêm <strong>trace</strong> của mình</li>
+        <li>Trace = tập hợp segments (+ sub segments)</li>
+        <li><strong>Annotations</strong>: Key-Value pairs để index traces và dùng với filters</li>
+        <li><strong>Metadata</strong>: Key-Value pairs, không indexed</li>
+        <li>Có thể trace: mọi request, hoặc sample (% hoặc rate/phút)</li>
+        <li>Bảo mật: IAM authorization, KMS encryption at rest</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0510.jpg" alt="Trang 510" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 510</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cách bật X-Ray</div>
+      <ol>
+        <li>Import <strong>AWS X-Ray SDK</strong> vào code (Java, Python, Go, Node.js, .NET) — thay đổi code rất ít; SDK capture: calls đến AWS services, HTTP/HTTPS requests, DB calls, Queue calls</li>
+        <li>Cài <strong>X-Ray daemon</strong> hoặc bật X-Ray AWS Integration (Lambda và các services khác đã có daemon sẵn)</li>
+      </ol>
+      <div class="note">Mỗi application cần có IAM rights để ghi data vào X-Ray. X-Ray daemon gom batch và gửi lên AWS X-Ray mỗi 1 giây.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0511.jpg" alt="Trang 511" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 511</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">X-Ray Magic</div>
+      <ul>
+        <li>X-Ray thu thập data từ tất cả services</li>
+        <li><strong>Service map</strong> được tạo từ tất cả segments và traces</li>
+        <li>X-Ray là dạng đồ họa — ngay cả non-technical người cũng có thể giúp troubleshoot</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0512.jpg" alt="Trang 512" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 512</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS X-Ray Troubleshooting</div>
+      <h3>Nếu X-Ray không hoạt động trên EC2:</h3>
+      <ul>
+        <li>Kiểm tra EC2 IAM Role có đủ permissions không</li>
+        <li>Kiểm tra X-Ray Daemon có đang chạy không</li>
+      </ul>
+      <h3>Bật X-Ray trên AWS Lambda:</h3>
+      <ul>
+        <li>Đảm bảo có IAM execution role với policy <code>AWSX-RayWriteOnlyAccess</code></li>
+        <li>Đảm bảo X-Ray SDK đã được import trong code</li>
+        <li>Bật Lambda X-Ray Active Tracing</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0513.jpg" alt="Trang 513" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 513</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">X-Ray Instrumentation trong Code</div>
+      <ul>
+        <li><strong>Instrumentation</strong>: đo hiệu năng, chẩn đoán lỗi, ghi trace information</li>
+        <li>Dùng X-Ray SDK để instrument ứng dụng</li>
+        <li>Nhiều SDK chỉ cần thay đổi cấu hình; có thể tùy chỉnh data gửi lên X-Ray qua interceptors, filters, handlers, middleware</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0514.jpg" alt="Trang 514" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 514</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">X-Ray Concepts</div>
+      <ul>
+        <li><strong>Segments</strong>: mỗi app/service gửi segments</li>
+        <li><strong>Subsegments</strong>: chi tiết hơn trong segment</li>
+        <li><strong>Trace</strong>: tập hợp segments tạo thành end-to-end trace</li>
+        <li><strong>Sampling</strong>: giảm số requests gửi lên X-Ray (giảm chi phí)</li>
+        <li><strong>Annotations</strong>: Key-Value pairs — indexed, dùng với filters</li>
+        <li><strong>Metadata</strong>: Key-Value pairs — không indexed</li>
+        <li>X-Ray daemon có config để gửi traces cross-account (cần IAM permissions đúng)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0515.jpg" alt="Trang 515" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 515</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">X-Ray Sampling Rules</div>
+      <ul>
+        <li>Sampling rules kiểm soát lượng data bạn record</li>
+        <li>Có thể sửa sampling rules <strong>không cần thay đổi code</strong></li>
+        <li>Mặc định: X-Ray SDK ghi request đầu tiên mỗi giây và <strong>5%</strong> requests thêm</li>
+        <li><strong>Reservoir</strong>: 1 request/giây — đảm bảo luôn có ít nhất 1 trace/giây</li>
+        <li><strong>Rate</strong>: 5% — tỷ lệ sample các requests vượt reservoir</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0516.jpg" alt="Trang 516" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 516</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">X-Ray Custom Sampling Rules</div>
+      <div class="note">Có thể tạo sampling rules riêng với reservoir và rate tùy chỉnh — cho phép sampling khác nhau cho từng service hoặc URL path.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0517.jpg" alt="Trang 517" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 517</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">X-Ray Write APIs (dùng bởi X-Ray daemon)</div>
+      <ul>
+        <li><code>PutTraceSegments</code>: upload segment documents lên X-Ray</li>
+        <li><code>PutTelemetryRecords</code>: daemon dùng để upload telemetry (SegmentsReceivedCount, BackendConnectionErrors...)</li>
+        <li><code>GetSamplingRules</code>: lấy tất cả sampling rules</li>
+        <li><code>GetSamplingTargets</code>, <code>GetSamplingStatisticSummaries</code>: nâng cao</li>
+      </ul>
+      <div class="note">X-Ray daemon cần IAM policy: <code>arn:aws:iam::aws:policy/AWSXrayWriteOnlyAccess</code></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0518.jpg" alt="Trang 518" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 518</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">X-Ray Read APIs</div>
+      <ul>
+        <li><code>GetServiceGraph</code>: main graph tổng quan</li>
+        <li><code>BatchGetTraces</code>: lấy danh sách traces theo ID</li>
+        <li><code>GetTraceSummaries</code>: lấy IDs và annotations cho traces trong khoảng thời gian (dùng filter)</li>
+        <li><code>GetTraceGraph</code>: lấy service graph cho một hoặc nhiều trace IDs cụ thể</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0519.jpg" alt="Trang 519" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 519</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">X-Ray với Elastic Beanstalk</div>
+      <ul>
+        <li>Beanstalk platforms đã tích hợp X-Ray daemon</li>
+        <li>Bật daemon qua Beanstalk console hoặc file config (<code>.ebextensions/xray-daemon.config</code>)</li>
+        <li>Đảm bảo instance profile có IAM permissions đúng</li>
+        <li>Đảm bảo application code được instrument với X-Ray SDK</li>
+      </ul>
+      <div class="note">X-Ray daemon <strong>không</strong> được cung cấp cho Multicontainer Docker</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0520.jpg" alt="Trang 520" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 520</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ECS + X-Ray: Các tùy chọn tích hợp</div>
+      <ul>
+        <li><strong>X-Ray Container as Daemon</strong>: một X-Ray Daemon container trên mỗi EC2 instance (dùng chung cho tất cả App Containers)</li>
+        <li><strong>X-Ray Container as Sidecar (EC2)</strong>: mỗi App Container có X-Ray Sidecar Container riêng</li>
+        <li><strong>Fargate – Sidecar</strong>: mỗi Fargate Task có X-Ray Sidecar Container</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0521.jpg" alt="Trang 521" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 521</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ECS + X-Ray: Task Definition mẫu</div>
+      <div class="diagram-note">Xem ví dụ Task Definition trong slide gốc hoặc tài liệu: docs.aws.amazon.com/xray/latest/devguide/xray-daemon-ecs.html</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0522.jpg" alt="Trang 522" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 522</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Distro for OpenTelemetry</div>
+      <ul>
+        <li>Phân phối của AWS cho dự án open-source OpenTelemetry — production-ready</li>
+        <li>Cung cấp APIs, libraries, agents và collector services thống nhất</li>
+        <li>Thu thập distributed traces và metrics từ ứng dụng</li>
+        <li>Auto-instrumentation Agents: không cần thay đổi code</li>
+        <li>Gửi traces và metrics đến nhiều dịch vụ: X-Ray, CloudWatch, Prometheus...</li>
+        <li>Hỗ trợ: EC2, ECS, EKS, Fargate, Lambda, on-premises</li>
+      </ul>
+      <div class="tip">Dùng AWS Distro for OpenTelemetry nếu muốn chuẩn hóa với open-source APIs hoặc gửi traces đến nhiều destinations cùng lúc</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0523.jpg" alt="Trang 523" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 523</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Distro for OpenTelemetry – Kiến trúc</div>
+      <div class="diagram-note">
+        Thu thập Traces (theo dõi request qua từng app) + Metrics (từ mỗi app) + AWS Resources &amp; Contextual Data → gửi đến: AWS X-Ray / Amazon CloudWatch / Amazon Managed Service for Prometheus / Partner Monitoring Solutions
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0524.jpg" alt="Trang 524" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 524</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS CloudTrail</div>
+      <ul>
+        <li>Cung cấp governance, compliance và audit cho AWS Account</li>
+        <li><strong>Bật mặc định</strong></li>
+        <li>Lưu lịch sử events/API calls trong AWS Account (từ Console, SDK, CLI, AWS Services)</li>
+        <li>Có thể gửi logs từ CloudTrail vào <strong>CloudWatch Logs</strong> hoặc <strong>S3</strong></li>
+        <li>Trail có thể áp dụng cho All Regions (mặc định) hoặc một region</li>
+      </ul>
+      <div class="tip">Nếu resource bị xóa trong AWS → điều tra CloudTrail trước!</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0525.jpg" alt="Trang 525" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 525</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudTrail Diagram</div>
+      <div class="diagram-note">SDK / CLI / Console / IAM Users &amp; Roles → API calls → CloudTrail Console (Inspect &amp; Audit) → có thể gửi đến CloudWatch Logs hoặc S3 Bucket</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0526.jpg" alt="Trang 526" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 526</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudTrail Events</div>
+      <h3>Management Events:</h3>
+      <ul>
+        <li>Các thao tác trên resources (IAM AttachRolePolicy, EC2 CreateSubnet, CloudTrail CreateTrail...)</li>
+        <li>Mặc định được log; phân biệt Read Events và Write Events</li>
+      </ul>
+      <h3>Data Events:</h3>
+      <ul>
+        <li>Mặc định <strong>không log</strong> (high volume); S3 object-level activity, Lambda Invoke API</li>
+      </ul>
+      <h3>CloudTrail Insights Events:</h3>
+      <ul>
+        <li>Phát hiện hoạt động bất thường (xem slide tiếp)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0527.jpg" alt="Trang 527" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 527</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudTrail Insights</div>
+      <ul>
+        <li>Phát hiện hoạt động bất thường: provision resource không chính xác, chạm service limits, bursts of IAM actions, khoảng trống trong periodic maintenance</li>
+        <li>CloudTrail Insights phân tích management events bình thường để tạo <strong>baseline</strong></li>
+        <li>Liên tục phân tích write events để phát hiện unusual patterns</li>
+        <li>Kết quả:
+          <ul>
+            <li>Hiển thị trên CloudTrail Console</li>
+            <li>Gửi event đến Amazon S3</li>
+            <li>Tạo EventBridge event (để tự động hóa)</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0528.jpg" alt="Trang 528" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 528</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudTrail Events Retention</div>
+      <ul>
+        <li>Events được lưu <strong>90 ngày</strong> trong CloudTrail</li>
+        <li>Để giữ events lâu hơn: log vào <strong>S3</strong> và dùng <strong>Athena</strong> để phân tích</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0529.jpg" alt="Trang 529" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 529</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EventBridge – Bắt API Calls qua CloudTrail</div>
+      <div class="diagram-note">
+        User gọi DynamoDB DeleteTable → CloudTrail log API call → EventBridge event → SNS alert cho Admin
+      </div>
+      <div class="note">Pattern hay dùng: phát hiện và cảnh báo khi có API calls nguy hiểm (xóa bảng, thay đổi Security Group...)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0530.jpg" alt="Trang 530" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 530</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon EventBridge + CloudTrail</div>
+      <div class="diagram-note">
+        <strong>Ví dụ 1:</strong> User AssumeRole (IAM API) → CloudTrail log → EventBridge event → SNS notification<br>
+        <strong>Ví dụ 2:</strong> User AuthorizeSecurityGroupIngress (EC2 API) → CloudTrail log → EventBridge event → SNS + edit SG Inbound Rules
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0531.jpg" alt="Trang 531" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 531</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CloudTrail vs CloudWatch vs X-Ray</div>
+      <h3>CloudTrail:</h3>
+      <ul>
+        <li>Audit API calls bởi users/services/console</li>
+        <li>Phát hiện unauthorized calls hoặc root cause của thay đổi</li>
+      </ul>
+      <h3>CloudWatch:</h3>
+      <ul>
+        <li>Metrics theo thời gian để monitoring</li>
+        <li>Logs: lưu trữ application logs</li>
+        <li>Alarms: notification khi metrics bất thường</li>
+      </ul>
+      <h3>X-Ray:</h3>
+      <ul>
+        <li>Automated Trace Analysis &amp; Central Service Map Visualization</li>
+        <li>Latency, Errors và Fault analysis</li>
+        <li>Request tracking qua distributed systems</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div><!-- end Monitoring slide-container -->

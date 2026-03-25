@@ -1,0 +1,339 @@
+<!-- ===== SECTION: Other Services ===== -->
+<div id="other_services" class="section-header">
+  <h2>Other Services</h2>
+  <span class="badge">Trang 882 – 898</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0882.jpg" alt="Trang 882" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 882</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Other Services</div>
+      <p>Tổng quan nhanh về các dịch vụ khác có thể xuất hiện trong đề thi.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0883.jpg" alt="Trang 883" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 883</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon Simple Email Service (SES)</div>
+      <ul>
+        <li>Fully managed service để gửi emails an toàn, global, quy mô lớn</li>
+        <li>Hỗ trợ inbound/outbound emails</li>
+        <li>Reputation dashboard, performance insights, anti-spam feedback</li>
+        <li>Thống kê: email deliveries, bounces, feedback loop results, email open</li>
+        <li>Hỗ trợ DKIM (DomainKeys Identified Mail) và SPF (Sender Policy Framework)</li>
+        <li>Flexible IP deployment: shared, dedicated, customer-owned IPs</li>
+        <li>Gửi email qua AWS Console, APIs, hoặc SMTP</li>
+        <li>Use cases: transactional, marketing và bulk email communications</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0884.jpg" alt="Trang 884" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 884</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon OpenSearch Service</div>
+      <ul>
+        <li>Amazon OpenSearch là kế thừa của Amazon ElasticSearch</li>
+        <li>DynamoDB chỉ query theo primary key hoặc indexes → OpenSearch cho phép <strong>search bất kỳ field nào</strong>, kể cả partial matches</li>
+        <li>Thường dùng OpenSearch như <strong>complement</strong> cho database khác</li>
+        <li>Hai chế độ: managed cluster hoặc serverless cluster</li>
+        <li>Không hỗ trợ SQL gốc (có thể bật qua plugin)</li>
+        <li>Ingestion từ Kinesis Data Firehose, AWS IoT, CloudWatch Logs</li>
+        <li>Bảo mật qua Cognito &amp; IAM, KMS encryption, TLS</li>
+        <li>Đi kèm OpenSearch Dashboards (visualization)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0885.jpg" alt="Trang 885" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 885</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">OpenSearch Patterns — DynamoDB</div>
+      <div class="diagram-note">
+        Client CRUD → DynamoDB Table → DynamoDB Stream → Lambda Function → Amazon OpenSearch<br>
+        Client → API to search items → Amazon OpenSearch<br>
+        Client → API to retrieve items → DynamoDB
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0886.jpg" alt="Trang 886" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 886</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">OpenSearch Patterns — CloudWatch Logs</div>
+      <div class="diagram-note">
+        <strong>Real time:</strong> CloudWatch Logs → Subscription Filter → Lambda Function (managed by AWS) → Amazon OpenSearch<br>
+        <strong>Near Real Time:</strong> CloudWatch Logs → Subscription Filter → Kinesis Data Firehose → Amazon OpenSearch
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0887.jpg" alt="Trang 887" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 887</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">OpenSearch Patterns — Kinesis</div>
+      <div class="diagram-note">
+        <strong>Near Real Time:</strong> Kinesis Data Streams → Kinesis Data Firehose (data transformation Lambda) → Amazon OpenSearch<br>
+        <strong>Real Time:</strong> Kinesis Data Streams → Lambda Function → Amazon OpenSearch
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0888.jpg" alt="Trang 888" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 888</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon Athena</div>
+      <ul>
+        <li>Serverless query service để phân tích dữ liệu lưu trong Amazon S3</li>
+        <li>Dùng standard SQL để query files (xây dựng trên Presto)</li>
+        <li>Hỗ trợ: CSV, JSON, ORC, Avro, Parquet</li>
+        <li>Giá: <strong>$5.00 / TB</strong> dữ liệu được scan</li>
+        <li>Thường dùng cùng Amazon QuickSight cho reporting/dashboards</li>
+        <li>Use cases: Business intelligence / analytics, phân tích VPC Flow Logs, ELB Logs, CloudTrail trails...</li>
+        <li><em>Exam Tip:</em> analyze data in S3 using serverless SQL → dùng Athena</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0889.jpg" alt="Trang 889" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 889</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon Athena — Cải thiện Performance</div>
+      <ul>
+        <li>Dùng <strong>columnar data</strong> để tiết kiệm chi phí (scan ít hơn): Apache Parquet hoặc ORC được khuyến nghị. Dùng Glue để convert sang Parquet/ORC.</li>
+        <li><strong>Nén dữ liệu</strong> để tải nhỏ hơn (bzip2, gzip, lz4, snappy, zlip, zstd...)</li>
+        <li><strong>Partition datasets</strong> trong S3 để query dễ hơn trên virtual columns:
+          <code>s3://yourBucket/pathToTable/PARTITION_COLUMN=VALUE/...</code>
+        </li>
+        <li>Dùng <strong>file lớn hơn</strong> (&gt;128 MB) để giảm overhead</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0890.jpg" alt="Trang 890" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 890</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon Athena — Federated Query</div>
+      <ul>
+        <li>Cho phép chạy SQL queries trên dữ liệu trong relational, non-relational, object, và custom data sources (AWS hoặc on-premises)</li>
+        <li>Dùng <strong>Data Source Connectors</strong> chạy trên AWS Lambda để thực hiện Federated Queries (VD: CloudWatch Logs, DynamoDB, RDS...)</li>
+        <li>Lưu kết quả về Amazon S3</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0891.jpg" alt="Trang 891" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 891</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon MSK (Managed Streaming for Apache Kafka)</div>
+      <ul>
+        <li>Alternative cho Amazon Kinesis</li>
+        <li>Fully managed Apache Kafka trên AWS</li>
+        <li>Tạo, cập nhật, xóa clusters dễ dàng</li>
+        <li>MSK tự tạo &amp; quản lý Kafka brokers nodes &amp; Zookeeper nodes</li>
+        <li>Deploy MSK cluster trong VPC, multi-AZ (tối đa 3 cho HA)</li>
+        <li>Tự động recovery từ lỗi Apache Kafka phổ biến</li>
+        <li>Dữ liệu lưu trên EBS volumes lâu dài tùy ý</li>
+        <li><strong>MSK Serverless:</strong> chạy Apache Kafka trên MSK mà không cần quản lý capacity. MSK tự provision resources và scale compute &amp; storage.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0892.jpg" alt="Trang 892" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 892</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Apache Kafka — Tổng quan cao cấp</div>
+      <div class="diagram-note">
+        Producers (Kinesis, IoT, RDS...) → write to topic → MSK Cluster (Broker 1, 2, 3 với replication)<br>
+        MSK Cluster → poll from topic → Consumers (EMR, S3, SageMaker, Kinesis, RDS...)
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0893.jpg" alt="Trang 893" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 893</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Kinesis Data Streams vs Amazon MSK</div>
+      <table>
+        <tr><th>Tiêu chí</th><th>Kinesis Data Streams</th><th>Amazon MSK</th></tr>
+        <tr><td>Giới hạn message</td><td>1 MB</td><td>1MB mặc định, cấu hình được (VD: 10MB)</td></tr>
+        <tr><td>Cấu trúc dữ liệu</td><td>Data Streams với Shards</td><td>Kafka Topics với Partitions</td></tr>
+        <tr><td>Scaling</td><td>Shard Splitting &amp; Merging</td><td>Chỉ thêm partitions vào topic</td></tr>
+        <tr><td>Encryption in-flight</td><td>TLS</td><td>PLAINTEXT hoặc TLS</td></tr>
+        <tr><td>Encryption at-rest</td><td>KMS</td><td>KMS</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0894.jpg" alt="Trang 894" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 894</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon MSK Consumers</div>
+      <p>Các consumers có thể sử dụng Amazon MSK:</p>
+      <ul>
+        <li>Kinesis Data Analytics for Apache Flink</li>
+        <li>AWS Glue Streaming ETL Jobs (powered by Apache Spark Streaming)</li>
+        <li>Lambda</li>
+        <li>Amazon EC2 / ECS / EKS Applications</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0895.jpg" alt="Trang 895" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 895</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Certificate Manager (ACM)</div>
+      <ul>
+        <li>Dễ dàng provision, manage và deploy SSL/TLS Certificates</li>
+        <li>Cung cấp in-flight encryption cho websites (HTTPS)</li>
+        <li>Hỗ trợ cả public và private TLS certificates</li>
+        <li>Public TLS certificates: <strong>miễn phí</strong></li>
+        <li>Tự động renew TLS certificates</li>
+        <li>Tích hợp với:
+          <ul>
+            <li>Elastic Load Balancers</li>
+            <li>CloudFront Distributions</li>
+            <li>APIs trên API Gateway</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0896.jpg" alt="Trang 896" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 896</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Private Certificate Authority (CA)</div>
+      <ul>
+        <li>Managed service cho phép tạo private Certificate Authorities (CA), bao gồm root và subordinary CAs</li>
+        <li>Issue và deploy end-entity X.509 certificates</li>
+        <li>Certificates chỉ được tin cậy bởi tổ chức của bạn (không phải internet công cộng)</li>
+        <li>Hoạt động với các AWS services tích hợp với ACM</li>
+        <li>Use cases: TLS communication mã hóa, code signing, authenticate users/computers/APIs/IoT, PKI doanh nghiệp</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0897.jpg" alt="Trang 897" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 897</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Macie</div>
+      <ul>
+        <li>Fully managed data security và data privacy service</li>
+        <li>Dùng machine learning và pattern matching để phát hiện và bảo vệ dữ liệu nhạy cảm trong AWS</li>
+        <li>Giúp nhận diện và cảnh báo về dữ liệu nhạy cảm, đặc biệt là <strong>PII (Personally Identifiable Information)</strong></li>
+      </ul>
+      <div class="diagram-note">S3 Buckets → Macie phân tích → Discover Sensitive Data (PII) → notify → Amazon EventBridge → integrations</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0898.jpg" alt="Trang 898" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 898</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS AppConfig</div>
+      <ul>
+        <li>Configure, validate và deploy <strong>dynamic configurations</strong></li>
+        <li>Deploy thay đổi configuration động vào ứng dụng độc lập với code deployments</li>
+        <li>Không cần restart ứng dụng</li>
+        <li>Các use cases: feature flags, application tuning, allow/block listing...</li>
+        <li>Dùng với apps trên EC2, Lambda, ECS, EKS...</li>
+        <li>Gradually deploy configuration changes và rollback nếu có lỗi</li>
+        <li>Validate configuration trước khi deploy:
+          <ul>
+            <li><strong>JSON Schema</strong> (syntactic check)</li>
+            <li><strong>Lambda Function</strong> — code để validation (semantic check)</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div><!-- end slide-container -->

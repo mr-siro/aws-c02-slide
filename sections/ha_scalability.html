@@ -1,0 +1,776 @@
+<!-- ===== SECTION: HIGH AVAILABILITY & SCALABILITY ===== -->
+<div id="ha-scalability" class="section-header">
+  <h2>High Availability &amp; Scalability – ELB &amp; ASG</h2>
+  <span class="badge">Trang 95 – 137</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0095.jpg" alt="Trang 95" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 95</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">High Availability &amp; Scalability</div>
+      <p>Phần này đề cập đến khả năng mở rộng (scalability), tính sẵn sàng cao (high availability), <strong>Elastic Load Balancer (ELB)</strong> và <strong>Auto Scaling Group (ASG)</strong>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0096.jpg" alt="Trang 96" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 96</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Scalability &amp; High Availability</div>
+      <ul>
+        <li><strong>Scalability</strong>: ứng dụng/hệ thống có thể xử lý tải lớn hơn bằng cách thích nghi</li>
+        <li>Có 2 loại scalability: <span class="tag green">Vertical</span> và <span class="tag orange">Horizontal (= Elasticity)</span></li>
+        <li>Scalability và High Availability có liên quan nhưng là 2 khái niệm khác nhau</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0097.jpg" alt="Trang 97" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 97</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Vertical Scalability (Mở rộng theo chiều dọc)</div>
+      <ul>
+        <li>Tăng <strong>kích thước</strong> của instance (nâng cấp phần cứng)</li>
+        <li>Ví dụ: từ t2.micro lên t2.large</li>
+        <li>Phổ biến với hệ thống phi phân tán như cơ sở dữ liệu (RDS, ElastiCache)</li>
+        <li>Có giới hạn về mức độ scale (giới hạn phần cứng)</li>
+      </ul>
+      <div class="diagram-note">Ví dụ: tổng đài điện thoại — nhân viên trình độ thấp → nâng lên nhân viên trình độ cao hơn</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0098.jpg" alt="Trang 98" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 98</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Horizontal Scalability (Mở rộng theo chiều ngang)</div>
+      <ul>
+        <li>Tăng <strong>số lượng</strong> instance/hệ thống</li>
+        <li>Đòi hỏi kiến trúc phân tán (distributed systems)</li>
+        <li>Phổ biến với web application và ứng dụng hiện đại</li>
+        <li>Dễ dàng thực hiện nhờ Cloud (Amazon EC2)</li>
+      </ul>
+      <div class="diagram-note">Ví dụ: tổng đài — thêm nhiều nhân viên để xử lý nhiều cuộc gọi hơn</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0099.jpg" alt="Trang 99" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 99</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">High Availability (Tính sẵn sàng cao)</div>
+      <ul>
+        <li>Thường đi kèm với horizontal scaling</li>
+        <li>Chạy ứng dụng trên <strong>ít nhất 2 data centers</strong> (tức là ≥ 2 Availability Zones)</li>
+        <li>Mục tiêu: <strong>sống sót qua sự cố</strong> của một data center</li>
+        <li>HA thụ động: ví dụ RDS Multi-AZ (standby tự động)</li>
+        <li>HA chủ động: horizontal scaling trên nhiều AZ</li>
+      </ul>
+      <div class="diagram-note">Ví dụ: tổng đài đặt ở cả New York và San Francisco — nếu NYC mất điện, SF vẫn hoạt động</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0100.jpg" alt="Trang 100" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 100</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">HA &amp; Scalability cho EC2</div>
+      <ul>
+        <li><strong>Vertical Scaling:</strong> tăng kích thước instance (scale up/down) — từ t2.nano (0.5GB RAM, 1 vCPU) đến u-12tb1.metal (12.3TB RAM, 448 vCPU)</li>
+        <li><strong>Horizontal Scaling:</strong> tăng số lượng instance (scale out/in) — dùng Auto Scaling Group và Load Balancer</li>
+        <li><strong>High Availability:</strong> chạy instance cho cùng ứng dụng trên nhiều AZ — dùng Multi-AZ ASG và Multi-AZ Load Balancer</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0101.jpg" alt="Trang 101" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 101</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Load Balancing là gì?</div>
+      <ul>
+        <li><strong>Load Balancer</strong> là các server chuyển tiếp traffic đến nhiều server phía sau (downstream) — ví dụ: các EC2 instances</li>
+      </ul>
+      <div class="diagram-note">Người dùng → Elastic Load Balancer → EC2 Instance 1 / EC2 Instance 2 / EC2 Instance 3</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0102.jpg" alt="Trang 102" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 102</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Tại sao dùng Load Balancer?</div>
+      <ul>
+        <li>Phân tải (spread load) qua nhiều instance downstream</li>
+        <li>Cung cấp một điểm truy cập duy nhất (DNS) cho ứng dụng</li>
+        <li>Xử lý liền mạch khi instance phía sau bị lỗi</li>
+        <li>Định kỳ health check các instances</li>
+        <li>Xử lý SSL termination (HTTPS) cho website</li>
+        <li>Kích hoạt stickiness bằng cookies</li>
+        <li>Tính sẵn sàng cao across nhiều AZ</li>
+        <li>Tách biệt public traffic và private traffic</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0103.jpg" alt="Trang 103" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 103</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Tại sao dùng Elastic Load Balancer?</div>
+      <ul>
+        <li>ELB là <strong>managed load balancer</strong> — AWS đảm bảo hoạt động, lo upgrades, maintenance, HA</li>
+        <li>Tốn kém hơn tự dựng load balancer, nhưng ít công sức hơn nhiều</li>
+        <li>Tích hợp sẵn với: EC2, ASG, ECS, ACM, CloudWatch, Route 53, WAF, Global Accelerator</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0104.jpg" alt="Trang 104" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 104</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Health Checks</div>
+      <ul>
+        <li>Health Check rất quan trọng với Load Balancer — giúp biết instance nào sẵn sàng nhận request</li>
+        <li>Health check được thực hiện trên một <strong>port</strong> và <strong>route</strong> cụ thể (thường là <code>/health</code>)</li>
+        <li>Nếu phản hồi <strong>không phải HTTP 200 (OK)</strong> → instance được coi là không khỏe (unhealthy)</li>
+      </ul>
+      <div class="diagram-note">ELB → gửi request HTTP đến EC2:4567/health → nếu trả về 200 thì healthy</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0105.jpg" alt="Trang 105" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 105</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Các loại Load Balancer trên AWS</div>
+      <ul>
+        <li><span class="tag">CLB</span> <strong>Classic Load Balancer</strong> (v1 – 2009) — HTTP, HTTPS, TCP, SSL</li>
+        <li><span class="tag green">ALB</span> <strong>Application Load Balancer</strong> (v2 – 2016) — HTTP, HTTPS, WebSocket</li>
+        <li><span class="tag orange">NLB</span> <strong>Network Load Balancer</strong> (v2 – 2017) — TCP, TLS, UDP</li>
+        <li><span class="tag">GWLB</span> <strong>Gateway Load Balancer</strong> (2020) — Layer 3 (IP Protocol)</li>
+      </ul>
+      <div class="tip">Nên dùng thế hệ mới (ALB, NLB) — nhiều tính năng hơn. Có thể cấu hình internal (private) hoặc external (public).</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0106.jpg" alt="Trang 106" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 106</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Security Groups cho Load Balancer</div>
+      <div class="diagram-note">Người dùng → HTTPS/HTTP từ mọi nơi → Load Balancer Security Group → HTTP chỉ từ Load Balancer → EC2 Application Security Group</div>
+      <div class="note">EC2 chỉ chấp nhận traffic <strong>từ Load Balancer</strong>, không trực tiếp từ internet — tăng bảo mật</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0107.jpg" alt="Trang 107" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 107</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Classic Load Balancer (CLB – v1)</div>
+      <ul>
+        <li>Hỗ trợ TCP (Layer 4), HTTP &amp; HTTPS (Layer 7)</li>
+        <li>Health check: TCP hoặc HTTP</li>
+        <li>Hostname cố định: <code>XXX.region.elb.amazonaws.com</code></li>
+      </ul>
+      <div class="note">CLB là thế hệ cũ, không nên dùng cho ứng dụng mới</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0108.jpg" alt="Trang 108" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 108</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Application Load Balancer (ALB – v2) phần 1</div>
+      <ul>
+        <li>Layer 7 (HTTP)</li>
+        <li>Load balancing đến nhiều HTTP applications trên nhiều máy (<strong>target groups</strong>)</li>
+        <li>Load balancing đến nhiều apps trên cùng một máy (ví dụ: containers)</li>
+        <li>Hỗ trợ HTTP/2 và WebSocket</li>
+        <li>Hỗ trợ redirect (ví dụ: từ HTTP sang HTTPS)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0109.jpg" alt="Trang 109" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 109</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Application Load Balancer (ALB – v2) phần 2</div>
+      <p>ALB hỗ trợ routing theo:</p>
+      <ul>
+        <li><strong>Path:</strong> <code>example.com/users</code> vs <code>example.com/posts</code></li>
+        <li><strong>Hostname:</strong> <code>one.example.com</code> vs <code>other.example.com</code></li>
+        <li><strong>Query String / Headers:</strong> <code>example.com/users?id=123</code></li>
+      </ul>
+      <div class="tip">ALB rất phù hợp cho kiến trúc <strong>microservices</strong> và <strong>container-based</strong> (Docker, ECS) — có tính năng port mapping động</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0110.jpg" alt="Trang 110" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 110</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ALB – Routing theo Path (Sơ đồ)</div>
+      <div class="diagram-note">ALB nhận traffic từ internet → Route /user → Target Group cho Users · Route /search → Target Group cho Search application · Mỗi Target Group có Health Check riêng</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0111.jpg" alt="Trang 111" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 111</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ALB – Target Groups</div>
+      <p>Các loại Target Group ALB hỗ trợ:</p>
+      <ul>
+        <li><span class="tag green">EC2 instances</span> Có thể quản lý bởi Auto Scaling Group — HTTP</li>
+        <li><span class="tag green">ECS tasks</span> Quản lý bởi ECS — HTTP</li>
+        <li><span class="tag green">Lambda functions</span> HTTP request được chuyển đổi thành JSON event</li>
+        <li><span class="tag green">IP Addresses</span> Phải là Private IP</li>
+      </ul>
+      <div class="note">Health check thực hiện ở cấp <strong>Target Group</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0112.jpg" alt="Trang 112" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 112</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ALB – Routing theo Query String</div>
+      <div class="diagram-note">ALB nhận request từ internet → ?Platform=Mobile → Target Group 1 (EC2 trên AWS) · ?Platform=Desktop → Target Group 2 (On-premises qua Private IP)</div>
+      <p>ALB có thể route traffic dựa trên query parameter — linh hoạt kết hợp AWS với on-premises.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0113.jpg" alt="Trang 113" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 113</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ALB – Những điều cần biết</div>
+      <ul>
+        <li>Hostname cố định: <code>XXX.region.elb.amazonaws.com</code></li>
+        <li>EC2 instance <strong>không nhìn thấy IP thực của client</strong></li>
+        <li>IP thực của client được đặt vào header <code>X-Forwarded-For</code></li>
+        <li>Port: <code>X-Forwarded-Port</code> · Protocol: <code>X-Forwarded-Proto</code></li>
+      </ul>
+      <div class="diagram-note">Client (12.34.56.78) → ALB (connection termination) → EC2 nhận request với X-Forwarded-For: 12.34.56.78</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0114.jpg" alt="Trang 114" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 114</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Network Load Balancer (NLB – v2)</div>
+      <ul>
+        <li>Layer 4 — chuyển tiếp TCP &amp; UDP traffic đến instances</li>
+        <li>Xử lý <strong>hàng triệu request mỗi giây</strong></li>
+        <li>Độ trễ cực thấp (ultra-low latency)</li>
+        <li>Có một <strong>Static IP trên mỗi AZ</strong>, hỗ trợ Elastic IP (tiện whitelist IP)</li>
+        <li>Dùng cho: hiệu suất cực cao, traffic TCP/UDP</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0115.jpg" alt="Trang 115" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 115</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">NLB – Sơ đồ hoạt động</div>
+      <div class="diagram-note">NLB nhận TCP traffic → routing đến Target Group Users (TCP) hoặc Target Group Search (HTTP) · Mỗi Target Group có Health Check riêng</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0116.jpg" alt="Trang 116" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 116</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">NLB – Target Groups</div>
+      <ul>
+        <li><span class="tag green">EC2 instances</span></li>
+        <li><span class="tag green">IP Addresses</span> Phải là Private IP</li>
+        <li><span class="tag green">Application Load Balancer</span> NLB có thể đứng trước ALB</li>
+      </ul>
+      <div class="note">Health Check hỗ trợ giao thức: TCP, HTTP, HTTPS</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0117.jpg" alt="Trang 117" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 117</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Gateway Load Balancer (GWLB)</div>
+      <ul>
+        <li>Triển khai, scale và quản lý <strong>fleet thiết bị mạng ảo của bên thứ 3</strong> trên AWS</li>
+        <li>Ví dụ: Firewall, IDS/IPS, Deep Packet Inspection, payload manipulation</li>
+        <li>Hoạt động ở <strong>Layer 3 (Network Layer)</strong> — IP Packets</li>
+        <li>Kết hợp: <strong>Transparent Network Gateway</strong> (một điểm vào/ra duy nhất) + <strong>Load Balancer</strong> (phân tải đến các virtual appliance)</li>
+        <li>Dùng giao thức <strong>GENEVE</strong> trên port 6081</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0118.jpg" alt="Trang 118" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 118</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">GWLB – Target Groups</div>
+      <ul>
+        <li><span class="tag green">EC2 instances</span></li>
+        <li><span class="tag green">IP Addresses</span> Phải là Private IP</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0119.jpg" alt="Trang 119" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 119</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Sticky Sessions (Session Affinity)</div>
+      <ul>
+        <li>Đảm bảo <strong>cùng một client luôn được route đến cùng một instance</strong></li>
+        <li>Hoạt động với CLB, ALB, và NLB</li>
+        <li>Cookie dùng cho stickiness có thời hạn hết hạn</li>
+        <li>Use case: tránh mất dữ liệu session của người dùng</li>
+      </ul>
+      <div class="warn">Sticky sessions có thể tạo <strong>mất cân bằng tải</strong> trên các EC2 instances phía sau</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0120.jpg" alt="Trang 120" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 120</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Sticky Sessions – Tên Cookie</div>
+      <h3>Application-based Cookies</h3>
+      <ul>
+        <li><strong>Custom cookie:</strong> do target tạo, chứa thuộc tính tùy chỉnh, tên tự đặt (không dùng AWSALB, AWSALBAPP, AWSALBTG)</li>
+        <li><strong>Application cookie:</strong> do load balancer tạo, tên là <code>AWSALBAPP</code></li>
+      </ul>
+      <h3>Duration-based Cookies</h3>
+      <ul>
+        <li>Do load balancer tạo</li>
+        <li>Tên: <code>AWSALB</code> (ALB) hoặc <code>AWSELB</code> (CLB)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0121.jpg" alt="Trang 121" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 121</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cross-Zone Load Balancing</div>
+      <div class="diagram-note">
+        <strong>Có Cross-Zone LB:</strong> Mỗi LB node phân tải đều cho tất cả instance trên mọi AZ (mỗi instance nhận 10%)<br>
+        <strong>Không có Cross-Zone LB:</strong> Mỗi LB node chỉ phân tải trong AZ của nó (AZ1 có 2 instance: 25% mỗi cái, AZ2 có 8 instance: 6.25% mỗi cái)
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0122.jpg" alt="Trang 122" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 122</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cross-Zone Load Balancing – Cấu hình theo loại LB</div>
+      <ul>
+        <li><strong>ALB:</strong> <span class="tag green">Bật mặc định</span> (có thể tắt ở Target Group level), không tính phí inter-AZ data</li>
+        <li><strong>NLB &amp; GWLB:</strong> <span class="tag red">Tắt mặc định</span>, tính phí inter-AZ data nếu bật</li>
+        <li><strong>CLB:</strong> <span class="tag red">Tắt mặc định</span>, không tính phí inter-AZ data nếu bật</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0123.jpg" alt="Trang 123" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 123</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SSL/TLS – Cơ bản</div>
+      <ul>
+        <li><strong>SSL certificate</strong> cho phép traffic giữa client và load balancer được <strong>mã hóa khi truyền (in-flight encryption)</strong></li>
+        <li>SSL = Secure Sockets Layer · TLS = Transport Layer Security (phiên bản mới hơn)</li>
+        <li>Ngày nay phần lớn dùng TLS nhưng người ta vẫn gọi là SSL</li>
+        <li>SSL certificate công khai được cấp bởi Certificate Authorities (CA): Comodo, Symantec, GoDaddy, Letsencrypt...</li>
+        <li>Có ngày hết hạn và phải được gia hạn</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0124.jpg" alt="Trang 124" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 124</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Load Balancer – SSL Certificates</div>
+      <ul>
+        <li>LB dùng chứng chỉ X.509 (SSL/TLS server certificate)</li>
+        <li>Quản lý chứng chỉ qua <strong>ACM</strong> (AWS Certificate Manager) hoặc upload chứng chỉ riêng</li>
+        <li>HTTPS listener: chỉ định certificate mặc định, thêm danh sách cert cho nhiều domain</li>
+        <li>Client dùng <strong>SNI</strong> (Server Name Indication) để chỉ rõ hostname cần kết nối</li>
+      </ul>
+      <div class="diagram-note">Users → HTTPS (mã hóa) → Load Balancer → HTTP (mạng nội bộ VPC) → EC2</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0125.jpg" alt="Trang 125" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 125</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SSL – Server Name Indication (SNI)</div>
+      <ul>
+        <li>SNI giải quyết vấn đề load nhiều SSL certificate trên một web server (phục vụ nhiều website)</li>
+        <li>Client báo hostname của server trong SSL handshake ban đầu → server chọn đúng certificate</li>
+      </ul>
+      <div class="note">
+        Chỉ hoạt động với: <span class="tag green">ALB</span> <span class="tag green">NLB</span> <span class="tag green">CloudFront</span><br>
+        Không hoạt động với: <span class="tag red">CLB (thế hệ cũ)</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0126.jpg" alt="Trang 126" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 126</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ELB – SSL Certificates theo loại LB</div>
+      <ul>
+        <li><strong>CLB:</strong> Chỉ hỗ trợ <strong>một</strong> SSL certificate — cần nhiều CLB cho nhiều hostname/cert</li>
+        <li><strong>ALB:</strong> Hỗ trợ nhiều listener với nhiều SSL certificate — dùng SNI</li>
+        <li><strong>NLB:</strong> Hỗ trợ nhiều listener với nhiều SSL certificate — dùng SNI</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0127.jpg" alt="Trang 127" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 127</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Connection Draining</div>
+      <ul>
+        <li><strong>Connection Draining</strong> (CLB) / <strong>Deregistration Delay</strong> (ALB &amp; NLB)</li>
+        <li>Thời gian chờ hoàn thành các <em>in-flight requests</em> khi instance đang deregister hoặc unhealthy</li>
+        <li>Ngừng gửi request mới đến instance đang draining</li>
+        <li>Thời gian: 1 đến 3600 giây (mặc định: 300 giây), có thể đặt 0 để tắt</li>
+      </ul>
+      <div class="tip">Request ngắn → đặt giá trị nhỏ để giảm thời gian chờ</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0128.jpg" alt="Trang 128" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 128</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Auto Scaling Group (ASG) là gì?</div>
+      <ul>
+        <li>Tải trên website/ứng dụng thay đổi theo thời gian — Cloud cho phép tạo/xóa server rất nhanh</li>
+        <li><strong>ASG</strong> có mục tiêu:
+          <ul>
+            <li><strong>Scale out</strong> (thêm EC2) khi tải tăng</li>
+            <li><strong>Scale in</strong> (bớt EC2) khi tải giảm</li>
+            <li>Đảm bảo số lượng instance trong phạm vi min/max</li>
+            <li>Tự động đăng ký instance mới vào load balancer</li>
+            <li>Tự động tạo lại instance nếu instance cũ unhealthy</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="tip">ASG <strong>miễn phí</strong> — chỉ trả tiền cho EC2 instances bên trong</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0129.jpg" alt="Trang 129" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 129</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Auto Scaling Group – Sơ đồ</div>
+      <div class="diagram-note">ASG với Minimum Capacity, Desired Capacity và Maximum Capacity · Tự động scale out thêm instances khi cần · Giữ số lượng instance trong phạm vi đã cấu hình</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0130.jpg" alt="Trang 130" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 130</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ASG kết hợp Load Balancer</div>
+      <div class="diagram-note">Users → ELB → EC2 instances trong ASG · ELB thực hiện health check cho EC2 instances · ASG tự thêm/bớt instances và đăng ký với ELB</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0131.jpg" alt="Trang 131" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 131</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ASG – Launch Template</div>
+      <p>Cấu hình ASG sử dụng <strong>Launch Template</strong> (Launch Configurations cũ đã bị khai tử), bao gồm:</p>
+      <ul>
+        <li>AMI + Instance Type</li>
+        <li>EC2 User Data, EBS Volumes, Security Groups, SSH Key Pair</li>
+        <li>IAM Roles cho EC2, Network + Subnets, Load Balancer</li>
+        <li>Min / Max size và Initial Capacity</li>
+        <li>Scaling Policies</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0132.jpg" alt="Trang 132" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 132</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ASG – CloudWatch Alarms &amp; Scaling</div>
+      <ul>
+        <li>Có thể scale ASG dựa trên <strong>CloudWatch Alarms</strong></li>
+        <li>Alarm theo dõi metric (ví dụ: Average CPU, custom metric)</li>
+        <li>Metric như Average CPU được tính cho toàn bộ instances trong ASG</li>
+        <li>Dựa trên alarm → tạo <strong>scale-out policy</strong> (thêm instance) hoặc <strong>scale-in policy</strong> (bớt instance)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0133.jpg" alt="Trang 133" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 133</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ASG – Các loại Scaling Policy</div>
+      <h3>Dynamic Scaling</h3>
+      <ul>
+        <li><strong>Target Tracking Scaling:</strong> Dễ cấu hình — Ví dụ: giữ CPU trung bình khoảng 40%</li>
+        <li><strong>Simple / Step Scaling:</strong> Khi alarm kích hoạt (CPU &gt;70% → thêm 2 instances; CPU &lt;30% → bớt 1 instance)</li>
+      </ul>
+      <h3>Scheduled Scaling</h3>
+      <ul>
+        <li>Dự đoán trước theo pattern đã biết</li>
+        <li>Ví dụ: tăng min capacity lên 10 vào 5 giờ chiều thứ Sáu hàng tuần</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0134.jpg" alt="Trang 134" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 134</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ASG – Predictive Scaling</div>
+      <ul>
+        <li><strong>Predictive Scaling:</strong> Liên tục dự báo tải và lên lịch scale trước</li>
+      </ul>
+      <div class="diagram-note">Biểu đồ: ML model phân tích lịch sử tải → dự báo → lên lịch scaling action trước giờ cao điểm</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0135.jpg" alt="Trang 135" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 135</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Các metric phù hợp để scale</div>
+      <ul>
+        <li><span class="tag green">CPUUtilization</span> CPU trung bình của tất cả instances</li>
+        <li><span class="tag green">RequestCountPerTarget</span> Số request trên mỗi EC2 instance ổn định</li>
+        <li><span class="tag green">Average Network In/Out</span> Phù hợp khi ứng dụng bị giới hạn bởi băng thông mạng</li>
+        <li><span class="tag">Custom Metric</span> Bất kỳ metric tùy chỉnh nào bạn đẩy lên CloudWatch</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0136.jpg" alt="Trang 136" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 136</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ASG – Scaling Cooldowns</div>
+      <ul>
+        <li>Sau mỗi hoạt động scaling, có <strong>cooldown period</strong> (mặc định 300 giây)</li>
+        <li>Trong cooldown period, ASG <strong>không launch hay terminate</strong> thêm instance (cho phép metrics ổn định)</li>
+      </ul>
+      <div class="tip">Dùng <strong>AMI đã cài sẵn phần mềm</strong> để giảm thời gian cấu hình instance → phục vụ request nhanh hơn → giảm cooldown period</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0137.jpg" alt="Trang 137" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 137</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">ASG – Instance Refresh</div>
+      <ul>
+        <li>Mục tiêu: cập nhật Launch Template và <strong>tái tạo toàn bộ EC2 instances</strong></li>
+        <li>Dùng tính năng native <strong>Instance Refresh</strong></li>
+        <li>Cấu hình: <strong>Minimum Healthy Percentage</strong> (% instances phải healthy trong quá trình refresh)</li>
+        <li>Chỉ định <strong>warm-up time</strong> (thời gian instance mới cần để sẵn sàng)</li>
+      </ul>
+      <div class="diagram-note">ASG với Old Launch Template → kích hoạt StartInstanceRefresh (min healthy: 60%) → dần thay thế bằng New Launch Template</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end HA & Scalability slide-container -->

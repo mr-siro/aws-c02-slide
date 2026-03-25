@@ -1,0 +1,881 @@
+<!-- ===== SECTION: Amazon API Gateway ===== -->
+<div id="apigateway" class="section-header">
+  <h2>Amazon API Gateway</h2>
+  <span class="badge">Trang 662 – 705</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0662.jpg" alt="Trang 662" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 662</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon API Gateway — Build, Deploy và Manage APIs</div>
+      <p>Dịch vụ cho phép xây dựng, triển khai và quản lý APIs ở quy mô lớn trên AWS.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0663.jpg" alt="Trang 663" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 663</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Ví dụ: Xây dựng Serverless API</div>
+      <div class="diagram-note">Client → REST API → API Gateway → PROXY REQUESTS → Lambda → CRUD → DynamoDB</div>
+      <p>API Gateway đóng vai trò cổng vào (gateway), chuyển tiếp request đến Lambda, Lambda tương tác với DynamoDB.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0664.jpg" alt="Trang 664" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 664</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS API Gateway — Tổng quan</div>
+      <ul>
+        <li>Kết hợp Lambda + API Gateway: không cần quản lý infrastructure</li>
+        <li>Hỗ trợ WebSocket Protocol</li>
+        <li>Quản lý API versioning (v1, v2...)</li>
+        <li>Xử lý nhiều môi trường (dev, test, prod...)</li>
+        <li>Bảo mật (Authentication và Authorization)</li>
+        <li>Tạo API keys, throttling request</li>
+        <li>Import Swagger / OpenAPI để định nghĩa API nhanh chóng</li>
+        <li>Transform và validate requests/responses</li>
+        <li>Generate SDK và API specifications</li>
+        <li>Cache API responses</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0665.jpg" alt="Trang 665" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 665</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – Integrations (Tổng quan)</div>
+      <ul>
+        <li><strong>Lambda Function:</strong> Gọi Lambda function — cách dễ nhất để expose REST API backed by Lambda</li>
+        <li><strong>HTTP:</strong> Expose HTTP endpoints trong backend (ví dụ: internal HTTP API on-premise, ALB). Lý do: thêm rate limiting, caching, authentication, API keys...</li>
+        <li><strong>AWS Service:</strong> Expose bất kỳ AWS API qua API Gateway (ví dụ: khởi động Step Function workflow, gửi message lên SQS). Lý do: thêm authentication, deploy public, rate control...</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0666.jpg" alt="Trang 666" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 666</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – AWS Service Integration (Ví dụ Kinesis)</div>
+      <div class="diagram-note">Client requests → API Gateway → Kinesis Data Streams (send records) → Kinesis Data Firehose → Amazon S3 (store .json files)</div>
+      <p>API Gateway làm lớp giao tiếp công khai, tích hợp trực tiếp với AWS services mà không cần Lambda.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0667.jpg" alt="Trang 667" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 667</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – Loại Endpoint</div>
+      <ul>
+        <li><strong>Edge-Optimized (mặc định):</strong> Dành cho client toàn cầu. Request đi qua CloudFront Edge locations (giảm latency). API Gateway vẫn nằm ở một region.</li>
+        <li><strong>Regional:</strong> Dành cho client trong cùng region. Có thể kết hợp thủ công với CloudFront (kiểm soát caching tốt hơn).</li>
+        <li><strong>Private:</strong> Chỉ truy cập từ VPC qua interface VPC endpoint (ENI). Dùng resource policy để định nghĩa quyền truy cập.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0668.jpg" alt="Trang 668" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 668</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – Bảo mật</div>
+      <ul>
+        <li><strong>Xác thực người dùng qua:</strong>
+          <ul>
+            <li>IAM Roles (cho ứng dụng nội bộ)</li>
+            <li>Cognito (cho external users, ví dụ mobile)</li>
+            <li>Custom Authorizer (logic tùy chỉnh của bạn)</li>
+          </ul>
+        </li>
+        <li>Custom Domain Name HTTPS tích hợp với AWS Certificate Manager (ACM)</li>
+        <li>Edge-Optimized endpoint: certificate phải ở <strong>us-east-1</strong></li>
+        <li>Regional endpoint: certificate phải ở region của API Gateway</li>
+        <li>Phải cấu hình CNAME hoặc A-alias record trong Route 53</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0669.jpg" alt="Trang 669" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 669</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – Deployment Stages</div>
+      <ul>
+        <li>Thay đổi trong API Gateway <strong>không có hiệu lực ngay</strong> — cần thực hiện "deployment"</li>
+        <li>Đây là nguồn gốc nhầm lẫn phổ biến</li>
+        <li>Các thay đổi được deploy lên <strong>Stages</strong> (bao nhiêu tùy ý)</li>
+        <li>Đặt tên stage tùy ý: dev, test, prod...</li>
+        <li>Mỗi stage có configuration parameters riêng</li>
+        <li>Stages có thể rollback vì lịch sử deployment được lưu</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0670.jpg" alt="Trang 670" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 670</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – Stages v1 và v2</div>
+      <div class="diagram-note">
+        API breaking change → tạo v1 Stage (V1 Client dùng https://api.example.com/v1) và v2 Stage (V2 Client dùng https://api.example.com/v2 — URL mới)
+      </div>
+      <p>Stages cho phép chạy song song nhiều version của API, hỗ trợ migration không gián đoạn.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0671.jpg" alt="Trang 671" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 671</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – Stage Variables</div>
+      <ul>
+        <li>Stage variables giống như environment variables cho API Gateway</li>
+        <li>Dùng để thay đổi các giá trị cấu hình hay thay đổi</li>
+        <li>Có thể dùng trong: Lambda function ARN, HTTP Endpoint, Parameter mapping templates</li>
+        <li>Use cases: cấu hình HTTP endpoints cho từng stage, truyền config params vào Lambda qua mapping templates</li>
+        <li>Stage variables được truyền vào object "context" trong Lambda</li>
+        <li>Format: <code>${stageVariables.variableName}</code></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0672.jpg" alt="Trang 672" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 672</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway Stage Variables &amp; Lambda Aliases</div>
+      <ul>
+        <li>Tạo stage variable trỏ đến Lambda alias tương ứng</li>
+        <li>API Gateway tự động gọi đúng Lambda function</li>
+      </ul>
+      <div class="diagram-note">
+        Prod Stage → PROD Alias → V1 (95%) + V2 (5%)<br>
+        Dev Stage → DEV Alias → $LATEST (100%)<br>
+        Test Stage → TEST Alias → $LATEST (100%)<br>
+        → Thay đổi Lambda alias không cần thay đổi API Gateway
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0673.jpg" alt="Trang 673" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 673</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – Canary Deployment</div>
+      <ul>
+        <li>Bật canary deployment cho bất kỳ stage (thường là prod)</li>
+        <li>Chọn % traffic cho canary channel</li>
+        <li>Metrics &amp; Logs riêng biệt (monitoring tốt hơn)</li>
+        <li>Có thể override stage variables cho canary</li>
+        <li>Đây là <strong>Blue/Green deployment</strong> với Lambda &amp; API Gateway</li>
+      </ul>
+      <div class="diagram-note">Client → 95% Prod Stage (v1) + 5% Prod Stage Canary (v2)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0674.jpg" alt="Trang 674" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 674</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – Loại Integration</div>
+      <ul>
+        <li><strong>MOCK:</strong> API Gateway trả về response mà không gửi request đến backend</li>
+        <li><strong>HTTP / AWS (Lambda &amp; AWS Services):</strong>
+          <ul>
+            <li>Phải cấu hình cả integration request và integration response</li>
+            <li>Setup data mapping bằng mapping templates cho request &amp; response</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="diagram-note">REST API → API Gateway + Mapping Templates → AWS Service Integration (SQS Queue)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0675.jpg" alt="Trang 675" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 675</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – Integration Type AWS_PROXY (Lambda Proxy)</div>
+      <ul>
+        <li>Request từ client là input trực tiếp cho Lambda</li>
+        <li>Function chịu trách nhiệm toàn bộ logic request/response</li>
+        <li>Không có mapping template — headers, query string parameters được truyền như arguments</li>
+      </ul>
+      <div class="diagram-note">Lambda function nhận toàn bộ payload của invocation, trả về response theo format chuẩn của Lambda</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0676.jpg" alt="Trang 676" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 676</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – Integration Type HTTP_PROXY</div>
+      <ul>
+        <li>Không có mapping template</li>
+        <li>HTTP request được chuyển thẳng đến backend</li>
+        <li>HTTP response từ backend được API Gateway forward về client</li>
+        <li>Có thể thêm HTTP Headers nếu cần (ví dụ: API key)</li>
+      </ul>
+      <div class="diagram-note">Client → API Gateway (HTTP_PROXY) → Application Load Balancer (+ optional HTTP Header: API Key)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0677.jpg" alt="Trang 677" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 677</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Mapping Templates (AWS &amp; HTTP Integration)</div>
+      <ul>
+        <li>Dùng để thay đổi requests/responses</li>
+        <li>Đổi tên / thay đổi query string parameters</li>
+        <li>Thay đổi body content</li>
+        <li>Thêm headers</li>
+        <li>Dùng <strong>Velocity Template Language (VTL)</strong>: for loop, if...</li>
+        <li>Lọc kết quả output (loại bỏ dữ liệu không cần)</li>
+        <li>Content-Type: application/json hoặc application/xml</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0678.jpg" alt="Trang 678" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 678</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Mapping Example: JSON sang XML với SOAP</div>
+      <ul>
+        <li>SOAP API dùng XML, REST API dùng JSON</li>
+        <li>API Gateway cần:
+          <ul>
+            <li>Trích xuất dữ liệu từ request (path, payload, header)</li>
+            <li>Build SOAP message từ dữ liệu request (mapping template)</li>
+            <li>Gọi SOAP service, nhận XML response</li>
+            <li>Transform XML response về format mong muốn (JSON), trả về cho client</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="diagram-note">Client (RESTful JSON) → API Gateway + Mapping Template → SOAP API (XML)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0679.jpg" alt="Trang 679" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 679</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Mapping Example: Query String Parameters</div>
+      <div class="diagram-note">
+        Client gửi: <code>http://example.com/path?name=foo&amp;other=bar</code><br>
+        → API Gateway + MAPPING TEMPLATE → Lambda nhận JSON: <code>&#123;"my_variable": "foo", "other_variable": "bar"&#125;</code>
+      </div>
+      <p>Mapping template cho phép đổi tên variables (map sang bất kỳ tên nào bạn muốn).</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0680.jpg" alt="Trang 680" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 680</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – OpenAPI Spec</div>
+      <ul>
+        <li>Cách phổ biến để định nghĩa REST APIs, dùng API definition as code</li>
+        <li>Import OpenAPI 3.0 spec vào API Gateway (Method, Method Request, Integration Request, Method Response)</li>
+        <li>Có thể export API hiện tại thành OpenAPI spec</li>
+        <li>OpenAPI spec viết bằng YAML hoặc JSON</li>
+        <li>Dùng OpenAPI để generate SDK cho ứng dụng</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0681.jpg" alt="Trang 681" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 681</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">REST API – Request Validation</div>
+      <ul>
+        <li>Cấu hình API Gateway thực hiện validation cơ bản trước khi chuyển đến integration</li>
+        <li>Validation thất bại → API Gateway từ chối request ngay, trả về lỗi 400</li>
+        <li>Giảm số lần gọi không cần thiết đến backend</li>
+        <li>Kiểm tra:
+          <ul>
+            <li>Required request parameters trong URI, query string, headers phải có và không trống</li>
+            <li>Request payload tuân theo JSON Schema model đã cấu hình của method</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0682.jpg" alt="Trang 682" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 682</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">REST API – Request Validation với OpenAPI</div>
+      <p>Cấu hình request validation bằng cách import OpenAPI definitions file:</p>
+      <ul>
+        <li>Định nghĩa Validators</li>
+        <li>Bật params-only Validator trên tất cả API methods</li>
+        <li>Bật all Validator trên method POST /validation (ghi đè params-only validator kế thừa từ API)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0683.jpg" alt="Trang 683" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 683</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Caching API Responses</div>
+      <ul>
+        <li>Caching giảm số lần gọi đến backend</li>
+        <li>TTL mặc định: 300 giây (min: 0s, max: 3600s)</li>
+        <li>Cache định nghĩa theo từng stage</li>
+        <li>Có thể override cache settings theo từng method</li>
+        <li>Có tùy chọn mã hóa cache</li>
+        <li>Cache capacity: 0.5GB đến 237GB</li>
+        <li>Cache đắt — hợp lý trong production, không cần trong dev/test</li>
+      </ul>
+      <div class="diagram-note">Client → API Gateway → kiểm tra cache → nếu miss → gọi backend</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0684.jpg" alt="Trang 684" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 684</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway Cache Invalidation</div>
+      <ul>
+        <li>Có thể flush toàn bộ cache ngay lập tức</li>
+        <li>Client có thể invalidate cache bằng header: <code>Cache-Control: max-age=0</code> (cần IAM authorization)</li>
+        <li>Nếu không áp dụng InvalidateCache policy, bất kỳ client nào cũng có thể invalidate API cache</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0685.jpg" alt="Trang 685" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 685</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – Usage Plans &amp; API Keys</div>
+      <ul>
+        <li>Dùng khi muốn cung cấp API như một dịch vụ thu tiền ($) cho khách hàng</li>
+        <li><strong>Usage Plan:</strong>
+          <ul>
+            <li>Ai có thể truy cập API stages và methods nào</li>
+            <li>Truy cập bao nhiêu và với tốc độ nào</li>
+            <li>Dùng API keys để xác định client và đo mức sử dụng</li>
+            <li>Cấu hình throttling limits và quota limits cho từng client</li>
+          </ul>
+        </li>
+        <li><strong>API Keys:</strong>
+          <ul>
+            <li>Chuỗi alphanumeric phân phối cho khách hàng</li>
+            <li>Kết hợp với usage plans để kiểm soát truy cập</li>
+            <li>Throttling và Quota limits áp dụng lên API keys</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0686.jpg" alt="Trang 686" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 686</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – Thứ tự đúng cho API Keys</div>
+      <p>Các bước cấu hình usage plan:</p>
+      <ol>
+        <li>Tạo một hoặc nhiều API, cấu hình methods yêu cầu API key, deploy lên stages</li>
+        <li>Generate hoặc import API keys để phân phối cho developers (khách hàng)</li>
+        <li>Tạo usage plan với throttle và quota limits mong muốn</li>
+        <li>Liên kết API stages và API keys với usage plan</li>
+      </ol>
+      <div class="tip">Người gọi API phải cung cấp API key trong header <code>x-api-key</code> của mỗi request.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0687.jpg" alt="Trang 687" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 687</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – Logging &amp; Tracing</div>
+      <ul>
+        <li><strong>CloudWatch Logs:</strong>
+          <ul>
+            <li>Log chứa thông tin về request/response body</li>
+            <li>Bật CloudWatch logging ở cấp Stage (Log Level: ERROR, DEBUG, INFO)</li>
+            <li>Có thể override settings cho từng API</li>
+          </ul>
+        </li>
+        <li><strong>X-Ray:</strong>
+          <ul>
+            <li>Bật tracing để có thêm thông tin về requests trong API Gateway</li>
+            <li>X-Ray + API Gateway + Lambda → toàn cảnh end-to-end</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0688.jpg" alt="Trang 688" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 688</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – CloudWatch Metrics</div>
+      <ul>
+        <li>Metrics theo stage, có thể bật detailed metrics</li>
+        <li><strong>CacheHitCount &amp; CacheMissCount:</strong> hiệu quả cache</li>
+        <li><strong>Count:</strong> tổng số API requests trong kỳ</li>
+        <li><strong>IntegrationLatency:</strong> thời gian từ khi API Gateway chuyển request đến backend đến khi nhận response</li>
+        <li><strong>Latency:</strong> thời gian từ khi nhận request đến khi trả response (bao gồm integration latency + overhead)</li>
+        <li><strong>4XXError</strong> (lỗi client) &amp; <strong>5XXError</strong> (lỗi server)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0689.jpg" alt="Trang 689" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 689</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway Throttling</div>
+      <ul>
+        <li>Giới hạn account: <strong>10.000 rps</strong> trên tất cả API (soft limit, có thể tăng)</li>
+        <li>Khi throttle → <strong>429 Too Many Requests</strong> (có thể retry)</li>
+        <li>Có thể đặt Stage limit &amp; Method limits để cải thiện hiệu suất</li>
+        <li>Hoặc dùng Usage Plans để throttle theo từng customer</li>
+        <li>Giống Lambda Concurrency: một API bị overload nếu không giới hạn có thể khiến API khác bị throttle</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0690.jpg" alt="Trang 690" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 690</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – Error Codes</div>
+      <ul>
+        <li><strong>4xx — Lỗi client:</strong>
+          <ul>
+            <li>400: Bad Request</li>
+            <li>403: Access Denied, WAF filtered</li>
+            <li>429: Quota exceeded, Throttle</li>
+          </ul>
+        </li>
+        <li><strong>5xx — Lỗi server:</strong>
+          <ul>
+            <li>502: Bad Gateway Exception (output không tương thích từ Lambda proxy, hoặc invocation out-of-order do tải nặng)</li>
+            <li>503: Service Unavailable</li>
+            <li>504: Integration Failure — Endpoint Request Timed-out</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="tip">API Gateway request timeout tối đa <strong>29 giây</strong>.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0691.jpg" alt="Trang 691" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 691</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS API Gateway – CORS</div>
+      <ul>
+        <li>CORS phải bật khi nhận API calls từ domain khác</li>
+        <li>OPTIONS preflight request phải chứa các headers:
+          <ul>
+            <li><code>Access-Control-Allow-Methods</code></li>
+            <li><code>Access-Control-Allow-Headers</code></li>
+            <li><code>Access-Control-Allow-Origin</code></li>
+          </ul>
+        </li>
+        <li>CORS có thể bật qua console</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0692.jpg" alt="Trang 692" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 692</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">CORS – Bật trên API Gateway</div>
+      <div class="diagram-note">
+        Web Browser (https://www.example.com) → S3 bucket (static content)<br>
+        → Preflight Request OPTIONS / (Host: api.example.com, Origin: https://www.example.com)<br>
+        → Preflight Response (Access-Control-Allow-Origin: https://www.example.com, Access-Control-Allow-Methods: GET, PUT, DELETE)<br>
+        → Browser được phép gửi GET / đến api.example.com
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0693.jpg" alt="Trang 693" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 693</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – Bảo mật IAM</div>
+      <ul>
+        <li>Tạo IAM policy authorization, gắn vào User / Role</li>
+        <li>Authentication = IAM | Authorization = IAM Policy</li>
+        <li>Tốt cho truy cập nội bộ AWS (EC2, Lambda, IAM users...)</li>
+        <li>Dùng <strong>Signature v4 (Sig v4)</strong> — IAM credentials đặt trong headers</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0694.jpg" alt="Trang 694" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 694</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – Resource Policies</div>
+      <ul>
+        <li>Tương tự Lambda Resource Policy</li>
+        <li>Cho phép Cross Account Access (kết hợp với IAM Security)</li>
+        <li>Cho phép từ source IP cụ thể</li>
+        <li>Cho phép từ VPC Endpoint</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0695.jpg" alt="Trang 695" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 695</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – Bảo mật với Cognito User Pools</div>
+      <ul>
+        <li>Cognito quản lý toàn bộ lifecycle người dùng, token tự động hết hạn</li>
+        <li>API Gateway tự động verify identity từ Cognito</li>
+        <li>Không cần custom implementation</li>
+        <li>Authentication = Cognito User Pools | Authorization = API Gateway Methods</li>
+      </ul>
+      <div class="diagram-note">Client → Authenticate (Cognito) → Retrieve token → REST API + Pass Token → API Gateway (Evaluate Cognito Token) → Backend</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0696.jpg" alt="Trang 696" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 696</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – Lambda Authorizer (Custom Authorizer)</div>
+      <ul>
+        <li>Token-based authorizer (bearer token) — JWT, OAuth</li>
+        <li>Hoặc request parameter-based Lambda authorizer (headers, query string, stage var)</li>
+        <li>Lambda phải trả về IAM policy cho user; kết quả policy được cache</li>
+        <li>Authentication = External | Authorization = Lambda function</li>
+      </ul>
+      <div class="diagram-note">Client → Request + Bearer Token → API Gateway → Lambda Authorizer (context + token → 3rd party Auth) → Return IAM Principal + IAM Policy → Policy Cache → Backend</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0697.jpg" alt="Trang 697" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 697</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – Tóm tắt Bảo mật</div>
+      <ul>
+        <li><strong>IAM:</strong> Tốt cho users/roles trong AWS account + resource policy cho cross account. Authentication + Authorization. Dùng Signature v4.</li>
+        <li><strong>Custom Authorizer:</strong> Tốt cho 3rd party tokens. Linh hoạt với IAM policy trả về. Xử lý Authentication + Authorization trong Lambda. Tính phí theo Lambda invocation, kết quả được cache.</li>
+        <li><strong>Cognito User Pool:</strong> Tự quản lý user pool (có thể backed by Facebook, Google...). Không cần viết custom code. Phải implement authorization ở backend.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0698.jpg" alt="Trang 698" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 698</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – HTTP API vs REST API</div>
+      <table>
+        <tr><th></th><th>HTTP APIs</th><th>REST APIs</th></tr>
+        <tr><td>Đặc điểm</td><td>Low-latency, cost-effective, Lambda proxy, HTTP proxy, private integration (không data mapping)</td><td>Đầy đủ tính năng (trừ Native OpenID Connect/OAuth 2.0)</td></tr>
+        <tr><td>Authorization OIDC/OAuth 2.0</td><td>Có</td><td>Không</td></tr>
+        <tr><td>CORS tích hợp sẵn</td><td>Có</td><td>Có (cấu hình thủ công)</td></tr>
+        <tr><td>Usage Plans &amp; API Keys</td><td>Không</td><td>Có</td></tr>
+        <tr><td>Lambda Authorizer</td><td>Có</td><td>Có</td></tr>
+        <tr><td>IAM</td><td>Có</td><td>Có</td></tr>
+        <tr><td>Resource Policies</td><td>Không</td><td>Có</td></tr>
+        <tr><td>Amazon Cognito</td><td>Có*</td><td>Có</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0699.jpg" alt="Trang 699" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 699</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – WebSocket API – Tổng quan</div>
+      <ul>
+        <li>WebSocket cho phép giao tiếp hai chiều giữa browser và server</li>
+        <li>Server có thể <strong>push</strong> thông tin đến client</li>
+        <li>Cho phép ứng dụng stateful</li>
+        <li>Dùng phổ biến trong: chat apps, collaboration platforms, multiplayer games, financial trading</li>
+        <li>Hoạt động với Lambda, DynamoDB hoặc HTTP endpoints</li>
+      </ul>
+      <div class="diagram-note">API Gateway WebSocket API → Client 1 (persistent connection) → Lambda (onConnect, sendMessage, onDisconnect) → Amazon DynamoDB</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0700.jpg" alt="Trang 700" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 700</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">WebSocket – Kết nối Client</div>
+      <div class="diagram-note">
+        Client → WebSocket URL: <code>wss://[some-uniqueid].execute-api.[region].amazonaws.com/[stage-name]</code><br>
+        → API Gateway WebSocket API → Lambda (onConnect) → Amazon DynamoDB (lưu connectionId)
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0701.jpg" alt="Trang 701" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 701</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">WebSocket – Client gửi Message</div>
+      <div class="diagram-note">
+        Client → WebSocket URL → gửi frames → API Gateway → Lambda (sendMessage) → DynamoDB (lookup connectionId)<br>
+        ConnectionID được tái sử dụng trong toàn bộ session
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0702.jpg" alt="Trang 702" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 702</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">WebSocket – Server gửi Message</div>
+      <div class="diagram-note">
+        Lambda (sendMessage) → lookup connectionId từ DynamoDB → HTTP POST (IAM Sig v4) đến Connection URL:<br>
+        <code>wss://abcdef.execute-api.us-west-1.amazonaws.com/dev/@connections/connectionId</code><br>
+        → API Gateway → forward đến Client
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0703.jpg" alt="Trang 703" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 703</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">WebSocket – Connection URL Operations</div>
+      <table>
+        <tr><th>Operation</th><th>Action</th></tr>
+        <tr><td>POST</td><td>Gửi message từ Server đến WS Client đang kết nối</td></tr>
+        <tr><td>GET</td><td>Lấy trạng thái kết nối mới nhất của WS Client</td></tr>
+        <tr><td>DELETE</td><td>Ngắt kết nối Client khỏi WS connection</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0704.jpg" alt="Trang 704" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 704</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – WebSocket API – Routing</div>
+      <ul>
+        <li>JSON messages đến được route đến backend khác nhau</li>
+        <li>Không có route phù hợp → gửi đến <code>$default</code></li>
+        <li>Dùng route selection expression để chọn field JSON để route</li>
+        <li>Ví dụ: <code>$request.body.action</code></li>
+        <li>Kết quả được đối chiếu với route keys trong API Gateway</li>
+      </ul>
+      <div class="diagram-note">
+        JSON: <code>&#123;"action": "join", ...&#125;</code> → Route Key Table: $connect, $disconnect, $default, join, quit, delete... → Backend integration
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0705.jpg" alt="Trang 705" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 705</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">API Gateway – Kiến trúc</div>
+      <ul>
+        <li>Tạo single interface cho tất cả microservices trong công ty</li>
+        <li>Dùng API endpoints với nhiều resources</li>
+        <li>Áp dụng simple domain name và SSL certificates</li>
+        <li>Áp dụng forwarding và transformation rules ở API Gateway level</li>
+      </ul>
+      <div class="diagram-note">
+        Route 53 (customer1.example.com, customer2.example.com) → API Gateway (/service1, /service2, /docs) → ECS Cluster Microservices (qua ELB) + EC2 Auto Scaling (qua ELB) + S3 Bucket
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end slide-container -->

@@ -1,0 +1,738 @@
+<!-- ===== SECTION: AMAZON S3 ===== -->
+<div id="s3" class="section-header">
+  <h2>Amazon S3</h2>
+  <span class="badge">Trang 214 – 252</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0214.jpg" alt="Trang 214" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 214</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon S3</div>
+      <p>Phần này giới thiệu <strong>Amazon S3 (Simple Storage Service)</strong> — dịch vụ lưu trữ đối tượng hàng đầu của AWS.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0215.jpg" alt="Trang 215" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 215</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Giới thiệu Amazon S3</div>
+      <ul>
+        <li>Một trong những thành phần cốt lõi của AWS</li>
+        <li>Được quảng cáo là lưu trữ "mở rộng vô hạn"</li>
+        <li>Nhiều website dùng S3 làm nền tảng</li>
+        <li>Nhiều dịch vụ AWS tích hợp với S3</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0216.jpg" alt="Trang 216" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 216</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon S3 – Use Cases</div>
+      <ul>
+        <li>Backup và lưu trữ (storage)</li>
+        <li>Disaster Recovery</li>
+        <li>Archive (lưu trữ dài hạn)</li>
+        <li>Hybrid Cloud storage</li>
+        <li>Application hosting</li>
+        <li>Media hosting (hình ảnh, video)</li>
+        <li>Data lakes &amp; phân tích big data</li>
+        <li>Phân phối phần mềm (software delivery)</li>
+        <li>Static website hosting</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0217.jpg" alt="Trang 217" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 217</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon S3 – Buckets</div>
+      <ul>
+        <li>S3 lưu trữ objects (file) trong "buckets" (thư mục)</li>
+        <li>Bucket phải có tên <strong>duy nhất toàn cầu</strong> (trên mọi Region và mọi account)</li>
+        <li>Bucket được tạo theo Region</li>
+        <li>S3 trông như dịch vụ global nhưng bucket được tạo tại Region cụ thể</li>
+      </ul>
+      <h3>Quy tắc đặt tên bucket:</h3>
+      <ul>
+        <li>Không chữ hoa, không gạch dưới</li>
+        <li>3–63 ký tự</li>
+        <li>Không phải IP address</li>
+        <li>Bắt đầu bằng chữ thường hoặc số</li>
+        <li>Không bắt đầu bằng <code>xn--</code> hoặc kết thúc bằng <code>-s3alias</code></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0218.jpg" alt="Trang 218" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 218</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon S3 – Objects</div>
+      <ul>
+        <li>Objects (file) có một <strong>Key</strong></li>
+        <li>Key là <strong>đường dẫn đầy đủ</strong>: <code>s3://my-bucket/my_folder/my_file.txt</code></li>
+        <li>Key = prefix + tên object</li>
+        <li><strong>Không có khái niệm "thư mục"</strong> thực sự bên trong bucket — chỉ là key với tên dài chứa dấu "/"</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0219.jpg" alt="Trang 219" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 219</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon S3 – Objects (tiếp theo)</div>
+      <ul>
+        <li>Object value là nội dung (body): Kích thước tối đa <strong>5TB</strong></li>
+        <li>Upload hơn 5GB → phải dùng <strong>multi-part upload</strong></li>
+        <li><strong>Metadata:</strong> danh sách key/value text (system hoặc user metadata)</li>
+        <li><strong>Tags:</strong> Unicode key/value (tối đa 10) — hữu ích cho bảo mật và lifecycle</li>
+        <li><strong>Version ID:</strong> nếu versioning được bật</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0220.jpg" alt="Trang 220" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 220</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon S3 – Bảo mật</div>
+      <h3>User-Based:</h3>
+      <ul>
+        <li><strong>IAM Policies</strong> — API calls nào được phép cho user IAM cụ thể</li>
+      </ul>
+      <h3>Resource-Based:</h3>
+      <ul>
+        <li><strong>Bucket Policies</strong> — rules toàn bucket từ S3 console (cho phép cross-account)</li>
+        <li><strong>Object ACL</strong> — kiểm soát chi tiết hơn (có thể tắt)</li>
+        <li><strong>Bucket ACL</strong> — ít dùng hơn (có thể tắt)</li>
+      </ul>
+      <div class="note">IAM principal có thể truy cập S3 object nếu: IAM permissions ALLOW hoặc resource policy ALLOW, VÀ không có DENY tường minh</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0221.jpg" alt="Trang 221" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 221</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">S3 Bucket Policies</div>
+      <ul>
+        <li>Chính sách dạng JSON</li>
+        <li>Resources: buckets và objects</li>
+        <li>Effect: Allow / Deny</li>
+        <li>Actions: tập hợp API cho phép hoặc từ chối</li>
+        <li>Principal: tài khoản hoặc user được áp dụng policy</li>
+      </ul>
+      <p>Dùng Bucket Policy để:</p>
+      <ul>
+        <li>Cấp quyền truy cập công khai cho bucket</li>
+        <li>Bắt buộc objects phải được mã hóa khi upload</li>
+        <li>Cấp quyền cho tài khoản AWS khác (Cross-Account)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0222.jpg" alt="Trang 222" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 222</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Ví dụ: Truy cập công khai qua Bucket Policy</div>
+      <div class="diagram-note">Người dùng ẩn danh từ internet → S3 Bucket Policy (Allow Public Access) → S3 Bucket</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0223.jpg" alt="Trang 223" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 223</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Ví dụ: IAM User truy cập S3</div>
+      <div class="diagram-note">IAM User → IAM Policy (có quyền S3) → S3 Bucket</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0224.jpg" alt="Trang 224" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 224</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Ví dụ: EC2 Instance truy cập S3 qua IAM Role</div>
+      <div class="diagram-note">EC2 Instance → EC2 Instance Role (IAM permissions) → S3 Bucket · Dùng IAM Role thay vì lưu credentials trực tiếp trên instance</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0225.jpg" alt="Trang 225" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 225</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Nâng cao: Cross-Account Access qua Bucket Policy</div>
+      <div class="diagram-note">IAM User từ tài khoản AWS khác → S3 Bucket Policy (Allow Cross-Account) → S3 Bucket</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0226.jpg" alt="Trang 226" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 226</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Cài đặt Block Public Access cho Bucket</div>
+      <ul>
+        <li>Được tạo ra để ngăn rò rỉ dữ liệu của công ty</li>
+        <li>Nếu bucket không bao giờ nên công khai → để các cài đặt này bật</li>
+        <li>Có thể đặt ở cấp độ tài khoản AWS</li>
+      </ul>
+      <div class="tip">Bật Block Public Access là một trong những best practices bảo mật S3 quan trọng nhất</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0227.jpg" alt="Trang 227" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 227</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon S3 – Static Website Hosting</div>
+      <ul>
+        <li>S3 có thể host static website và cho phép truy cập từ internet</li>
+        <li>URL: <code>http://[bucket-name].s3-website-[region].amazonaws.com</code></li>
+      </ul>
+      <div class="warn">Nếu gặp lỗi 403 Forbidden → kiểm tra bucket policy có cho phép public reads không!</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0228.jpg" alt="Trang 228" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 228</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon S3 – Versioning</div>
+      <ul>
+        <li>Có thể bật versioning cho files trong S3</li>
+        <li>Bật ở cấp <strong>bucket</strong></li>
+        <li>Cùng key overwrite → tạo version mới: 1, 2, 3...</li>
+        <li>Best practice: bật versioning cho buckets quan trọng</li>
+        <li>Bảo vệ khỏi xóa nhầm (có thể khôi phục version cũ)</li>
+        <li>Dễ roll back về phiên bản trước</li>
+      </ul>
+      <div class="note">File chưa có versioning trước khi bật sẽ có version "null" · Suspend versioning không xóa versions cũ</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0229.jpg" alt="Trang 229" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 229</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon S3 – Replication (CRR &amp; SRR)</div>
+      <ul>
+        <li>Phải bật Versioning ở cả source và destination bucket</li>
+        <li><strong>CRR</strong> (Cross-Region Replication) — sao chép sang Region khác</li>
+        <li><strong>SRR</strong> (Same-Region Replication) — sao chép trong cùng Region</li>
+        <li>Buckets có thể ở các tài khoản AWS khác nhau</li>
+        <li>Replication là <strong>bất đồng bộ (ASYNC)</strong></li>
+        <li>Phải cấp đúng IAM permissions cho S3</li>
+      </ul>
+      <div class="tip">CRR: compliance, truy cập latency thấp, replication cross-account · SRR: log aggregation, live replication giữa prod và test</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0230.jpg" alt="Trang 230" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 230</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon S3 – Replication (Lưu ý)</div>
+      <ul>
+        <li>Sau khi bật Replication, chỉ <strong>objects mới</strong> được replicate</li>
+        <li>Dùng <strong>S3 Batch Replication</strong> để replicate objects hiện có</li>
+        <li>Với DELETE: có thể replicate delete markers (tùy chọn). Xóa theo version ID không được replicate (tránh xóa độc hại)</li>
+        <li>Không có "chaining" replication: bucket1 → bucket2 → bucket3 nhưng objects từ bucket1 không được replicate đến bucket3</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0231.jpg" alt="Trang 231" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 231</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">S3 Storage Classes</div>
+      <ul>
+        <li><span class="tag green">Standard</span> General Purpose</li>
+        <li><span class="tag green">Standard-IA</span> Infrequent Access</li>
+        <li><span class="tag green">One Zone-IA</span> Một AZ, ít truy cập</li>
+        <li><span class="tag orange">Glacier Instant Retrieval</span> Archive, truy xuất tức thì</li>
+        <li><span class="tag orange">Glacier Flexible Retrieval</span> Archive, truy xuất phút-giờ</li>
+        <li><span class="tag orange">Glacier Deep Archive</span> Lưu trữ dài hạn nhất, rẻ nhất</li>
+        <li><span class="tag">Intelligent-Tiering</span> Tự động chuyển tier theo usage</li>
+      </ul>
+      <div class="note">Có thể chuyển giữa các class thủ công hoặc dùng S3 Lifecycle configurations</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0232.jpg" alt="Trang 232" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 232</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">S3 Durability và Availability</div>
+      <ul>
+        <li><strong>Durability (Độ bền):</strong> 99.999999999% (11 chín) — lưu 10 triệu objects, trung bình mất 1 object mỗi 10.000 năm. Giống nhau cho mọi storage class.</li>
+        <li><strong>Availability (Độ sẵn sàng):</strong> Thay đổi tùy storage class. S3 Standard = 99.99% = không khả dụng 53 phút/năm.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0233.jpg" alt="Trang 233" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 233</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">S3 Standard – General Purpose</div>
+      <ul>
+        <li>Availability 99.99%</li>
+        <li>Dùng cho dữ liệu truy cập thường xuyên</li>
+        <li>Độ trễ thấp, throughput cao</li>
+        <li>Chịu được 2 sự cố facility đồng thời</li>
+        <li>Use case: Big Data analytics, mobile &amp; gaming, content distribution</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0234.jpg" alt="Trang 234" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 234</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">S3 Storage Classes – Infrequent Access</div>
+      <p>Cho dữ liệu ít truy cập nhưng cần truy xuất nhanh khi cần — rẻ hơn S3 Standard</p>
+      <h3>S3 Standard-IA:</h3>
+      <ul>
+        <li>Availability 99.9%</li>
+        <li>Use case: Disaster Recovery, backup</li>
+      </ul>
+      <h3>S3 One Zone-IA:</h3>
+      <ul>
+        <li>Độ bền cao (11 chín) nhưng chỉ trong <strong>1 AZ</strong> — mất data nếu AZ bị hủy</li>
+        <li>Availability 99.5%</li>
+        <li>Use case: backup copy phụ của on-premises data, hoặc data có thể tái tạo</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0235.jpg" alt="Trang 235" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 235</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon S3 Glacier Storage Classes</div>
+      <p>Lưu trữ chi phí thấp dành cho archive/backup. Giá = phí lưu trữ + phí truy xuất</p>
+      <ul>
+        <li><strong>Glacier Instant Retrieval:</strong> Truy xuất tính bằng millisecond, phù hợp truy cập 1 lần/quý. Lưu tối thiểu 90 ngày.</li>
+        <li><strong>Glacier Flexible Retrieval:</strong> Expedited (1-5 phút), Standard (3-5 giờ), Bulk (5-12 giờ, miễn phí). Lưu tối thiểu 90 ngày.</li>
+        <li><strong>Glacier Deep Archive</strong> (lưu trữ dài hạn): Standard (12 giờ), Bulk (48 giờ). Lưu tối thiểu 180 ngày. Rẻ nhất.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0236.jpg" alt="Trang 236" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 236</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">S3 Intelligent-Tiering</div>
+      <ul>
+        <li>Tốn phí monitoring hàng tháng nhỏ</li>
+        <li>Tự động chuyển objects giữa các Access Tier dựa trên usage</li>
+        <li>Không tốn phí truy xuất</li>
+        <li><span class="tag green">Frequent Access</span> Default — truy cập thường xuyên</li>
+        <li><span class="tag">Infrequent Access</span> Tự động sau 30 ngày không truy cập</li>
+        <li><span class="tag">Archive Instant Access</span> Tự động sau 90 ngày</li>
+        <li><span class="tag orange">Archive Access</span> Tùy chọn: 90–700+ ngày</li>
+        <li><span class="tag orange">Deep Archive Access</span> Tùy chọn: 180–700+ ngày</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0237.jpg" alt="Trang 237" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 237</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">So sánh S3 Storage Classes</div>
+      <div class="diagram-note">
+        Xem bảng trong slide gốc hoặc: aws.amazon.com/s3/storage-classes/<br>
+        Durability: 11 chín cho tất cả · Availability: 99.99% (Standard) → 99.5% (One Zone-IA) · Min lưu trữ: Standard/Intelligent không có · IA 30 ngày · Glacier 90 ngày · Deep Archive 180 ngày
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0238.jpg" alt="Trang 238" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 238</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">So sánh giá S3 Storage Classes (us-east-1)</div>
+      <div class="diagram-note">
+        Standard: $0.023/GB/tháng, không phí truy xuất<br>
+        Standard-IA: $0.0125/GB + $0.01/GB truy xuất<br>
+        One Zone-IA: $0.01/GB + phí truy xuất<br>
+        Glacier Instant: $0.004/GB<br>
+        Glacier Flexible: $0.0036/GB<br>
+        Glacier Deep Archive: $0.00099/GB (rẻ nhất)
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AWS CLI, SDK, IAM section -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0239.jpg" alt="Trang 239" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 239</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS CLI, SDK, IAM Roles &amp; Policies</div>
+      <p>Phần này đề cập đến cách truy cập và tương tác với AWS thông qua CLI, SDK và các cơ chế xác thực.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0240.jpg" alt="Trang 240" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 240</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EC2 Instance Metadata (IMDS)</div>
+      <ul>
+        <li>IMDS là tính năng mạnh mẽ nhưng ít developer biết đến</li>
+        <li>Cho phép EC2 instance "tìm hiểu về chính mình" mà không cần IAM Role</li>
+        <li>URL: <code>http://169.254.169.254/latest/meta-data</code></li>
+        <li>Có thể lấy tên IAM Role từ metadata, nhưng <strong>không thể lấy IAM Policy</strong></li>
+        <li>Metadata = thông tin về EC2 instance · Userdata = launch script</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0241.jpg" alt="Trang 241" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 241</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">IMDSv2 vs IMDSv1</div>
+      <ul>
+        <li><strong>IMDSv1:</strong> truy cập trực tiếp <code>http://169.254.169.254/latest/meta-data</code></li>
+        <li><strong>IMDSv2</strong> (bảo mật hơn), thực hiện 2 bước:
+          <ol style="padding-left:16px">
+            <li>Lấy Session Token (thời hạn giới hạn) — dùng headers &amp; PUT</li>
+            <li>Dùng Session Token trong các gọi IMDSv2 — đặt trong header</li>
+          </ol>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0242.jpg" alt="Trang 242" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 242</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">MFA với CLI</div>
+      <ul>
+        <li>Để dùng MFA với CLI, phải tạo <strong>temporary session</strong></li>
+        <li>Gọi <strong>STS GetSessionToken API</strong></li>
+      </ul>
+      <div class="code-block">aws sts get-session-token \
+  --serial-number arn-of-the-mfa-device \
+  --token-code code-from-token \
+  --duration-seconds 3600</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0243.jpg" alt="Trang 243" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 243</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS SDK – Tổng quan (1/2)</div>
+      <ul>
+        <li>Muốn tương tác với AWS trực tiếp từ code ứng dụng → dùng SDK</li>
+        <li>Official SDKs: Java, .NET, Node.js, PHP, <strong>Python (boto3/botocore)</strong>, Go, Ruby, C++</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0244.jpg" alt="Trang 244" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 244</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS SDK – Tổng quan (2/2)</div>
+      <ul>
+        <li>Phải dùng SDK khi code tương tác với dịch vụ AWS như DynamoDB</li>
+        <li>AWS CLI được xây dựng trên Python SDK (boto3)</li>
+        <li>Kỳ thi yêu cầu biết khi nào nên dùng SDK</li>
+        <li>Thực hành SDK khi đến phần Lambda Functions</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0245.jpg" alt="Trang 245" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 245</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Limits (Quotas)</div>
+      <h3>API Rate Limits:</h3>
+      <ul>
+        <li>DescribeInstances (EC2): 100 calls/giây</li>
+        <li>GetObject (S3): 5500 GET/giây/prefix</li>
+        <li>Lỗi ngắt quãng → dùng <strong>Exponential Backoff</strong></li>
+        <li>Lỗi liên tục → yêu cầu tăng API throttling limit</li>
+      </ul>
+      <h3>Service Quotas:</h3>
+      <ul>
+        <li>On-Demand Standard Instances: 1152 vCPU</li>
+        <li>Yêu cầu tăng qua ticket hoặc Service Quotas API</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0246.jpg" alt="Trang 246" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 246</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Exponential Backoff</div>
+      <ul>
+        <li>Nếu gặp <strong>ThrottlingException</strong> ngắt quãng → dùng exponential backoff</li>
+        <li>Cơ chế retry đã được tích hợp sẵn trong AWS SDK</li>
+        <li>Tự implement nếu dùng AWS API trực tiếp</li>
+        <li><strong>Chỉ retry</strong> với lỗi server <strong>5xx</strong> và throttling</li>
+        <li><strong>Không retry</strong> với lỗi client <strong>4xx</strong></li>
+      </ul>
+      <div class="diagram-note">Retry 1: đợi 1s → Retry 2: đợi 2s → Retry 3: đợi 4s → Retry 4: đợi 8s → ... (tăng theo cấp số nhân)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0247.jpg" alt="Trang 247" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 247</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS CLI Credentials Provider Chain</div>
+      <p>CLI tìm credentials theo thứ tự ưu tiên:</p>
+      <ol style="padding-left:18px">
+        <li>Command line options (<code>--region</code>, <code>--profile</code>...)</li>
+        <li>Environment variables (<code>AWS_ACCESS_KEY_ID</code>, <code>AWS_SECRET_ACCESS_KEY</code>...)</li>
+        <li>CLI credentials file (<code>~/.aws/credentials</code>)</li>
+        <li>CLI configuration file (<code>~/.aws/config</code>)</li>
+        <li>Container credentials — cho ECS tasks</li>
+        <li>Instance profile credentials — cho EC2 Instance Profiles</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0248.jpg" alt="Trang 248" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 248</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS SDK Default Credentials Provider Chain</div>
+      <p>Java SDK tìm credentials theo thứ tự:</p>
+      <ol style="padding-left:18px">
+        <li>Java system properties</li>
+        <li>Environment variables</li>
+        <li>Default credential profiles file (<code>~/.aws/credentials</code>)</li>
+        <li>Amazon ECS container credentials</li>
+        <li>Instance profile credentials (EC2)</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0249.jpg" alt="Trang 249" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 249</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Credentials – Tình huống thực tế</div>
+      <p>App trên EC2 dùng environment variables với IAM user credentials (S3FullAccess). Đã tạo IAM Role với quyền tối thiểu và gắn vào EC2, nhưng app vẫn truy cập được tất cả S3 buckets. Tại sao?</p>
+      <div class="warn"><strong>Nguyên nhân:</strong> Credentials chain vẫn ưu tiên environment variables (mức 2) hơn Instance Profile (mức 6). Phải xóa environment variables để Role mới có hiệu lực.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0250.jpg" alt="Trang 250" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 250</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">AWS Credentials – Best Practices</div>
+      <div class="warn"><strong>TUYỆT ĐỐI KHÔNG lưu AWS credentials trong code!</strong></div>
+      <ul>
+        <li>Best practice: credentials được kế thừa từ credentials chain</li>
+        <li>Trong AWS: dùng <strong>IAM Roles</strong> — EC2 Roles, ECS Roles, Lambda Roles</li>
+        <li>Ngoài AWS: dùng environment variables hoặc named profiles</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0251.jpg" alt="Trang 251" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 251</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Ký các AWS API Requests (Signing)</div>
+      <ul>
+        <li>Khi gọi AWS HTTP API, bạn phải <strong>ký request</strong> để AWS nhận dạng bạn (dùng access key &amp; secret key)</li>
+        <li>Một số request S3 không cần ký</li>
+        <li>SDK/CLI tự ký request thay bạn</li>
+        <li>Phải ký request AWS HTTP bằng <strong>Signature v4 (SigV4)</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0252.jpg" alt="Trang 252" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 252</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SigV4 – Ví dụ Request</div>
+      <ul>
+        <li><strong>HTTP Header option:</strong> chữ ký đặt trong header <code>Authorization</code></li>
+        <li><strong>Query String option:</strong> chữ ký trong tham số <code>X-Amz-Signature</code> (ví dụ: S3 pre-signed URLs)</li>
+      </ul>
+      <div class="diagram-note">Xem hình ảnh slide gốc để thấy cấu trúc request SigV4 đầy đủ</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end S3 slide-container -->

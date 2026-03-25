@@ -1,0 +1,617 @@
+<!-- ===== SECTION: EC2 BASICS ===== -->
+<div id="ec2-basics" class="section-header">
+  <h2>Amazon EC2 – Basics</h2>
+  <span class="badge">Trang 39 – 71</span>
+</div>
+
+<div class="slide-container">
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0039.jpg" alt="Trang 39" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 39</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon EC2 – Basics</div>
+      <p>Phần này giới thiệu về dịch vụ điện toán cốt lõi của AWS: <strong>Amazon EC2 (Elastic Compute Cloud)</strong> — nền tảng để chạy máy chủ ảo trên đám mây.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0040.jpg" alt="Trang 40" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 40</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Amazon EC2</div>
+      <ul>
+        <li>EC2 là một trong những dịch vụ phổ biến nhất của AWS</li>
+        <li><strong>EC2</strong> = Elastic Compute Cloud = <strong>Infrastructure as a Service (IaaS)</strong></li>
+        <li>EC2 cung cấp khả năng:
+          <ul>
+            <li>Thuê máy ảo (EC2 instances)</li>
+            <li>Lưu trữ dữ liệu trên ổ đĩa ảo (<strong>EBS</strong>)</li>
+            <li>Phân phối tải qua nhiều máy (<strong>ELB</strong> – Elastic Load Balancer)</li>
+            <li>Tự động mở rộng quy mô dịch vụ (<strong>ASG</strong> – Auto Scaling Group)</li>
+          </ul>
+        </li>
+        <li>Hiểu EC2 là nền tảng để hiểu cách Cloud hoạt động</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0041.jpg" alt="Trang 41" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 41</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Tùy chọn cấu hình &amp; kích thước EC2</div>
+      <ul>
+        <li><strong>Hệ điều hành (OS):</strong> Linux, Windows hoặc Mac OS</li>
+        <li><strong>CPU:</strong> số lõi và sức mạnh xử lý</li>
+        <li><strong>RAM:</strong> bộ nhớ truy cập ngẫu nhiên</li>
+        <li><strong>Storage:</strong>
+          <ul>
+            <li>Gắn qua mạng: EBS &amp; EFS</li>
+            <li>Gắn trực tiếp phần cứng: EC2 Instance Store</li>
+          </ul>
+        </li>
+        <li><strong>Network card:</strong> tốc độ card mạng, địa chỉ Public IP</li>
+        <li><strong>Firewall rules:</strong> Security Group</li>
+        <li><strong>Bootstrap script</strong> (chạy khi khởi động lần đầu): EC2 User Data</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0042.jpg" alt="Trang 42" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 42</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EC2 User Data</div>
+      <ul>
+        <li>Có thể <strong>bootstrap</strong> (khởi tạo tự động) instance bằng EC2 User Data script</li>
+        <li>Bootstrapping = chạy lệnh ngay khi máy khởi động lần đầu</li>
+        <li>Script này <strong>chỉ chạy một lần duy nhất</strong> khi instance khởi động lần đầu</li>
+        <li>Dùng để tự động hóa các tác vụ: cài đặt updates, cài phần mềm, tải file từ internet...</li>
+      </ul>
+      <div class="note">EC2 User Data Script chạy với quyền <strong>root user</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0043.jpg" alt="Trang 43" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 43</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Thực hành: Khởi chạy EC2 Instance Linux</div>
+      <ul>
+        <li>Khởi chạy máy chủ ảo đầu tiên qua AWS Console</li>
+        <li>Tổng quan về các tham số cấu hình</li>
+        <li>Web server được khởi tạo thông qua EC2 User Data</li>
+        <li>Học cách start / stop / terminate instance</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0044.jpg" alt="Trang 44" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 44</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Các loại EC2 Instance – Tổng quan</div>
+      <p>AWS cung cấp nhiều loại EC2 instance tối ưu cho các use case khác nhau. Quy ước đặt tên:</p>
+      <div class="code-block">m5.2xlarge</div>
+      <ul>
+        <li><strong>m</strong> — loại instance (instance class)</li>
+        <li><strong>5</strong> — thế hệ (AWS cải tiến theo thời gian)</li>
+        <li><strong>2xlarge</strong> — kích thước trong cùng loại</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0045.jpg" alt="Trang 45" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 45</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EC2 Instance Types – General Purpose (Đa dụng)</div>
+      <ul>
+        <li>Phù hợp với nhiều workload đa dạng như web server, code repository</li>
+        <li>Cân bằng giữa: <span class="tag">Compute</span> <span class="tag">Memory</span> <span class="tag">Networking</span></li>
+      </ul>
+      <div class="tip">Khóa học dùng <strong>t2.micro</strong> — thuộc dòng General Purpose, nằm trong AWS Free Tier</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0046.jpg" alt="Trang 46" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 46</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EC2 Instance Types – Compute Optimized (Tối ưu tính toán)</div>
+      <p>Cho các tác vụ cần sức mạnh CPU cao:</p>
+      <ul>
+        <li>Xử lý batch, chuyển mã media</li>
+        <li>Web server hiệu suất cao, HPC (High Performance Computing)</li>
+        <li>Mô phỏng khoa học &amp; machine learning</li>
+        <li>Máy chủ gaming chuyên dụng</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0047.jpg" alt="Trang 47" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 47</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EC2 Instance Types – Memory Optimized (Tối ưu bộ nhớ)</div>
+      <p>Hiệu suất cao cho workload xử lý tập dữ liệu lớn trong RAM:</p>
+      <ul>
+        <li>Cơ sở dữ liệu quan hệ / phi quan hệ hiệu suất cao</li>
+        <li>Distributed web-scale cache</li>
+        <li>In-memory database cho BI (Business Intelligence)</li>
+        <li>Real-time processing dữ liệu phi cấu trúc khổng lồ</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0048.jpg" alt="Trang 48" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 48</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EC2 Instance Types – Storage Optimized (Tối ưu lưu trữ)</div>
+      <p>Cho workload cần đọc/ghi tuần tự tốc độ cao trên local storage:</p>
+      <ul>
+        <li>Hệ thống OLTP (Online Transaction Processing) tần suất cao</li>
+        <li>Cơ sở dữ liệu SQL &amp; NoSQL</li>
+        <li>Cache cho in-memory database (Redis...)</li>
+        <li>Data warehousing, distributed file systems</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0049.jpg" alt="Trang 49" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 49</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">So sánh các loại EC2 Instance</div>
+      <div class="diagram-note">t2.micro (1 vCPU, 1 GiB) · t2.xlarge (4 vCPU, 16 GiB) · c5d.4xlarge (16 vCPU, 32 GiB, NVMe SSD) · r5.16xlarge (64 vCPU, 512 GiB) · m5.8xlarge (32 vCPU, 128 GiB)</div>
+      <div class="tip">So sánh giá chi tiết: <code>instances.vantage.sh</code></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0050.jpg" alt="Trang 50" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 50</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Giới thiệu Security Groups</div>
+      <ul>
+        <li><strong>Security Groups</strong> là nền tảng bảo mật mạng trong AWS</li>
+        <li>Kiểm soát lưu lượng <strong>inbound</strong> (vào) và <strong>outbound</strong> (ra) của EC2 instance</li>
+        <li>Security Groups chỉ chứa <strong>rules</strong> (quy tắc)</li>
+        <li>Rules có thể tham chiếu theo IP hoặc theo Security Group khác</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0051.jpg" alt="Trang 51" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 51</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Security Groups – Chi tiết</div>
+      <p>Security Groups hoạt động như <strong>firewall</strong> trên EC2 instance, kiểm soát:</p>
+      <ul>
+        <li>Quyền truy cập theo <strong>Port</strong></li>
+        <li>Dải IP được phép (IPv4 &amp; IPv6)</li>
+        <li>Lưu lượng <strong>inbound</strong> (từ ngoài vào instance)</li>
+        <li>Lưu lượng <strong>outbound</strong> (từ instance ra ngoài)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0052.jpg" alt="Trang 52" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 52</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Security Groups – Sơ đồ hoạt động</div>
+      <div class="diagram-note">Máy tính của bạn (IP được cho phép ở port 22) → Security Group Inbound → EC2 Instance · Máy khác (không được phép) → bị chặn · EC2 → Security Group Outbound → cho phép ra ngoài mọi IP/port</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0053.jpg" alt="Trang 53" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 53</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Security Groups – Những điều cần biết</div>
+      <ul>
+        <li>Có thể gắn vào <strong>nhiều instances</strong> cùng lúc</li>
+        <li>Bị giới hạn theo cặp <strong>Region / VPC</strong></li>
+        <li>Hoạt động <strong>bên ngoài</strong> EC2 — traffic bị chặn trước khi EC2 nhận</li>
+        <li>Nên duy trì Security Group riêng biệt cho <strong>SSH access</strong></li>
+      </ul>
+      <div class="warn"><strong>Timeout?</strong> → Lỗi Security Group &nbsp;|&nbsp; <strong>Connection refused?</strong> → Lỗi ứng dụng</div>
+      <div class="note">Mặc định: <strong>inbound bị chặn toàn bộ</strong>, <strong>outbound được cho phép toàn bộ</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0054.jpg" alt="Trang 54" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 54</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Tham chiếu Security Group trong Security Group</div>
+      <div class="diagram-note">SG1 cho phép inbound từ SG1 và SG2 → EC2 gắn SG1 hoặc SG2 được phép kết nối · EC2 gắn SG3 bị chặn</div>
+      <p>Thay vì whitelist IP cụ thể, tham chiếu theo Security Group giúp linh hoạt hơn khi IP thay đổi — các instance trong cùng nhóm tự động được cấp quyền.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0055.jpg" alt="Trang 55" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 55</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Các Port quan trọng cần nhớ</div>
+      <ul>
+        <li><span class="tag orange">22</span> <strong>SSH</strong> — đăng nhập Linux instance</li>
+        <li><span class="tag orange">21</span> <strong>FTP</strong> — upload file lên file share</li>
+        <li><span class="tag orange">22</span> <strong>SFTP</strong> — upload file qua SSH (dùng cùng port 22)</li>
+        <li><span class="tag orange">80</span> <strong>HTTP</strong> — website không mã hóa</li>
+        <li><span class="tag orange">443</span> <strong>HTTPS</strong> — website mã hóa (SSL/TLS)</li>
+        <li><span class="tag orange">3389</span> <strong>RDP</strong> — đăng nhập Windows instance</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0056.jpg" alt="Trang 56" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 56</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Bảng tóm tắt phương thức SSH</div>
+      <div class="diagram-note">Mac → SSH trực tiếp · Linux → SSH trực tiếp · Windows &lt;10 → Putty · Windows ≥10 → SSH built-in · Tất cả → EC2 Instance Connect (trình duyệt)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0057.jpg" alt="Trang 57" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 57</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Chọn bài học theo hệ điều hành</div>
+      <ul>
+        <li><strong>Mac / Linux:</strong> Xem bài SSH trên Mac/Linux</li>
+        <li><strong>Windows:</strong> Xem bài Putty</li>
+        <li><strong>Windows 10+:</strong> Xem bài SSH trên Windows 10</li>
+        <li><strong>Tất cả:</strong> Xem bài EC2 Instance Connect</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0058.jpg" alt="Trang 58" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 58</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Xử lý sự cố SSH</div>
+      <p>Nếu gặp vấn đề khi SSH:</p>
+      <ol style="padding-left:18px">
+        <li style="margin-bottom:6px">Xem lại bài giảng — có thể bỏ sót bước nào đó</li>
+        <li style="margin-bottom:6px">Đọc hướng dẫn troubleshooting</li>
+        <li style="margin-bottom:6px">Thử EC2 Instance Connect thay thế</li>
+      </ol>
+      <div class="tip">Một trong ba phương pháp hoạt động là đủ. Khóa học không dùng SSH nhiều.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0059.jpg" alt="Trang 59" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 59</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SSH vào EC2 từ Linux / Mac</div>
+      <ul>
+        <li>SSH cho phép điều khiển máy chủ từ xa qua command-line</li>
+        <li>Cấu hình <code>~/.ssh/config</code> để tiện kết nối nhiều EC2 instance</li>
+      </ul>
+      <div class="diagram-note">Máy tính (Linux/Mac) → SSH Port 22 → EC2 Instance Linux (Public IP)</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0060.jpg" alt="Trang 60" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 60</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">SSH vào EC2 từ Windows (Putty)</div>
+      <ul>
+        <li>Dùng công cụ <strong>Putty</strong> (miễn phí) để kết nối SSH từ Windows</li>
+        <li>Cấu hình đầy đủ các tham số trong Putty</li>
+      </ul>
+      <div class="diagram-note">Máy tính (Windows + Putty) → SSH Port 22 → EC2 Instance Linux</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0061.jpg" alt="Trang 61" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 61</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EC2 Instance Connect</div>
+      <ul>
+        <li>Kết nối vào EC2 instance <strong>trực tiếp qua trình duyệt web</strong></li>
+        <li>Không cần file key tải về</li>
+        <li>AWS tự động upload <strong>temporary key</strong> vào EC2</li>
+        <li>Hoạt động mặc định với <strong>Amazon Linux 2</strong></li>
+      </ul>
+      <div class="warn">Vẫn phải mở <strong>port 22</strong> trong Security Group!</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0062.jpg" alt="Trang 62" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 62</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Các tùy chọn mua EC2 Instance</div>
+      <ul>
+        <li><span class="tag orange">On-Demand</span> Ngắn hạn, giá dự đoán được, trả theo giây</li>
+        <li><span class="tag green">Reserved 1&amp;3 năm</span> Dài hạn ổn định</li>
+        <li><span class="tag green">Convertible Reserved</span> Dài hạn, linh hoạt loại instance</li>
+        <li><span class="tag green">Savings Plans</span> Cam kết mức chi tiêu cố định</li>
+        <li><span class="tag red">Spot Instances</span> Rẻ nhất, có thể bị thu hồi bất kỳ lúc</li>
+        <li><span class="tag">Dedicated Hosts</span> Thuê toàn bộ máy chủ vật lý</li>
+        <li><span class="tag">Dedicated Instances</span> Phần cứng không chia sẻ với khách hàng khác</li>
+        <li><span class="tag">Capacity Reservations</span> Đặt trước capacity tại AZ cụ thể</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0063.jpg" alt="Trang 63" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 63</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EC2 On-Demand</div>
+      <ul>
+        <li>Trả theo mức sử dụng thực tế:
+          <ul>
+            <li>Linux / Windows: tính tiền <strong>theo giây</strong> (sau phút đầu)</li>
+            <li>OS khác: tính tiền <strong>theo giờ</strong></li>
+          </ul>
+        </li>
+        <li>Chi phí cao nhất, không trả trước, không cam kết dài hạn</li>
+      </ul>
+      <div class="tip">Phù hợp cho: workload ngắn hạn, không gián đoạn, khó dự đoán tải</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0064.jpg" alt="Trang 64" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 64</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EC2 Reserved Instances</div>
+      <ul>
+        <li>Giảm tới <strong>72%</strong> so với On-Demand</li>
+        <li>Cam kết: loại instance, Region, Tenancy, OS</li>
+        <li>Thời hạn: <strong>1 năm</strong> hoặc <strong>3 năm</strong> (giảm nhiều hơn)</li>
+        <li>Thanh toán: No Upfront / Partial Upfront / All Upfront</li>
+        <li>Phạm vi: Regional hoặc Zonal</li>
+        <li>Có thể mua bán trên <strong>Reserved Instance Marketplace</strong></li>
+      </ul>
+      <div class="note"><strong>Convertible RI:</strong> có thể đổi loại instance, OS, tenancy → giảm tới 66%</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0065.jpg" alt="Trang 65" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 65</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EC2 Savings Plans</div>
+      <ul>
+        <li>Giảm tới <strong>72%</strong> dựa trên cam kết sử dụng dài hạn</li>
+        <li>Cam kết mức chi cố định (ví dụ: $10/giờ trong 1 hoặc 3 năm)</li>
+        <li>Vượt cam kết → tính giá On-Demand</li>
+        <li>Gắn với instance family &amp; Region (ví dụ: M5 tại us-east-1)</li>
+        <li>Linh hoạt về: kích thước instance, OS, Tenancy</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0066.jpg" alt="Trang 66" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 66</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EC2 Spot Instances</div>
+      <ul>
+        <li>Giảm tới <strong>90%</strong> — tiết kiệm nhất trong AWS</li>
+        <li>Có thể bị <strong>thu hồi bất kỳ lúc nào</strong> nếu giá Spot > mức giá tối đa bạn đặt</li>
+        <li>Phù hợp cho: batch jobs, phân tích dữ liệu, xử lý ảnh, workload phân tán, workload linh hoạt thời gian</li>
+      </ul>
+      <div class="warn">Không dùng cho: tác vụ quan trọng hoặc cơ sở dữ liệu</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0067.jpg" alt="Trang 67" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 67</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EC2 Dedicated Hosts</div>
+      <ul>
+        <li>Máy chủ vật lý dành hoàn toàn cho bạn</li>
+        <li>Đáp ứng yêu cầu compliance &amp; dùng license phần mềm theo socket/core/VM</li>
+        <li>Mua: On-Demand (theo giây) hoặc Reserved (1/3 năm)</li>
+        <li>Tùy chọn <strong>đắt nhất</strong></li>
+      </ul>
+      <div class="tip">BYOL (Bring Your Own License) hoặc yêu cầu compliance nghiêm ngặt</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0068.jpg" alt="Trang 68" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 68</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EC2 Dedicated Instances</div>
+      <ul>
+        <li>Chạy trên phần cứng dành riêng cho bạn</li>
+        <li>Có thể chia sẻ phần cứng với instance khác <strong>trong cùng tài khoản</strong></li>
+        <li>Không kiểm soát vị trí đặt instance (có thể di chuyển sau Stop/Start)</li>
+      </ul>
+      <div class="note">Khác Dedicated Host: không có quyền truy cập cấp máy chủ vật lý</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0069.jpg" alt="Trang 69" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 69</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">EC2 Capacity Reservations</div>
+      <ul>
+        <li>Đặt trước capacity On-Demand tại <strong>AZ cụ thể</strong>, bất kỳ thời lượng</li>
+        <li>Không cam kết thời gian, không ưu đãi billing mặc định</li>
+        <li>Kết hợp với Regional RI / Savings Plans để được giảm giá</li>
+        <li>Tính phí On-Demand dù có chạy instance hay không</li>
+      </ul>
+      <div class="tip">Workload ngắn hạn, không gián đoạn, cần chạy tại AZ cụ thể</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0070.jpg" alt="Trang 70" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 70</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">Chọn loại instance – Ví dụ minh họa (Resort)</div>
+      <ul>
+        <li><strong>On-Demand:</strong> Đến ở bất cứ lúc nào, trả giá đầy đủ</li>
+        <li><strong>Reserved:</strong> Đặt trước, ở dài ngày → giảm giá tốt</li>
+        <li><strong>Savings Plans:</strong> Trả cố định/giờ, ở được bất kỳ phòng nào</li>
+        <li><strong>Spot:</strong> Đấu giá phòng trống — người trả cao giữ phòng, có thể bị đuổi bất cứ lúc</li>
+        <li><strong>Dedicated Hosts:</strong> Thuê cả tòa nhà</li>
+        <li><strong>Capacity Reservations:</strong> Đặt phòng kể cả không ở — vẫn trả tiền</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-image-col">
+      <img src="images/page_0071.jpg" alt="Trang 71" onclick="zoomImg(this.src)">
+      <div class="slide-page-num">Trang 71</div>
+    </div>
+    <div class="slide-trans-col">
+      <div class="slide-title">So sánh giá – m4.large tại us-east-1</div>
+      <div class="diagram-note">
+        On-Demand: $0.10/giờ · Spot: ~$0.038 (giảm 61%) · Reserved 1 năm: $0.058–$0.062 · Reserved 3 năm: $0.037–$0.043 · Savings Plan 1 năm: $0.058–$0.062 · Convertible RI 1 năm: $0.066–$0.071 · Dedicated Host: giá On-Demand · Dedicated Host Reserved: giảm tới 70% · Capacity Reservations: giá On-Demand
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end EC2 Basics slide-container -->
